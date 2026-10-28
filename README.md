@@ -1,3 +1,6 @@
+> [!WARNING]  
+> Since UE6 will shift the focus away from Blueprint to other solutions. I have no plans to further work on this project. You can still submit issues and bugs and I will look into it, compatible with my limited free time, but otherwise I don't plan to develop it further.
+
 # UEBlueprint
 
 A stand alone implementation of the UE's Blueprint visual language editor
