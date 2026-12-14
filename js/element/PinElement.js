@@ -1,6 +1,5 @@
 import Configuration from "../Configuration.js"
 import pinTemplate from "../decoding/pinTemplate.js"
-import BooleanEntity from "../entity/BooleanEntity.js"
 import GuidEntity from "../entity/GuidEntity.js"
 import LinearColorEntity from "../entity/LinearColorEntity.js"
 import PinEntity from "../entity/PinEntity.js"
@@ -17,60 +16,21 @@ import IElement from "./IElement.js"
 export default class PinElement extends IElement {
 
     static properties = {
-        pinId: {
-            type: GuidEntity,
-            converter: {
-                fromAttribute: (value, type) => value
-                    ? GuidEntity.grammar.parse(value)
-                    : null,
-                toAttribute: (value, type) => value?.toString(),
-            },
-            attribute: "data-id",
-            reflect: true,
-        },
-        pinType: {
-            type: String,
-            attribute: "data-type",
-            reflect: true,
-        },
-        advancedView: {
-            type: String,
-            attribute: "data-advanced-view",
-            reflect: true,
-        },
-        color: {
-            type: LinearColorEntity,
-            converter: {
-                fromAttribute: (value, type) => value
-                    ? LinearColorEntity.getLinearColorFromAnyFormat().parse(value)
-                    : null,
-                /** @param {LinearColorEntity} value */
-                toAttribute: (value, type) => value?.toString() ?? "",
-            },
-            attribute: "data-color",
-            reflect: true,
-        },
-        defaultValue: {
-            type: String,
-            attribute: false,
-        },
-        isLinked: {
-            type: Boolean,
-            converter: BooleanEntity.booleanConverter,
-            attribute: "data-linked",
-            reflect: true,
-        },
-        pinDirection: {
-            type: String,
-            attribute: "data-direction",
-            reflect: true,
-        },
-        connectable: {
-            type: Boolean,
-            converter: BooleanEntity.booleanConverter,
-            attribute: "data-connectable",
-            reflect: true,
-        }
+        pinId: IElement.prop(GuidEntity, "data-id", {
+            fromAttribute: v => v ? GuidEntity.grammar.parse(v) : null,
+            toAttribute: v => v?.toString(),
+        }),
+        pinType: IElement.prop(String, "data-type"),
+        advancedView: IElement.prop(String, "data-advanced-view"),
+        color: IElement.prop(LinearColorEntity, "data-color", {
+            fromAttribute: v => v ? LinearColorEntity.getLinearColorFromAnyFormat().parse(v) : null,
+            /** @param {LinearColorEntity} v */
+            toAttribute: v => v?.toString() ?? "",
+        }),
+        defaultValue: IElement.prop(String),
+        isLinked: IElement.prop(Boolean, "data-linked"),
+        pinDirection: IElement.prop(String, "data-direction"),
+        connectable: IElement.prop(Boolean, "data-connectable"),
     }
 
     /** @type {NodeElement} */

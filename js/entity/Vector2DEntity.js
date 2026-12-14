@@ -12,11 +12,6 @@ export default class Vector2DEntity extends IEntity {
     }
     static grammar = this.createGrammar()
 
-    constructor(values) {
-        super(values)
-        /** @type {InstanceType<typeof Vector2DEntity.attributes.X>} */ this.X
-        /** @type {InstanceType<typeof Vector2DEntity.attributes.Y>} */ this.Y
-    }
 
     /** @returns {P<Vector2DEntity>} */
     static createGrammar() {

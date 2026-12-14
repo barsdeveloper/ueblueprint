@@ -14,13 +14,6 @@ export default class Vector4DEntity extends IEntity {
     }
     static grammar = this.createGrammar()
 
-    constructor(values) {
-        super(values)
-        /** @type {InstanceType<typeof Vector4DEntity.attributes.X>} */ this.X
-        /** @type {InstanceType<typeof Vector4DEntity.attributes.Y>} */ this.Y
-        /** @type {InstanceType<typeof Vector4DEntity.attributes.Z>} */ this.Z
-        /** @type {InstanceType<typeof Vector4DEntity.attributes.W>} */ this.W
-    }
 
     /** @returns {P<Vector4DEntity>} */
     static createGrammar() {

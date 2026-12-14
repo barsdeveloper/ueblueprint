@@ -208,80 +208,6 @@ export default class ObjectEntity extends IEntity {
             values = Object.fromEntries(entries)
         }
         super(values)
-
-        // Attributes
-        /** @type {ArrayEntity<typeof PinEntity | typeof UnknownPinEntity>} */ this.CustomProperties
-        /** @type {InstanceType<typeof ObjectEntity.attributes.AddedPins>} */ this.AddedPins
-        /** @type {InstanceType<typeof ObjectEntity.attributes.AdvancedPinDisplay>} */ this.AdvancedPinDisplay
-        /** @type {InstanceType<typeof ObjectEntity.attributes.Archetype>} */ this.Archetype
-        /** @type {InstanceType<typeof ObjectEntity.attributes.AxisKey>} */ this.AxisKey
-        /** @type {InstanceType<typeof ObjectEntity.attributes.bIsPureFunc>} */ this.bIsPureFunc
-        /** @type {InstanceType<typeof ObjectEntity.attributes.bDefaultsToPureFunc>} */ this.bDefaultsToPureFunc
-        /** @type {InstanceType<typeof ObjectEntity.attributes.BlueprintElementInstance>} */ this.BlueprintElementInstance
-        /** @type {InstanceType<typeof ObjectEntity.attributes.BlueprintElementType>} */ this.BlueprintElementType
-        /** @type {InstanceType<typeof ObjectEntity.attributes.Class>} */ this.Class
-        /** @type {InstanceType<typeof ObjectEntity.attributes.CommentColor>} */ this.CommentColor
-        /** @type {InstanceType<typeof ObjectEntity.attributes.ComponentPropertyName>} */ this.ComponentPropertyName
-        /** @type {InstanceType<typeof ObjectEntity.attributes.ConstA>} */ this.ConstA
-        /** @type {InstanceType<typeof ObjectEntity.attributes.ConstB>} */ this.ConstB
-        /** @type {InstanceType<typeof ObjectEntity.attributes.CustomFunctionName>} */ this.CustomFunctionName
-        /** @type {InstanceType<typeof ObjectEntity.attributes.DelegatePropertyName>} */ this.DelegatePropertyName
-        /** @type {InstanceType<typeof ObjectEntity.attributes.DelegateReference>} */ this.DelegateReference
-        /** @type {InstanceType<typeof ObjectEntity.attributes.EnabledState>} */ this.EnabledState
-        /** @type {InstanceType<typeof ObjectEntity.attributes.Enum>} */ this.Enum
-        /** @type {InstanceType<typeof ObjectEntity.attributes.EnumEntries>} */ this.EnumEntries
-        /** @type {InstanceType<typeof ObjectEntity.attributes.EventReference>} */ this.EventReference
-        /** @type {InstanceType<typeof ObjectEntity.attributes.ExportedNodes>} */ this.ExportedNodes
-        /** @type {InstanceType<typeof ObjectEntity.attributes.ExportPath>} */ this.ExportPath
-        /** @type {InstanceType<typeof ObjectEntity.attributes.FunctionDisplayName>} */ this.FunctionDisplayName
-        /** @type {InstanceType<typeof ObjectEntity.attributes.FunctionReference>} */ this.FunctionReference
-        /** @type {InstanceType<typeof ObjectEntity.attributes.FunctionScript>} */ this.FunctionScript
-        /** @type {InstanceType<typeof ObjectEntity.attributes.Graph>} */ this.Graph
-        /** @type {InstanceType<typeof ObjectEntity.attributes.HiGenGridSize>} */ this.HiGenGridSize
-        /** @type {InstanceType<typeof ObjectEntity.attributes.InputAxisKey>} */ this.InputAxisKey
-        /** @type {InstanceType<typeof ObjectEntity.attributes.InputKey>} */ this.InputKey
-        /** @type {InstanceType<typeof ObjectEntity.attributes.InputName>} */ this.InputName
-        /** @type {InstanceType<typeof ObjectEntity.attributes.InputPins>} */ this.InputPins
-        /** @type {InstanceType<typeof ObjectEntity.attributes.InputType>} */ this.InputType
-        /** @type {InstanceType<typeof ObjectEntity.attributes.MacroGraphReference>} */ this.MacroGraphReference
-        /** @type {InstanceType<typeof ObjectEntity.attributes.MaterialExpression>} */ this.MaterialExpression
-        /** @type {InstanceType<typeof ObjectEntity.attributes.MaterialExpressionComment>} */ this.MaterialExpressionComment
-        /** @type {InstanceType<typeof ObjectEntity.attributes.MaterialExpressionEditorX>} */ this.MaterialExpressionEditorX
-        /** @type {InstanceType<typeof ObjectEntity.attributes.MaterialExpressionEditorY>} */ this.MaterialExpressionEditorY
-        /** @type {InstanceType<typeof ObjectEntity.attributes.MaterialFunction>} */ this.MaterialFunction
-        /** @type {InstanceType<typeof ObjectEntity.attributes.Name>} */ this.Name
-        /** @type {InstanceType<typeof ObjectEntity.attributes.Node>} */ this.Node
-        /** @type {InstanceType<typeof ObjectEntity.attributes.NodeComment>} */ this.NodeComment
-        /** @type {InstanceType<typeof ObjectEntity.attributes.NodeHeight>} */ this.NodeHeight
-        /** @type {InstanceType<typeof ObjectEntity.attributes.NodePosX>} */ this.NodePosX
-        /** @type {InstanceType<typeof ObjectEntity.attributes.NodePosY>} */ this.NodePosY
-        /** @type {InstanceType<typeof ObjectEntity.attributes.NodeTitle>} */ this.NodeTitle
-        /** @type {InstanceType<typeof ObjectEntity.attributes.NodeTitleColor>} */ this.NodeTitleColor
-        /** @type {InstanceType<typeof ObjectEntity.attributes.NodeWidth>} */ this.NodeWidth
-        /** @type {InstanceType<typeof ObjectEntity.attributes.NumAdditionalInputs>} */ this.NumAdditionalInputs
-        /** @type {InstanceType<typeof ObjectEntity.attributes.ObjectRef>} */ this.ObjectRef
-        /** @type {InstanceType<typeof ObjectEntity.attributes.Operation>} */ this.Operation
-        /** @type {InstanceType<typeof ObjectEntity.attributes.OpName>} */ this.OpName
-        /** @type {InstanceType<typeof ObjectEntity.attributes.OutputPins>} */ this.OutputPins
-        /** @type {InstanceType<typeof ObjectEntity.attributes.ParameterName>} */ this.ParameterName
-        /** @type {InstanceType<typeof ObjectEntity.attributes.PCGNode>} */ this.PCGNode
-        /** @type {InstanceType<typeof ObjectEntity.attributes.SoundNode>} */ this.SoundNode
-        /** @type {InstanceType<typeof ObjectEntity.attributes.SoundWaveAssetPtr>} */ this.SoundWaveAssetPtr
-        /** @type {InstanceType<typeof ObjectEntity.attributes.PinNames>} */ this.PinNames
-        /** @type {InstanceType<typeof ObjectEntity.attributes.PinTags>} */ this.PinTags
-        /** @type {InstanceType<typeof ObjectEntity.attributes.PositionX>} */ this.PositionX
-        /** @type {InstanceType<typeof ObjectEntity.attributes.PositionY>} */ this.PositionY
-        /** @type {InstanceType<typeof ObjectEntity.attributes.ProxyFactoryFunctionName>} */ this.ProxyFactoryFunctionName
-        /** @type {InstanceType<typeof ObjectEntity.attributes.ScriptVariables>} */ this.ScriptVariables
-        /** @type {InstanceType<typeof ObjectEntity.attributes.SettingsInterface>} */ this.SettingsInterface
-        /** @type {InstanceType<typeof ObjectEntity.attributes.SizeX>} */ this.SizeX
-        /** @type {InstanceType<typeof ObjectEntity.attributes.SizeY>} */ this.SizeY
-        /** @type {InstanceType<typeof ObjectEntity.attributes.StructType>} */ this.StructType
-        /** @type {InstanceType<typeof ObjectEntity.attributes.SubgraphInstance>} */ this.SubgraphInstance
-        /** @type {InstanceType<typeof ObjectEntity.attributes.TargetType>} */ this.TargetType
-        /** @type {InstanceType<typeof ObjectEntity.attributes.Text>} */ this.Text
-        /** @type {InstanceType<typeof ObjectEntity.attributes.VariableReference>} */ this.VariableReference
-
         // Legacy nodes pins
         if (this["Pins"] instanceof ArrayEntity) {
             this["Pins"].valueOf().forEach(
@@ -507,30 +433,30 @@ export default class ObjectEntity extends IEntity {
         return this.getNameAndCounter()[1]
     }
 
+    #setInt(key, value) {
+        (this[key] ??= new IntegerEntity()).value = value
+    }
+
+    #subobject(ref) {
+        return ref ? this[Configuration.subObjectAttributeNameFromReference(ref, true)] : null
+    }
+
     getNodeWidth() {
-        return this.NodeWidth
-            ?? (this.isComment() ? Configuration.defaultCommentWidth : undefined)
+        return this.NodeWidth ?? (this.isComment() ? Configuration.defaultCommentWidth : undefined)
     }
 
     /** @param {Number} value */
     setNodeWidth(value) {
-        if (!this.NodeWidth) {
-            this.NodeWidth = new IntegerEntity()
-        }
-        this.NodeWidth.value = value
+        this.#setInt("NodeWidth", value)
     }
 
     getNodeHeight() {
-        return this.NodeHeight
-            ?? (this.isComment() ? Configuration.defaultCommentHeight : undefined)
+        return this.NodeHeight ?? (this.isComment() ? Configuration.defaultCommentHeight : undefined)
     }
 
     /** @param {Number} value */
     setNodeHeight(value) {
-        if (!this.NodeHeight) {
-            this.NodeHeight = new IntegerEntity()
-        }
-        this.NodeHeight.value = value
+        this.#setInt("NodeHeight", value)
     }
 
     getNodePosX() {
@@ -539,10 +465,7 @@ export default class ObjectEntity extends IEntity {
 
     /** @param {Number} value */
     setNodePosX(value) {
-        if (!this.NodePosX) {
-            this.NodePosX = new IntegerEntity()
-        }
-        this.NodePosX.value = Math.round(value)
+        this.#setInt("NodePosX", Math.round(value))
     }
 
     getNodePosY() {
@@ -551,10 +474,7 @@ export default class ObjectEntity extends IEntity {
 
     /** @param {Number} value */
     setNodePosY(value) {
-        if (!this.NodePosY) {
-            this.NodePosY = new IntegerEntity()
-        }
-        this.NodePosY.value = Math.round(value)
+        this.#setInt("NodePosY", Math.round(value))
     }
 
     getCustomproperties(canCreate = false) {
@@ -581,40 +501,28 @@ export default class ObjectEntity extends IEntity {
     }
 
     isEvent() {
-        switch (this.getClass()) {
-            case Configuration.paths.actorBoundEvent:
-            case Configuration.paths.componentBoundEvent:
-            case Configuration.paths.customEvent:
-            case Configuration.paths.event:
-            case Configuration.paths.inputAxisKeyEvent:
-            case Configuration.paths.inputVectorAxisEvent:
-                return true
-        }
-        return false
+        const p = Configuration.paths
+        return [
+            p.actorBoundEvent, p.componentBoundEvent, p.customEvent,
+            p.event, p.inputAxisKeyEvent, p.inputVectorAxisEvent,
+        ].includes(this.getClass())
     }
 
     isComment() {
-        switch (this.getClass()) {
-            case Configuration.paths.comment:
-            case Configuration.paths.materialGraphNodeComment:
-                return true
-        }
-        return false
+        const c = this.getClass()
+        return c === Configuration.paths.comment || c === Configuration.paths.materialGraphNodeComment
     }
 
     isMaterial() {
-        const classValue = this.getClass()
-        return classValue.startsWith("/Script/Engine.MaterialExpression")
-            || classValue.startsWith("/Script/InterchangeImport.MaterialExpression")
-            || classValue.startsWith("/Script/UnrealEd.MaterialGraph")
+        const c = this.getClass()
+        return c.startsWith("/Script/Engine.MaterialExpression")
+            || c.startsWith("/Script/InterchangeImport.MaterialExpression")
+            || c.startsWith("/Script/UnrealEd.MaterialGraph")
     }
 
     /** @return {ObjectEntity} */
     getMaterialSubobject() {
-        const expression = this.MaterialExpression ?? this.MaterialExpressionComment
-        return expression
-            ? this[Configuration.subObjectAttributeNameFromReference(expression, true)]
-            : null
+        return this.#subobject(this.MaterialExpression ?? this.MaterialExpressionComment)
     }
 
     isPcg() {
@@ -630,43 +538,26 @@ export default class ObjectEntity extends IEntity {
     }
 
     getBlueprintType() {
-        if (this.isMaterial()) {
-            return "MATERIAL"
-        }
-        if (this.isNiagara()) {
-            return "NIAGARA"
-        }
-        if (this.isPcg()) {
-            return "PCG Graph"
-        }
-        if (this.isSoundCue()) {
-            return "SOUND CUE"
-        }
-        return "BLUEPRINT"
+        return this.isMaterial() ? "MATERIAL"
+            : this.isNiagara() ? "NIAGARA"
+                : this.isPcg() ? "PCG Graph"
+                    : this.isSoundCue() ? "SOUND CUE"
+                        : "BLUEPRINT"
     }
 
     /** @return {ObjectEntity} */
     getPcgSubobject() {
-        const node = this.PCGNode
-        return node
-            ? this[Configuration.subObjectAttributeNameFromReference(node, true)]
-            : null
+        return this.#subobject(this.PCGNode)
     }
 
     /** @return {ObjectEntity} */
     getSoundCueSubobject() {
-        const node = this.SoundNode
-        return node
-            ? this[Configuration.subObjectAttributeNameFromReference(node, true)]
-            : null
+        return this.#subobject(this.SoundNode)
     }
 
     /** @return {ObjectEntity} */
     getSettingsObject() {
-        const settings = this.SettingsInterface
-        return settings
-            ? this[Configuration.subObjectAttributeNameFromReference(settings, true)]
-            : null
+        return this.#subobject(this.SettingsInterface)
     }
 
     /** @return {ObjectEntity} */
@@ -705,16 +596,8 @@ export default class ObjectEntity extends IEntity {
 
     /** @param {String} key */
     showProperty(key) {
-        switch (key) {
-            case "Class":
-            case "Name":
-            case "Archetype":
-            case "ExportPath":
-            case "CustomProperties":
-                // Serielized separately, check doWrite()
-                return false
-        }
-        return super.showProperty(key)
+        return !["Class", "Name", "Archetype", "ExportPath", "CustomProperties"].includes(key)
+            && super.showProperty(key)
     }
 
     /** @param {typeof ObjectEntity} Self */

@@ -9,22 +9,10 @@ export default class IFromToPositionedElement extends IElement {
 
     static properties = {
         ...super.properties,
-        originX: {
-            type: Number,
-            attribute: false,
-        },
-        originY: {
-            type: Number,
-            attribute: false,
-        },
-        targetX: {
-            type: Number,
-            attribute: false,
-        },
-        targetY: {
-            type: Number,
-            attribute: false,
-        },
+        originX: IElement.prop(Number),
+        originY: IElement.prop(Number),
+        targetX: IElement.prop(Number),
+        targetY: IElement.prop(Number),
     }
 
     constructor() {

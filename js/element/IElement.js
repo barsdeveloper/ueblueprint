@@ -1,11 +1,19 @@
 import { LitElement } from "lit"
 import Configuration from "../Configuration.js"
+import BooleanEntity from "../entity/BooleanEntity.js"
 
 /**
  * @template {IEntity} EntityT
  * @template {ITemplate} TemplateT
  */
 export default class IElement extends LitElement {
+
+    static prop = (type = String, attribute = false, converter = undefined) => ({
+        type,
+        attribute,
+        ...(attribute ? { reflect: true } : {}),
+        ...(converter ? { converter } : type === Boolean ? { converter: BooleanEntity.booleanConverter } : {}),
+    })
 
     /** @type {Blueprint} */
     #blueprint

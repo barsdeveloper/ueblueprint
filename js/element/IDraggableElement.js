@@ -11,22 +11,10 @@ export default class IDraggableElement extends IElement {
 
     static properties = {
         ...super.properties,
-        locationX: {
-            type: Number,
-            attribute: false,
-        },
-        locationY: {
-            type: Number,
-            attribute: false,
-        },
-        sizeX: {
-            type: Number,
-            attribute: false,
-        },
-        sizeY: {
-            type: Number,
-            attribute: false,
-        },
+        locationX: IElement.prop(Number),
+        locationY: IElement.prop(Number),
+        sizeX: IElement.prop(Number),
+        sizeY: IElement.prop(Number),
     }
     static dragEventName = Configuration.dragEventName
     static dragGeneralEventName = Configuration.dragGeneralEventName

@@ -166,7 +166,7 @@ ueb-node[data-type="/Script/BlueprintGraph.K2Node_VariableSet"] ueb-pin[data-dir
     margin-left: 5px;
     border: 1px solid #a0a0a0;
     border-radius: 3px;
-    padding: 0 4px 0 4px;
+    padding: 0 4px;
     color: #e0e0e0;
 
     &:hover,
@@ -230,7 +230,7 @@ ueb-pin[data-type="/Script/CoreUObject.LinearColor"] .ueb-pin-input {
 
 .ueb-pin-input-label {
     margin-left: 10px;
-    color: #777777;
+    color: #777;
 }
 
 .ueb-pin-input-label:first-child {

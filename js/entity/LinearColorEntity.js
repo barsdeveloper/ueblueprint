@@ -57,10 +57,6 @@ export default class LinearColorEntity extends IEntity {
             }
         }
         super(values)
-        /** @type {InstanceType<typeof LinearColorEntity.attributes.R>} */ this.R
-        /** @type {InstanceType<typeof LinearColorEntity.attributes.G>} */ this.G
-        /** @type {InstanceType<typeof LinearColorEntity.attributes.B>} */ this.B
-        /** @type {InstanceType<typeof LinearColorEntity.attributes.A>} */ this.A
         this.#updateHSV()
     }
 

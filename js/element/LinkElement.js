@@ -2,63 +2,26 @@ import { html, nothing } from "lit"
 import Configuration from "../Configuration.js"
 import SVGIcon from "../SVGIcon.js"
 import Utility from "../Utility.js"
-import BooleanEntity from "../entity/BooleanEntity.js"
-import LinkTemplate from "../template/LinkTemplate.js"
-import IFromToPositionedElement from "./IFromToPositionedElement.js"
 import LinearColorEntity from "../entity/LinearColorEntity.js"
+import LinkTemplate from "../template/LinkTemplate.js"
+import IElement from "./IElement.js"
+import IFromToPositionedElement from "./IFromToPositionedElement.js"
 
 /** @extends {IFromToPositionedElement<Object, LinkTemplate>} */
 export default class LinkElement extends IFromToPositionedElement {
 
     static properties = {
         ...super.properties,
-        dragging: {
-            type: Boolean,
-            attribute: "data-dragging",
-            converter: BooleanEntity.booleanConverter,
-            reflect: true,
-        },
-        originNode: {
-            type: String,
-            attribute: "data-origin-node",
-            reflect: true,
-        },
-        originPin: {
-            type: String,
-            attribute: "data-origin-pin",
-            reflect: true,
-        },
-        targetNode: {
-            type: String,
-            attribute: "data-target-node",
-            reflect: true,
-        },
-        targetPin: {
-            type: String,
-            attribute: "data-target-pin",
-            reflect: true,
-        },
-        originatesFromInput: {
-            type: Boolean,
-            attribute: "data-from-input",
-            converter: BooleanEntity.booleanConverter,
-            reflect: true,
-        },
-        color: {
-            type: LinearColorEntity,
-        },
-        svgPathD: {
-            type: String,
-            attribute: false,
-        },
-        linkMessageIcon: {
-            type: String,
-            attribute: false,
-        },
-        linkMessageText: {
-            type: String,
-            attribute: false,
-        },
+        dragging: IElement.prop(Boolean, "data-dragging"),
+        originNode: IElement.prop(String, "data-origin-node"),
+        originPin: IElement.prop(String, "data-origin-pin"),
+        targetNode: IElement.prop(String, "data-target-node"),
+        targetPin: IElement.prop(String, "data-target-pin"),
+        originatesFromInput: IElement.prop(Boolean, "data-from-input"),
+        color: { type: LinearColorEntity },
+        svgPathD: IElement.prop(String),
+        linkMessageIcon: IElement.prop(String),
+        linkMessageText: IElement.prop(String),
     }
 
     /** @type {PinElement} */
@@ -230,41 +193,34 @@ export default class LinkElement extends IFromToPositionedElement {
         this.target = null
     }
 
+    #setPinLocation(isTarget, location = null, canPostpone = true) {
+        if (location == null) {
+            const pin = isTarget ? this.target : this.origin
+            if (!pin) {
+                return
+            }
+            if (canPostpone && (!this.hasUpdated || !pin.hasUpdated)) {
+                Promise.all([this.updateComplete, pin.updateComplete])
+                    .then(() => this.#setPinLocation(isTarget, null, false))
+                return
+            }
+            location = pin.template.getLinkLocation()
+        }
+        if (isTarget) {
+            [this.targetX, this.targetY] = location
+        } else {
+            [this.originX, this.originY] = location
+        }
+    }
+
     /** @param {Coordinates} location */
     setOriginLocation(location = null, canPostpone = true) {
-        if (location == null) {
-            if (!this.origin) {
-                return
-            }
-            const self = this
-            if (canPostpone && (!this.hasUpdated || !this.origin.hasUpdated)) {
-                Promise.all([this.updateComplete, this.origin.updateComplete])
-                    .then(() => self.setOriginLocation(null, false))
-                return
-            }
-            location = this.origin.template.getLinkLocation()
-        }
-        const [x, y] = location
-        this.originX = x
-        this.originY = y
+        this.#setPinLocation(false, location, canPostpone)
     }
 
     /** @param {Coordinates} location */
     setTargetLocation(location = null, canPostpone = true) {
-        if (location == null) {
-            if (!this.target) {
-                return
-            }
-            const self = this
-            if (canPostpone && (!this.hasUpdated || !this.target.hasUpdated)) {
-                Promise.all([this.updateComplete, this.target.updateComplete])
-                    .then(() => self.setTargetLocation(null, false))
-                return
-            }
-            location = this.target.template.getLinkLocation()
-        }
-        this.targetX = location[0]
-        this.targetY = location[1]
+        this.#setPinLocation(true, location, canPostpone)
     }
 
     getInputPin(getSomething = false) {
@@ -327,49 +283,45 @@ export default class LinkElement extends IFromToPositionedElement {
         this.dragging = false
     }
 
+    #setMessage(icon = nothing, text = nothing) {
+        this.linkMessageIcon = icon
+        this.linkMessageText = text
+    }
+
     removeMessage() {
-        this.linkMessageIcon = nothing
-        this.linkMessageText = nothing
+        this.#setMessage()
     }
 
     setMessageConvertType() {
-        this.linkMessageIcon = SVGIcon.convert
-        this.linkMessageText = html`Convert ${this.origin.pinType} to ${this.target.pinType}.`
+        this.#setMessage(SVGIcon.convert, html`Convert ${this.origin.pinType} to ${this.target.pinType}.`)
     }
 
     setMessageCorrect() {
-        this.linkMessageIcon = SVGIcon.correct
-        this.linkMessageText = nothing
+        this.#setMessage(SVGIcon.correct)
     }
 
     setMessageReplace() {
-        this.linkMessageIcon = SVGIcon.correct
-        this.linkMessageText = nothing
+        this.#setMessage(SVGIcon.correct)
     }
 
     setMessageDirectionsIncompatible() {
-        this.linkMessageIcon = SVGIcon.reject
-        this.linkMessageText = html`Directions are not compatible.`
+        this.#setMessage(SVGIcon.reject, html`Directions are not compatible.`)
     }
 
     setMessagePlaceNode() {
-        this.linkMessageIcon = nothing
-        this.linkMessageText = html`Place a new node.`
+        this.#setMessage(nothing, html`Place a new node.`)
     }
 
     setMessageReplaceLink() {
-        this.linkMessageIcon = SVGIcon.correct
-        this.linkMessageText = html`Replace existing input connections.`
+        this.#setMessage(SVGIcon.correct, html`Replace existing input connections.`)
     }
 
     setMessageReplaceOutputLink() {
-        this.linkMessageIcon = SVGIcon.correct
-        this.linkMessageText = html`Replace existing output connections.`
+        this.#setMessage(SVGIcon.correct, html`Replace existing output connections.`)
     }
 
     setMessageSameNode() {
-        this.linkMessageIcon = SVGIcon.reject
-        this.linkMessageText = html`Both are on the same node.`
+        this.#setMessage(SVGIcon.reject, html`Both are on the same node.`)
     }
 
     /**
@@ -377,8 +329,9 @@ export default class LinkElement extends IFromToPositionedElement {
      * @param {PinElement} b
      */
     setMessageTypesIncompatible(a, b) {
-        this.linkMessageIcon = SVGIcon.reject
-        this.linkMessageText =
+        this.#setMessage(
+            SVGIcon.reject,
             html`${Utility.capitalFirstLetter(a.pinType)} is not compatible with ${Utility.capitalFirstLetter(b.pinType)}.`
+        )
     }
 }

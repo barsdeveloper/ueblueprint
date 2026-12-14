@@ -13,12 +13,6 @@ export default class RotatorEntity extends IEntity {
     }
     static grammar = this.createGrammar()
 
-    constructor(values) {
-        super(values)
-        /** @type {InstanceType<typeof RotatorEntity.attributes.R>} */ this.R
-        /** @type {InstanceType<typeof RotatorEntity.attributes.P>} */ this.P
-        /** @type {InstanceType<typeof RotatorEntity.attributes.Y>} */ this.Y
-    }
 
     /** @returns {P<RotatorEntity>} */
     static createGrammar() {

@@ -14,12 +14,6 @@ export default class MacroGraphReferenceEntity extends IEntity {
     }
     static grammar = this.createGrammar()
 
-    constructor(values) {
-        super(values)
-        /** @type {InstanceType<typeof MacroGraphReferenceEntity.attributes.MacroGraph>} */ this.MacroGraph
-        /** @type {InstanceType<typeof MacroGraphReferenceEntity.attributes.GraphBlueprint>} */ this.GraphBlueprint
-        /** @type {InstanceType<typeof MacroGraphReferenceEntity.attributes.GraphGuid>} */ this.GraphGuid
-    }
 
     /** @returns {P<MacroGraphReferenceEntity>} */
     static createGrammar() {

@@ -93,6 +93,7 @@ ueb-blueprint svg {
 
 .ueb-grid {
     --ueb-grid-line-actual-width: calc(var(--ueb-grid-line-width) / var(--ueb-scale));
+    --g-set: calc(var(--ueb-grid-set) * var(--ueb-grid-actual-size));
     position: absolute;
     min-width: 100%;
     min-height: 100%;
@@ -100,41 +101,17 @@ ueb-blueprint svg {
     height: calc((100% + 2 * var(--ueb-grid-expand)) / var(--ueb-scale));
     background-color: #262626;
     background-image:
-        /* Axis lines */
-        linear-gradient(var(--ueb-grid-axis-line-color),
-            var(--ueb-grid-axis-line-color)),
-        linear-gradient(var(--ueb-grid-axis-line-color),
-            var(--ueb-grid-axis-line-color)),
-        /* Dark bigger grid */
-        linear-gradient(to right,
-            var(--ueb-grid-set-line-color),
-            var(--ueb-grid-set-line-color) var(--ueb-grid-line-actual-width),
-            transparent var(--ueb-grid-line-actual-width),
-            transparent),
-        linear-gradient(to bottom,
-            var(--ueb-grid-set-line-color),
-            var(--ueb-grid-set-line-color) var(--ueb-grid-line-actual-width),
-            transparent var(--ueb-grid-line-actual-width),
-            transparent),
-        /* Light grid */
-        linear-gradient(to right,
-            var(--ueb-grid-line-color),
-            var(--ueb-grid-line-color) var(--ueb-grid-line-actual-width),
-            transparent var(--ueb-grid-line-actual-width),
-            transparent),
-        linear-gradient(to bottom,
-            var(--ueb-grid-line-color),
-            var(--ueb-grid-line-color) var(--ueb-grid-line-actual-width),
-            transparent var(--ueb-grid-line-actual-width),
-            transparent);
+        linear-gradient(var(--ueb-grid-axis-line-color), var(--ueb-grid-axis-line-color)),
+        linear-gradient(var(--ueb-grid-axis-line-color), var(--ueb-grid-axis-line-color)),
+        linear-gradient(to right, var(--ueb-grid-set-line-color) var(--ueb-grid-line-actual-width), transparent var(--ueb-grid-line-actual-width)),
+        linear-gradient(to bottom, var(--ueb-grid-set-line-color) var(--ueb-grid-line-actual-width), transparent var(--ueb-grid-line-actual-width)),
+        linear-gradient(to right, var(--ueb-grid-line-color) var(--ueb-grid-line-actual-width), transparent var(--ueb-grid-line-actual-width)),
+        linear-gradient(to bottom, var(--ueb-grid-line-color) var(--ueb-grid-line-actual-width), transparent var(--ueb-grid-line-actual-width));
     background-size:
-        /* Axis lines */
         100% var(--ueb-grid-line-actual-width),
         var(--ueb-grid-line-actual-width) 100%,
-        /* Dark bigger grid */
-        calc(var(--ueb-grid-set) * var(--ueb-grid-actual-size)) calc(var(--ueb-grid-set) * var(--ueb-grid-actual-size)),
-        calc(var(--ueb-grid-set) * var(--ueb-grid-actual-size)) calc(var(--ueb-grid-set) * var(--ueb-grid-actual-size)),
-        /* Light grid */
+        var(--g-set) var(--g-set),
+        var(--g-set) var(--g-set),
         var(--ueb-grid-actual-size) var(--ueb-grid-actual-size),
         var(--ueb-grid-actual-size) var(--ueb-grid-actual-size);
     background-position: calc(var(--ueb-translate-x) * 1px) calc(var(--ueb-translate-y) * 1px);
@@ -181,88 +158,34 @@ ueb-blueprint.ueb-zoom--11 {
 }
 
 ueb-selector {
+    --u: calc(1px / var(--ueb-scale));
+    --s1: transparent, transparent var(--u), #fff calc(2 * var(--u)), #fff calc(7 * var(--u)), transparent calc(7 * var(--u)), transparent calc(11 * var(--u));
+    --s2: #000, #000 calc(8 * var(--u)), transparent calc(9 * var(--u)), transparent calc(11 * var(--u));
     display: block;
     position: absolute;
     visibility: hidden;
-    top: 0;
-    left: 0;
+    inset: 0 auto auto 0;
     width: 0;
     height: 0;
     background-image:
-        /* Top */
-        repeating-linear-gradient(90deg,
-            transparent,
-            transparent calc(1px / var(--ueb-scale)),
-            white calc(2px / var(--ueb-scale)),
-            white calc(7px / var(--ueb-scale)),
-            transparent calc(7px / var(--ueb-scale)),
-            transparent calc(11px / var(--ueb-scale))),
-        repeating-linear-gradient(90deg,
-            black,
-            black calc(8px / var(--ueb-scale)),
-            transparent calc(9px / var(--ueb-scale)),
-            transparent calc(11px / var(--ueb-scale))),
-        /* Bottom */
-        repeating-linear-gradient(90deg,
-            transparent,
-            transparent calc(1px / var(--ueb-scale)),
-            white calc(2px / var(--ueb-scale)),
-            white calc(7px / var(--ueb-scale)),
-            transparent calc(7px / var(--ueb-scale)),
-            transparent calc(11px / var(--ueb-scale))),
-        repeating-linear-gradient(90deg,
-            black,
-            black calc(8px / var(--ueb-scale)),
-            transparent calc(9px / var(--ueb-scale)),
-            transparent calc(11px / var(--ueb-scale))),
-        /* Left */
-        repeating-linear-gradient(180deg,
-            transparent,
-            transparent calc(1px / var(--ueb-scale)),
-            white calc(1px / var(--ueb-scale)),
-            white calc(7px / var(--ueb-scale)),
-            transparent calc(7px / var(--ueb-scale)),
-            transparent calc(11px / var(--ueb-scale))),
-        repeating-linear-gradient(180deg,
-            black,
-            black calc(8px / var(--ueb-scale)),
-            transparent calc(9px / var(--ueb-scale)),
-            transparent calc(11px / var(--ueb-scale))),
-        /* Right */
-        repeating-linear-gradient(0deg,
-            transparent,
-            transparent calc(1px / var(--ueb-scale)),
-            white calc(2px / var(--ueb-scale)),
-            white calc(7px / var(--ueb-scale)),
-            transparent calc(7px / var(--ueb-scale)),
-            transparent calc(11px / var(--ueb-scale))),
-        repeating-linear-gradient(0deg,
-            black,
-            black calc(8px / var(--ueb-scale)),
-            transparent calc(9px / var(--ueb-scale)),
-            transparent calc(11px / var(--ueb-scale)));
+        repeating-linear-gradient(90deg, var(--s1)),
+        repeating-linear-gradient(90deg, var(--s2)),
+        repeating-linear-gradient(90deg, var(--s1)),
+        repeating-linear-gradient(90deg, var(--s2)),
+        repeating-linear-gradient(180deg, var(--s1)),
+        repeating-linear-gradient(180deg, var(--s2)),
+        repeating-linear-gradient(0deg, var(--s1)),
+        repeating-linear-gradient(0deg, var(--s2));
     background-size:
-        /* Top */
-        100% calc(1px / var(--ueb-scale)),
-        100% calc(3px / var(--ueb-scale)),
-        /* Bottom */
-        100% calc(1px / var(--ueb-scale)),
-        100% calc(3px / var(--ueb-scale)),
-        /* Left */
-        calc(1px / var(--ueb-scale)) 100%,
-        calc(3px / var(--ueb-scale)) 100%,
-        /* Right */
-        calc(1px / var(--ueb-scale)) 100%,
-        calc(3px / var(--ueb-scale)) 100%;
+        100% var(--u), 100% calc(3 * var(--u)),
+        100% var(--u), 100% calc(3 * var(--u)),
+        var(--u) 100%, calc(3 * var(--u)) 100%,
+        var(--u) 100%, calc(3 * var(--u)) 100%;
     background-position:
-        /* Top */
-        0 calc(1px / var(--ueb-scale)), 0 0,
-        /* Bottom */
-        0 calc(100% - 1px / var(--ueb-scale)), 0 100%,
-        /* Left */
-        calc(1px / var(--ueb-scale)) 0, 0 0,
-        /* Right */
-        calc(100% - 1px / var(--ueb-scale)) 0, 100% 0;
+        0 var(--u), 0 0,
+        0 calc(100% - var(--u)), 0 100%,
+        var(--u) 0, 0 0,
+        calc(100% - var(--u)) 0, 100% 0;
     background-repeat: no-repeat;
 }
 

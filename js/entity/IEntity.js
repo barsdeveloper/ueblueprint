@@ -160,12 +160,22 @@ export default class IEntity {
     /**
      * @template {typeof IEntity} T
      * @this {T}
+     * @param {String} prop
+     * @param {any} value
+     */
+    static #with(cls, prop, value) {
+        const result = cls.asUniqueClass()
+        result[prop] = value
+        return result
+    }
+
+    /**
+     * @template {typeof IEntity} T
+     * @this {T}
      * @param {String} value
      */
     static withLookbehind(value) {
-        const result = this.asUniqueClass()
-        result.lookbehind = value
-        return result
+        return IEntity.#with(this, "lookbehind", value)
     }
 
     /**
@@ -175,9 +185,7 @@ export default class IEntity {
      * @returns {T}
      */
     static withDefault(value = type => new type()) {
-        const result = this.asUniqueClass()
-        result.default = value
-        return result
+        return IEntity.#with(this, "default", value)
     }
 
     /**
@@ -185,9 +193,7 @@ export default class IEntity {
      * @this {T}
      */
     static flagNullable(value = true) {
-        const result = this.asUniqueClass()
-        result.nullable = value
-        return result
+        return IEntity.#with(this, "nullable", value)
     }
 
     /**
@@ -195,9 +201,7 @@ export default class IEntity {
      * @this {T}
      */
     static flagIgnored(value = true) {
-        const result = this.asUniqueClass()
-        result.ignored = value
-        return result
+        return IEntity.#with(this, "ignored", value)
     }
 
     /**
@@ -205,9 +209,7 @@ export default class IEntity {
      * @this {T}
      */
     static flagSerialized(value = true) {
-        const result = this.asUniqueClass()
-        result.serialized = value
-        return result
+        return IEntity.#with(this, "serialized", value)
     }
 
     /**
@@ -215,9 +217,7 @@ export default class IEntity {
      * @this {T}
      */
     static flagInlined(value = true) {
-        const result = this.asUniqueClass()
-        result.inlined = value
-        return result
+        return IEntity.#with(this, "inlined", value)
     }
 
     /**
@@ -225,9 +225,7 @@ export default class IEntity {
      * @this {T}
      */
     static flagQuoted(value = true) {
-        const result = this.asUniqueClass()
-        result.quoted = value
-        return result
+        return IEntity.#with(this, "quoted", value)
     }
 
     /**
@@ -235,9 +233,7 @@ export default class IEntity {
      * @this {T}
      */
     static flagSilent(value = true) {
-        const result = this.asUniqueClass()
-        result.silent = value
-        return result
+        return IEntity.#with(this, "silent", value)
     }
 
     /**
@@ -245,9 +241,7 @@ export default class IEntity {
      * @this {T}
      */
     static flagTrailing(value = true) {
-        const result = this.asUniqueClass()
-        result.trailing = value
-        return result
+        return IEntity.#with(this, "trailing", value)
     }
 
     /**

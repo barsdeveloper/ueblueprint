@@ -4,7 +4,6 @@ import IElement from "./element/IElement.js"
 import LinkElement from "./element/LinkElement.js"
 import NodeElement from "./element/NodeElement.js"
 import BlueprintEntity from "./entity/BlueprintEntity.js"
-import BooleanEntity from "./entity/BooleanEntity.js"
 import NiagaraClipboardContent from "./entity/objects/NiagaraClipboardContent.js"
 import BlueprintTemplate from "./template/BlueprintTemplate.js"
 
@@ -12,50 +11,15 @@ import BlueprintTemplate from "./template/BlueprintTemplate.js"
 export default class Blueprint extends IElement {
 
     static properties = {
-        blueprintType: {
-            type: String,
-            attribute: "data-type",
-            reflect: true,
-        },
-        selecting: {
-            type: Boolean,
-            attribute: "data-selecting",
-            reflect: true,
-            converter: BooleanEntity.booleanConverter,
-        },
-        scrolling: {
-            type: Boolean,
-            attribute: "data-scrolling",
-            reflect: true,
-            converter: BooleanEntity.booleanConverter,
-        },
-        focused: {
-            type: Boolean,
-            attribute: "data-focused",
-            reflect: true,
-            converter: BooleanEntity.booleanConverter,
-        },
-        zoom: {
-            type: Number,
-            attribute: "data-zoom",
-            reflect: true,
-        },
-        scrollX: {
-            type: Number,
-            attribute: false,
-        },
-        scrollY: {
-            type: Number,
-            attribute: false,
-        },
-        translateX: {
-            type: Number,
-            attribute: false,
-        },
-        translateY: {
-            type: Number,
-            attribute: false,
-        },
+        blueprintType: IElement.prop(String, "data-type"),
+        selecting: IElement.prop(Boolean, "data-selecting"),
+        scrolling: IElement.prop(Boolean, "data-scrolling"),
+        focused: IElement.prop(Boolean, "data-focused"),
+        zoom: IElement.prop(Number, "data-zoom"),
+        scrollX: IElement.prop(Number),
+        scrollY: IElement.prop(Number),
+        translateX: IElement.prop(Number),
+        translateY: IElement.prop(Number),
     }
     /** @param {NodeElement} node */
     static nodeBoundariesSupplier = node => {

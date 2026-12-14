@@ -9,67 +9,16 @@ import VariableAccessNodeTemplate from "../template/node/VariableAccessNodeTempl
 import VariableConversionNodeTemplate from "../template/node/VariableConversionNodeTemplate.js"
 import VariableOperationNodeTemplate from "../template/node/VariableOperationNodeTemplate.js"
 
-const niagaraOperationNodes = [
-    "Boolean::LogicEq",
-    "Boolean::LogicNEq",
-    "Integer::EnumNEq",
-    "Integer::EnumEq",
-    ...[
-        "Abs",
-        "Add",
-        "ArcCosine(Degrees)",
-        "ArcCosine(Radians)",
-        "ArcSine(Degrees)",
-        "ArcSine(Radians)",
-        "ArcTangent(Degrees)",
-        "ArcTangent(Radians)",
-        "Ceil",
-        "CmpEQ",
-        "CmpGE",
-        "CmpGT",
-        "CmpLE",
-        "CmpLT",
-        "CmpNEQ",
-        "Cosine(Degrees)",
-        "Cosine(Radians)",
-        "DegreesToRadians",
-        "Div",
-        "Dot",
-        "Exp",
-        "Exp2",
-        "Floor",
-        "FMod",
-        "Frac",
-        "Length",
-        "Lerp",
-        "Log",
-        "Log2",
-        "Madd",
-        "Max",
-        "Min",
-        "Mul",
-        "Negate",
-        "Normalize",
-        "OneMinus",
-        "PI",
-        "RadiansToDegrees",
-        "Rcp",
-        "RcpFast",
-        "Round",
-        "RSqrt",
-        "Sign",
-        "Sine(Degrees)",
-        "Sine(Radians)",
-        "Sqrt",
-        "Step",
-        "Subtract",
-        "Tangent(Degrees)",
-        "Tangent(Radians)",
-        "Trunc",
-        "TWO_PI",
-    ].map(v => "Numeric::" + v),
-    "Vector3::Cross",
-]
+const niagaraOperationNodes = new Set([
+    "Boolean::LogicEq", "Boolean::LogicNEq", "Integer::EnumNEq", "Integer::EnumEq", "Vector3::Cross",
+    ...["ArcCosine", "ArcSine", "ArcTangent", "Cosine", "Sine", "Tangent"]
+        .flatMap(t => [`Numeric::${t}(Degrees)`, `Numeric::${t}(Radians)`]),
+    ...(
+        "Abs Add Ceil CmpEQ CmpGE CmpGT CmpLE CmpLT CmpNEQ DegreesToRadians Div Dot Exp Exp2 Floor FMod Frac "
+        + "Length Lerp Log Log2 Madd Max Min Mul Negate Normalize OneMinus PI RadiansToDegrees Rcp RcpFast "
+        + "Round RSqrt Sign Sqrt Step Subtract Trunc TWO_PI"
+    ).split(" ").map(v => "Numeric::" + v),
+])
 
 const p = Configuration.paths
 const callClasses = new Set([p.callFunction, p.commutativeAssociativeBinaryOperator, p.callArrayFunction])
@@ -118,7 +67,7 @@ export default function nodeTemplateClass(nodeEntity) {
     if (className === p.metasoundEditorGraphExternalNode) {
         return nodeEntity["ClassName"]?.["Name"] == "Add" ? MetasoundOperationTemplate : MetasoundNodeTemplate
     }
-    if (className === p.niagaraNodeOp && niagaraOperationNodes.includes(nodeEntity.OpName?.toString())) {
+    if (className === p.niagaraNodeOp && niagaraOperationNodes.has(nodeEntity.OpName?.toString())) {
         return VariableOperationNodeTemplate
     }
     return classTemplates[className] ?? (nodeEntity.isEvent() ? EventNodeTemplate : NodeTemplate)

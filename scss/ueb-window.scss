@@ -1,5 +1,3 @@
-@use "style.scss";
-
 ueb-window {
     display: block;
     position: absolute;
@@ -102,6 +100,7 @@ ueb-color-handler {
 
 ueb-ui-slider {
     display: block;
+    max-width: 100%;
 }
 
 .ueb-color-picker-saturation ueb-ui-slider {
@@ -174,36 +173,10 @@ ueb-ui-slider {
     flex-grow: 1;
 }
 
-ueb-ui-slider {
-    max-width: 100%;
-}
-
-.ueb-color-picker-r .ueb-horizontal-slider>ueb-ui-slider {
-    width: calc(var(--ueb-color-r) * 100%);
-}
-
-.ueb-color-picker-g .ueb-horizontal-slider>ueb-ui-slider {
-    width: calc(var(--ueb-color-g) * 100%);
-}
-
-.ueb-color-picker-b .ueb-horizontal-slider>ueb-ui-slider {
-    width: calc(var(--ueb-color-b) * 100%);
-}
-
-.ueb-color-picker-a .ueb-horizontal-slider>ueb-ui-slider {
-    width: calc(var(--ueb-color-a) * 100%);
-}
-
-.ueb-color-picker-h .ueb-horizontal-slider>ueb-ui-slider {
-    width: calc(var(--ueb-color-h) * 100%);
-}
-
-.ueb-color-picker-s .ueb-horizontal-slider>ueb-ui-slider {
-    width: calc(var(--ueb-color-s) * 100%);
-}
-
-.ueb-color-picker-v .ueb-horizontal-slider>ueb-ui-slider {
-    width: calc(var(--ueb-color-v) * 100%);
+@each $ch in r, g, b, a, h, s, v {
+    .ueb-color-picker-#{$ch} .ueb-horizontal-slider>ueb-ui-slider {
+        width: calc(var(--ueb-color-#{$ch}) * 100%);
+    }
 }
 
 .ueb-color-picker-gradient {

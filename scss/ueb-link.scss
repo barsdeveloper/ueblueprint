@@ -1,5 +1,3 @@
-@use "style.scss";
-
 ueb-link {
     position: absolute;
     --ueb-link-color: rgb(var(--ueb-link-color-rgb));
@@ -55,7 +53,7 @@ ueb-link[data-dragging="true"] .ueb-link-message {
     border: 1px solid #000;
     border-radius: 2px;
     background: linear-gradient(to bottom, #2a2a2a 0, #151515 50%, #2a2a2a 100%);
-    color: var(--ueb-pin-dim-color);
+    color: var(--ueb-pin-color-dim);
     white-space: nowrap;
     z-index: 1000000;
 }

@@ -18,15 +18,6 @@ export default class KeyBindingEntity extends IEntity {
     }
     static grammar = this.createGrammar()
 
-    constructor(values) {
-        super(values)
-        /** @type {InstanceType<typeof KeyBindingEntity.attributes.ActionName>} */ this.ActionName
-        /** @type {InstanceType<typeof KeyBindingEntity.attributes.bShift>} */ this.bShift
-        /** @type {InstanceType<typeof KeyBindingEntity.attributes.bCtrl>} */ this.bCtrl
-        /** @type {InstanceType<typeof KeyBindingEntity.attributes.bAlt>} */ this.bAlt
-        /** @type {InstanceType<typeof KeyBindingEntity.attributes.bCmd>} */ this.bCmd
-        /** @type {InstanceType<typeof KeyBindingEntity.attributes.Key>} */ this.Key
-    }
 
     /** @returs {P<KeyBindingEntity>} */
     static createGrammar() {

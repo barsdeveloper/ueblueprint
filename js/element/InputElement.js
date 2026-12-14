@@ -1,4 +1,3 @@
-import BooleanEntity from "../entity/BooleanEntity.js"
 import InputTemplate from "../template/pin/InputTemplate.js"
 import IElement from "./IElement.js"
 
@@ -7,24 +6,9 @@ export default class InputElement extends IElement {
 
     static properties = {
         ...super.properties,
-        singleLine: {
-            type: Boolean,
-            attribute: "data-single-line",
-            converter: BooleanEntity.booleanConverter,
-            reflect: true,
-        },
-        selectOnFocus: {
-            type: Boolean,
-            attribute: "data-select-focus",
-            converter: BooleanEntity.booleanConverter,
-            reflect: true,
-        },
-        blurOnEnter: {
-            type: Boolean,
-            attribute: "data-blur-enter",
-            converter: BooleanEntity.booleanConverter,
-            reflect: true,
-        },
+        singleLine: IElement.prop(Boolean, "data-single-line"),
+        selectOnFocus: IElement.prop(Boolean, "data-select-focus"),
+        blurOnEnter: IElement.prop(Boolean, "data-blur-enter"),
     }
 
     constructor() {

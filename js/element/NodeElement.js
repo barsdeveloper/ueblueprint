@@ -1,12 +1,12 @@
 import Configuration from "../Configuration.js"
 import nodeTemplateClass from "../decoding/nodeTemplate.js"
 import nodeTitle from "../decoding/nodeTitle.js"
-import BooleanEntity from "../entity/BooleanEntity.js"
 import ObjectEntity from "../entity/ObjectEntity.js"
 import PinEntity from "../entity/PinEntity.js"
 import PinReferenceEntity from "../entity/PinReferenceEntity.js"
 import SymbolEntity from "../entity/SymbolEntity.js"
 import NodeTemplate from "../template/node/NodeTemplate.js"
+import IElement from "./IElement.js"
 import ISelectableDraggableElement from "./ISelectableDraggableElement.js"
 
 /** @extends {ISelectableDraggableElement<ObjectEntity, NodeTemplate>} */
@@ -14,37 +14,12 @@ export default class NodeElement extends ISelectableDraggableElement {
 
     static properties = {
         ...ISelectableDraggableElement.properties,
-        typePath: {
-            type: String,
-            attribute: "data-type",
-            reflect: true,
-        },
-        nodeTitle: {
-            type: String,
-            attribute: "data-title",
-            reflect: true,
-        },
-        advancedPinDisplay: {
-            type: String,
-            attribute: "data-advanced-display",
-            converter: SymbolEntity.attributeConverter,
-            reflect: true,
-        },
-        enabledState: {
-            type: String,
-            attribute: "data-enabled-state",
-            reflect: true,
-        },
-        nodeDisplayName: {
-            type: String,
-            attribute: false,
-        },
-        pureFunction: {
-            type: Boolean,
-            converter: BooleanEntity.booleanConverter,
-            attribute: "data-pure-function",
-            reflect: true,
-        },
+        typePath: IElement.prop(String, "data-type"),
+        nodeTitle: IElement.prop(String, "data-title"),
+        advancedPinDisplay: IElement.prop(String, "data-advanced-display", SymbolEntity.attributeConverter),
+        enabledState: IElement.prop(String, "data-enabled-state"),
+        nodeDisplayName: IElement.prop(String),
+        pureFunction: IElement.prop(Boolean, "data-pure-function"),
     }
     static dragEventName = Configuration.nodeDragEventName
     static dragGeneralEventName = Configuration.nodeDragGeneralEventName

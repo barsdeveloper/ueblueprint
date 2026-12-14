@@ -29,7 +29,11 @@ export default [
         plugins: [
             resolve({ browser: true }),
             minifyHTML({
-                minifyCSS: true,
+                options: {
+                    minifyOptions: {
+                        minifyCSS: false,
+                    },
+                },
             }),
             terser({
                 ecma: 2022,

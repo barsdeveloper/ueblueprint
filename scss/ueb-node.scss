@@ -23,17 +23,6 @@ ueb-node.ueb-node-style-comment {
     padding: 0;
 }
 
-ueb-node[data-selected="true"]>.ueb-node-border {
-    background-image:
-        linear-gradient(to right, #f1b000 0%, #f1b000 100%),
-        linear-gradient(to bottom, #f1b000 0%, #cc6700 100%),
-        linear-gradient(to right, #cc6700 0%, #cc6700 100%),
-        linear-gradient(to bottom, #f1b000 0%, #cc6700 100%);
-    background-size: 100% 7px, 7px 100%, 100% 7px, 7px 100%;
-    background-position: top, right, bottom, left;
-    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y;
-}
-
 .ueb-zoom--2 ueb-node[data-selected="true"]>.ueb-node-border {
     background: none !important;
     outline: 3px solid #ff8d00;
@@ -60,10 +49,6 @@ ueb-node[data-selected="true"]>.ueb-node-border {
     border-radius: var(--ueb-node-radius);
     background: rgba(14, 16, 10, 0.8);
     overflow: hidden;
-}
-
-.ueb-zoom--2 .ueb-node-wrapper {
-    background: rgb(14, 16, 10);
 }
 
 ueb-node.ueb-node-style-operation .ueb-node-wrapper {
@@ -217,18 +202,7 @@ ueb-node.ueb-node-has-inputs .ueb-node-inputs {
     grid-area: development;
     margin-top: 4px;
     padding: 2px;
-    background: repeating-linear-gradient(-45deg,
-            transparent 0,
-            #57590a 1px,
-            #57590a 11px,
-            transparent 12px,
-            transparent 24px);
-    background: repeating-linear-gradient(-45deg,
-            transparent 0,
-            #57590a 1px,
-            #57590a 11px,
-            transparent 12px,
-            transparent 24px);
+    background: repeating-linear-gradient(-45deg, transparent 0, #57590a 1px 11px, transparent 12px 24px);
     text-align: center;
 }
 
@@ -399,17 +373,9 @@ ueb-node.ueb-node-style-comment .ueb-node-wrapper {
         width: 16px;
         height: 16px;
         background: linear-gradient(135deg,
-                transparent 50%,
-                #fff 50%,
-                #fff calc(50% + 2px),
-                transparent calc(50% + 2px),
-                transparent calc(50% + 3px),
-                #fff calc(50% + 3px),
-                #fff calc(50% + 5px),
-                transparent calc(50% + 5px),
-                transparent calc(50% + 7px),
-                #fff calc(50% + 7px),
-                #fff calc(50% + 9px),
+                transparent 50%, #fff 50% calc(50% + 2px),
+                transparent calc(50% + 2px) calc(50% + 3px), #fff calc(50% + 3px) calc(50% + 5px),
+                transparent calc(50% + 5px) calc(50% + 7px), #fff calc(50% + 7px) calc(50% + 9px),
                 transparent calc(50% + 9px));
     }
 }

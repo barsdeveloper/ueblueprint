@@ -17,12 +17,6 @@ export default class LocalizedTextEntity extends IEntity {
     }
     static grammar = this.createGrammar()
 
-    constructor(values = {}) {
-        super(values)
-        /** @type {InstanceType<typeof LocalizedTextEntity.attributes.namespace>} */ this.namespace
-        /** @type {InstanceType<typeof LocalizedTextEntity.attributes.key>} */ this.key
-        /** @type {InstanceType<typeof LocalizedTextEntity.attributes.value>} */ this.value
-    }
 
     /** @returns {P<LocalizedTextEntity>} */
     static createGrammar() {

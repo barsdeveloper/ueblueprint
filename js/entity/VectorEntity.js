@@ -13,12 +13,6 @@ export default class VectorEntity extends IEntity {
     }
     static grammar = this.createGrammar()
 
-    constructor(values) {
-        super(values)
-        /** @type {InstanceType<typeof VectorEntity.attributes.X>} */ this.X
-        /** @type {InstanceType<typeof VectorEntity.attributes.Y>} */ this.Y
-        /** @type {InstanceType<typeof VectorEntity.attributes.Z>} */ this.Z
-    }
 
     /** @returns {P<VectorEntity>} */
     static createGrammar() {

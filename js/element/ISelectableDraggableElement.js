@@ -1,5 +1,5 @@
 import Configuration from "../Configuration.js"
-import BooleanEntity from "../entity/BooleanEntity.js"
+import IElement from "./IElement.js"
 import IDraggableElement from "./IDraggableElement.js"
 
 /**
@@ -11,12 +11,7 @@ export default class ISelectableDraggableElement extends IDraggableElement {
 
     static properties = {
         ...super.properties,
-        selected: {
-            type: Boolean,
-            attribute: "data-selected",
-            reflect: true,
-            converter: BooleanEntity.booleanConverter,
-        },
+        selected: IElement.prop(Boolean, "data-selected"),
     }
 
     /** @param {UEBDragEvent} e */
