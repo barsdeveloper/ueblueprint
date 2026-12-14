@@ -43,7 +43,7 @@ const sameKeys = [
 ];
 
 class Configuration {
-    static VERSION = "3.0.0"
+    static VERSION = "3.1.0"
     static nodeColors = {
         black: i$5`20, 20, 20`,
         blue: i$5`84, 122, 156`,
