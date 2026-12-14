@@ -25,10 +25,12 @@ export default class KeyboardEnableZoom extends KeyboardShortcut {
 
     fire() {
         this.#zoomInputObject = this.blueprint.template.getZoomInputObject()
-        this.#zoomInputObject.enableZoonIn = true
+        this.#zoomInputObject.enableZoomIn = true
     }
 
     unfire() {
-        this.#zoomInputObject.enableZoonIn = false
+        if (this.#zoomInputObject) {
+            this.#zoomInputObject.enableZoomIn = false
+        }
     }
 }

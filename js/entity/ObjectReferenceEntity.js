@@ -104,11 +104,11 @@ export default class ObjectReferenceEntity extends IEntity {
     }
 
     getName(dropCounter = false) {
+        if (dropCounter) {
+            return Utility.getNameFromPath(this.path.replace(/_C$/, ""), true)
+        }
         if (!this.#name) {
-            if (!dropCounter) {
-                return this.#name = Utility.getNameFromPath(this.path.replace(/_C$/, ""), dropCounter)
-            }
-            return Utility.getNameFromPath(this.path.replace(/_C$/, ""), dropCounter)
+            this.#name = Utility.getNameFromPath(this.path.replace(/_C$/, ""), false)
         }
         return this.#name
     }

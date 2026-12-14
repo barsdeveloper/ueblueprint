@@ -8,7 +8,6 @@ export default class SimpleSerializationVector4DEntity extends Vector4DEntity {
 
     /** @returns {P<SimpleSerializationVector4DEntity> } */
     static createGrammar() {
-        const number = Grammar.numberRegexSource
         return P.alt(
             P.regArray(new RegExp(
                 `(${Grammar.numberRegexSource})`

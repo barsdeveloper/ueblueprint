@@ -116,10 +116,8 @@ export default class Utility {
             throw new TypeError("Expected keys to be an array.")
         }
         if (keys.length == 1) {
-            if (keys[0] in target || target[keys[0]] === undefined) {
-                target[keys[0]] = value
-                return true
-            }
+            target[keys[0]] = value
+            return true
         } else if (keys.length > 0) {
             if (!(target[keys[0]] instanceof Object)) {
                 target[keys[0]] = new defaultDictType()
@@ -259,7 +257,7 @@ export default class Utility {
     /** @param {String} pathValue */
     static getNameFromPath(pathValue, dropCounter = false) {
         // From end to the first "/" or "."
-        const regex = dropCounter ? /([^\.\/]+?)(?:_\d+)$/ : /([^\.\/]+)$/
+        const regex = dropCounter ? /([^\.\/]+?)(?:_\d+)?$/ : /([^\.\/]+)$/
         return pathValue.match(regex)?.[1] ?? ""
     }
 

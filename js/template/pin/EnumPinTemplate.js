@@ -23,10 +23,11 @@ export default class EnumPinTemplate extends IInputPinTemplate {
                     k = new StringEntity("None")
                 }
                 return [
-                    k,
-                    this.element.nodeElement.getPinEntities().find(pinEntity => k === pinEntity.PinName)
-                        ?.PinFriendlyName.toString()
-                    ?? k
+                    k.toString(),
+                    this.element.nodeElement.getPinEntities()
+                        .find(pinEntity => k.toString() === pinEntity.PinName?.toString())
+                        ?.PinFriendlyName?.toString()
+                    ?? k.toString()
                 ]
             })
             ?? Configuration.CommonEnums[this.element.entity.getSubCategory()]?.map(k =>
@@ -36,7 +37,7 @@ export default class EnumPinTemplate extends IInputPinTemplate {
             )
             ?? []
         const defaultEntry = this.element.getDefaultValue()?.toString()
-        if (!this.#dropdownEntries.find(([k, v]) => k === defaultEntry)) {
+        if (defaultEntry !== undefined && !this.#dropdownEntries.find(([k, v]) => k === defaultEntry)) {
             this.#dropdownEntries.push([defaultEntry, Utility.formatStringName(defaultEntry)])
         }
         this.element.requestUpdate()
@@ -47,7 +48,7 @@ export default class EnumPinTemplate extends IInputPinTemplate {
             <ueb-dropdown
                 class="ueb-pin-input-wrapper ueb-pin-input"
                 .options="${this.#dropdownEntries}"
-                .selectedOption="${this.element.defaultValue}"
+                .selectedOption="${this.element.defaultValue?.toString() ?? ""}"
             >
             </ueb-dropdown>
         `
@@ -69,7 +70,7 @@ export default class EnumPinTemplate extends IInputPinTemplate {
      * @param {String[]} rawValues
      */
     setDefaultValue(values = [], rawValues) {
-        const value = this.element.getDefaultValue()
+        const value = this.element.getDefaultValue(true)
         value.value = values[0]
         this.element.setDefaultValue(value)
         this.element.requestUpdate()

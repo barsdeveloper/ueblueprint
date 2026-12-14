@@ -35,7 +35,8 @@ export default class Vector4DPinTemplate extends INumericPinTemplate {
         vector.Y.value = values[1]
         vector.Z.value = values[2]
         vector.W.value = values[3]
-        this.element.requestUpdate("DefaultValue", vector)
+        this.element.setDefaultValue(vector)
+        this.element.requestUpdate()
     }
 
     renderInput() {

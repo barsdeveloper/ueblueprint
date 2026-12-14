@@ -59,6 +59,9 @@ export default class MouseClick extends IPointing {
         }
     }
 
+    /** @param {MouseEvent} e */
+    #contextMenuHandler = e => e.preventDefault()
+
     clickedPosition = [0, 0]
 
     /**
@@ -86,12 +89,15 @@ export default class MouseClick extends IPointing {
     listenEvents() {
         this.target.addEventListener("mousedown", this.#mouseDownHandler)
         if (this.options.clickButton === Configuration.mouseRightClickButton) {
-            this.target.addEventListener("contextmenu", e => e.preventDefault())
+            this.target.addEventListener("contextmenu", this.#contextMenuHandler)
         }
     }
 
     unlistenEvents() {
         this.target.removeEventListener("mousedown", this.#mouseDownHandler)
+        if (this.options.clickButton === Configuration.mouseRightClickButton) {
+            this.target.removeEventListener("contextmenu", this.#contextMenuHandler)
+        }
     }
 
     /* Subclasses will override the following methods */

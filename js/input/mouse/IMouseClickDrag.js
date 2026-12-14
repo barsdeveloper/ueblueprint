@@ -137,6 +137,9 @@ export default class IMouseClickDrag extends IPointing {
         }
     }
 
+    /** @param {MouseEvent} e */
+    #contextMenuHandler = e => e.preventDefault()
+
     #trackingMouse = false
     #movementListenedElement
     #draggableElement
@@ -177,13 +180,16 @@ export default class IMouseClickDrag extends IPointing {
         super.listenEvents()
         this.#draggableElement.addEventListener("mousedown", this.#mouseDownHandler)
         if (this.options.clickButton === Configuration.mouseRightClickButton) {
-            this.#draggableElement.addEventListener("contextmenu", e => e.preventDefault())
+            this.#draggableElement.addEventListener("contextmenu", this.#contextMenuHandler)
         }
     }
 
     unlistenEvents() {
         super.unlistenEvents()
         this.#draggableElement.removeEventListener("mousedown", this.#mouseDownHandler)
+        if (this.options.clickButton === Configuration.mouseRightClickButton) {
+            this.#draggableElement.removeEventListener("contextmenu", this.#contextMenuHandler)
+        }
     }
 
     getEvent(eventName) {

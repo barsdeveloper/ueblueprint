@@ -1,4 +1,3 @@
-import Configuration from "../../Configuration.js"
 import ElementFactory from "../../element/ElementFactory.js"
 import IMouseClickDrag from "./IMouseClickDrag.js"
 
@@ -118,11 +117,6 @@ export default class MouseCreateLink extends IMouseClickDrag {
                     } else {
                         this.enteredPin = oppositePin
                     }
-                }
-            } else if (this.enteredPin.isKnot()) {
-                if (this.link.origin.isOutput()) {
-                    // Knot uses by default the output pin, let's switch to keep it coherent with the origin node we have
-                    this.enteredPin = /** @type {KnotPinTemplate} */(this.enteredPin.template).getoppositePin()
                 }
             }
             if (!this.link.origin.getLinks().find(ref => ref.equals(this.enteredPin.createPinReference()))) {

@@ -26,7 +26,8 @@ export default class RotatorPinTemplate extends INumericPinTemplate {
         rotator.R.value = values[0] // Roll
         rotator.P.value = values[1] // Pitch
         rotator.Y.value = values[2] // Yaw
-        this.element.requestUpdate("DefaultValue", rotator)
+        this.element.setDefaultValue(rotator)
+        this.element.requestUpdate()
     }
 
     renderInput() {

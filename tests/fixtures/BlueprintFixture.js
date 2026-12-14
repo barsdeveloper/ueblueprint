@@ -114,7 +114,7 @@ export default class BlueprintFixture {
         const url = `http://127.0.0.1:${this.#port}/debug.html`
         for (let i = 0; i < 1E4; ++i) {
             try {
-                await this.page.goto(url, { waitUntil: "domcontentloaded" })
+                await this.page.goto(url, { waitUntil: "load" })
                 break
             } catch (e) {
                 if (e.message.includes("ERR_CONNECTION_REFUSED")) {
@@ -128,9 +128,10 @@ export default class BlueprintFixture {
     }
 
     async removeNodes() {
-        return await this.#blueprintLocator.evaluate(blueprint =>
+        return await this.#blueprintLocator.evaluate(blueprint => {
+            blueprint.querySelectorAll("ueb-window").forEach(w => w.remove())
             blueprint.removeGraphElement(...blueprint.getNodes())
-        )
+        })
     }
 
     /** @param {String} text */

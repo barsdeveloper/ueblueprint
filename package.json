@@ -25,19 +25,18 @@
   },
   "homepage": "https://github.com/barsdeveloper/ueblueprint#readme",
   "devDependencies": {
-    "@playwright/test": "1",
-    "@rollup/plugin-node-resolve": "^16",
-    "@rollup/plugin-terser": "^1",
-    "concurrently": "^9",
-    "http-server": "^14",
-    "rollup": "^4 || ^3 || ^2",
-    "rollup-plugin-copy": "^3",
-    "@lit-labs/rollup-plugin-minify-html-literals": "^0 || ^1",
-    "sass": "^1",
-    "terser": "^5"
+    "@lit-labs/rollup-plugin-minify-html-literals": "^0.2.0",
+    "@playwright/test": "^1.66.0",
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "@rollup/plugin-terser": "^1.1.0",
+    "http-server": "^14.1.1",
+    "rollup": "^4.71.0",
+    "rollup-plugin-copy": "^3.5.0",
+    "sass": "^1.109.0",
+    "terser": "^5.51.4"
   },
   "dependencies": {
-    "lit": "^3",
-    "parsernostrum": "^1"
+    "lit": "^3.3.3",
+    "parsernostrum": "^1.2.6"
   }
 }

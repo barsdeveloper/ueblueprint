@@ -8,7 +8,7 @@ export default class StringPinTemplate extends IInputPinTemplate {
      * @param {String[]} rawValues
      */
     setDefaultValue(values = [], rawValues) {
-        const value = this.element.getDefaultValue()
+        const value = this.element.getDefaultValue(true)
         value.value = values[0]
         this.element.setDefaultValue(value)
         this.element.requestUpdate()

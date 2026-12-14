@@ -88,12 +88,11 @@ export default class LinkTemplate extends IFromToPositionedTemplate {
 
         // Switch visual input/output pins if allowed and makes sense
         if (originPin && targetPin) {
-            let directionsCheckedKnot
             if (originPin.isKnot() && originPin.hasUpdated) {
-                /** @type {KnotNodeTemplate} */(originPin.nodeElement.template).checkSwtichDirectionsVisually()
+                /** @type {KnotNodeTemplate} */(originPin.nodeElement.template).checkSwitchDirectionsVisually()
             }
             if (targetPin.isKnot() && targetPin.hasUpdated) {
-                /** @type {KnotNodeTemplate} */(targetPin.nodeElement.template).checkSwtichDirectionsVisually()
+                /** @type {KnotNodeTemplate} */(targetPin.nodeElement.template).checkSwitchDirectionsVisually()
             }
         }
 

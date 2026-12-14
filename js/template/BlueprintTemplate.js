@@ -45,7 +45,6 @@ export default class BlueprintTemplate extends ITemplate {
     #zoomInputObject
 
     /** @type {HTMLElement} */ headerElement
-    /** @type {HTMLElement} */ overlayElement
     /** @type {HTMLElement} */ viewportElement
     /** @type {SelectorElement} */ selectorElement
     /** @type {HTMLElement} */ gridElement
@@ -177,7 +176,6 @@ export default class BlueprintTemplate extends ITemplate {
     firstUpdated(changedProperties) {
         super.firstUpdated(changedProperties)
         this.headerElement = this.blueprint.querySelector('.ueb-viewport-header')
-        this.overlayElement = this.blueprint.querySelector('.ueb-viewport-overlay')
         this.viewportElement = this.blueprint.querySelector('.ueb-viewport-body')
         this.selectorElement = this.blueprint.querySelector('ueb-selector')
         this.gridElement = this.viewportElement.querySelector(".ueb-grid")
@@ -209,17 +207,16 @@ export default class BlueprintTemplate extends ITemplate {
         }
         if (changedProperties.has("zoom")) {
             this.blueprint.style.setProperty("--ueb-scale", this.blueprint.getScale())
-            const previousZoom = changedProperties.get("zoom")
-            const minZoom = Math.min(previousZoom, this.blueprint.zoom)
-            const maxZoom = Math.max(previousZoom, this.blueprint.zoom)
-            const classes = Utility.range(minZoom, maxZoom)
+            const previousZoom = changedProperties.get("zoom") ?? 0
             const getClassName = v => `ueb-zoom-${v}`
             if (previousZoom < this.blueprint.zoom) {
+                const classes = Utility.range(previousZoom, this.blueprint.zoom)
                 this.blueprint.classList.remove(...classes.filter(v => v < 0).map(getClassName))
-                this.blueprint.classList.add(...classes.filter(v => v > 0).map(getClassName))
-            } else {
+                this.blueprint.classList.add(...Utility.range(previousZoom + 1, this.blueprint.zoom + 1).filter(v => v > 0).map(getClassName))
+            } else if (previousZoom > this.blueprint.zoom) {
+                const classes = Utility.range(this.blueprint.zoom + 1, previousZoom + 1)
                 this.blueprint.classList.remove(...classes.filter(v => v > 0).map(getClassName))
-                this.blueprint.classList.add(...classes.filter(v => v < 0).map(getClassName))
+                this.blueprint.classList.add(...Utility.range(this.blueprint.zoom, previousZoom).filter(v => v < 0).map(getClassName))
             }
         }
     }
@@ -248,14 +245,6 @@ export default class BlueprintTemplate extends ITemplate {
 
     getZoomInputObject() {
         return this.#zoomInputObject
-    }
-
-    /**
-     * @param {Number} x
-     * @param {Number} y
-     */
-    isPointVisible(x, y) {
-        return false
     }
 
     gridTopVisibilityBoundary() {

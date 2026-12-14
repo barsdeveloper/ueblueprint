@@ -50,11 +50,10 @@ export default class KnotPinTemplate extends MinimalPinTemplate {
                         current = /** @type {KnotPinTemplate} */(current.getoppositePin().template)
                         current.#setType(type)
                         propagated.push(
-                            ...current.element.getLinks().map(r => (
-                        /** @type {KnotPinTemplate} */(
-                                    this.blueprint.getPin(r).template
-                                )
-                            ))
+                            ...current.element.getLinks()
+                                .map(r => this.blueprint.getPin(r))
+                                .filter(p => p?.isKnot() && !propagated.includes(/** @type {KnotPinTemplate} */(p.template)))
+                                .map(p => /** @type {KnotPinTemplate} */(p.template))
                         )
 
                     }

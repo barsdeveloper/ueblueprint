@@ -300,7 +300,7 @@ export default class Configuration {
             "Virtual Normal",
             "Virtual Mask",
             "Virtual Linear Color",
-            "Virtual Linear Grayscal",
+            "Virtual Linear Grayscale",
         ],
         [this.paths.eNiagara_Float4Channel]: [
             ["NewEnumerator0", "R"],
@@ -384,6 +384,7 @@ export default class Configuration {
         "G": "KeyG",
         "H": "KeyH",
         "I": "KeyI",
+        "J": "KeyJ",
         "K": "KeyK",
         "L": "KeyL",
         "M": "KeyM",

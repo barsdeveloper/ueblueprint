@@ -16,8 +16,7 @@ export default class ByteEntity extends IntegerEntity {
     }
 
     /** @returns {P<ByteEntity>} */
-    createGrammar() {
-        // @ts-expect-error
+    static createGrammar() {
         return P.numberByte.map(v => new this(v))
     }
 }

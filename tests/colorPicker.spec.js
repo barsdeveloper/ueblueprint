@@ -4,8 +4,7 @@ import { expect, test } from "./fixtures/test.js"
 
 test.describe("Color picker", () => {
 
-    test.beforeAll(async ({ blueprintPage }) => {
-        await blueprintPage.removeNodes()
+    test.beforeEach(async ({ blueprintPage }) => {
         await blueprintPage.paste(String.raw`
             Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_0"
                 FunctionReference=(MemberParent=/Script/CoreUObject.Class'"/Script/UMG.WidgetBlueprintLibrary"',MemberName="DrawBox")

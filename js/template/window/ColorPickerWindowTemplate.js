@@ -105,6 +105,7 @@ export default class ColorPickerWindowTemplate extends WindowTemplate {
 
     /** @param {PropertyValues} changedProperties */
     firstUpdated(changedProperties) {
+        super.firstUpdated(changedProperties)
         this.#wheelHandler = this.element.querySelector(".ueb-color-picker-wheel ueb-color-handler")
         this.#saturationSlider = this.element.querySelector(".ueb-color-picker-saturation ueb-ui-slider")
         this.#valueSlider = this.element.querySelector(".ueb-color-picker-value ueb-ui-slider")
@@ -186,8 +187,8 @@ export default class ColorPickerWindowTemplate extends WindowTemplate {
         let channelLetter = ""
         let channelValue = 0
         let background = ""
-        const getCommonBackground = channel =>
-            `linear-gradient(to right, #${this.#colorHexReplace(channel, '00', true)}, #${this.#colorHexReplace(channel, 'ff', true)})`
+        const getCommonBackground = (channel, opaque = true) =>
+            `linear-gradient(to right, #${this.#colorHexReplace(channel, '00', opaque)}, #${this.#colorHexReplace(channel, 'ff', opaque)})`
         switch (channel) {
             case 0:
                 channelLetter = "r"
@@ -207,7 +208,7 @@ export default class ColorPickerWindowTemplate extends WindowTemplate {
             case 3:
                 channelLetter = "a"
                 channelValue = this.color.A.value
-                background = `${Configuration.alphaPattern}, ${getCommonBackground(channel)}`
+                background = `${getCommonBackground(channel, false)}, ${Configuration.alphaPattern}`
                 break
             case 4:
                 channelLetter = "h"
@@ -256,6 +257,7 @@ export default class ColorPickerWindowTemplate extends WindowTemplate {
     }
 
     renderContent() {
+        this.fullColor.setFromHSVA(this.color.H.value, 1, 1, 1)
         const theta = this.color.H.value * 2 * Math.PI
         const style = {
             "--ueb-color-r": this.color.R.toString(),

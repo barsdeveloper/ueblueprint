@@ -121,6 +121,7 @@ export default class KeyboardShortcut extends IInput {
 
     unlistenEvents() {
         document.removeEventListener("keydown", this.keyDownHandler)
+        document.removeEventListener("keyup", this.keyUpHandler)
     }
 
     /* Subclasses can override */

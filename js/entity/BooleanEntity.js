@@ -5,9 +5,7 @@ export default class BooleanEntity extends IEntity {
 
     static grammar = this.createGrammar()
     static booleanConverter = {
-        fromAttribute: (value, type) => {
-            value ? "true" : "false"
-        },
+        fromAttribute: (value, type) => value === "true",
         toAttribute: (value, type) => {
             if (value === true) {
                 return "true"

@@ -22,9 +22,11 @@ import BlueprintFixture from "./BlueprintFixture.js"
  */
 
 export const test = /**
-@type {typeof base.extend<{}, {
-    sharedContext: import("@playwright/test").BrowserContext,
+@type {typeof base.extend<{
     blueprintPage: BlueprintFixture,
+}, {
+    sharedContext: import("@playwright/test").BrowserContext,
+    sharedBlueprintPage: BlueprintFixture,
 }>}
 */(base.extend)(
     {
@@ -33,14 +35,18 @@ export const test = /**
             await use(context)
             await context.close()
         }, { scope: "worker" }],
-        blueprintPage: [async ({ sharedContext }, use) => {
+        sharedBlueprintPage: [async ({ sharedContext }, use) => {
             const page = await sharedContext.newPage()
             const blueprintPage = new BlueprintFixture(page)
             await blueprintPage.setup()
             await use(blueprintPage)
             await blueprintPage.cleanup()
             await page.close()
-        }, { scope: "worker" }]
+        }, { scope: "worker" }],
+        blueprintPage: async ({ sharedBlueprintPage }, use) => {
+            await use(sharedBlueprintPage)
+            await sharedBlueprintPage.removeNodes()
+        },
     }
 )
 
@@ -52,8 +58,7 @@ export * from "@playwright/test"
 /** @param {TestData} testData */
 export function testNode(testData) {
 
-    test.beforeAll(async ({ blueprintPage }) => {
-        await blueprintPage.removeNodes()
+    test.beforeEach(async ({ blueprintPage }) => {
         await blueprintPage.paste(testData.value)
     })
 

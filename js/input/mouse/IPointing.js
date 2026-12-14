@@ -53,6 +53,11 @@ export default class IPointing extends IInput {
         }
     }
 
+    cleanup() {
+        super.cleanup()
+        this.#enablerKey?.cleanup()
+    }
+
     /** @param {MouseEvent} mouseEvent */
     setLocationFromEvent(mouseEvent) {
         let location = Utility.convertLocation(

@@ -280,7 +280,6 @@ export default class ObjectEntity extends IEntity {
         /** @type {InstanceType<typeof ObjectEntity.attributes.SubgraphInstance>} */ this.SubgraphInstance
         /** @type {InstanceType<typeof ObjectEntity.attributes.TargetType>} */ this.TargetType
         /** @type {InstanceType<typeof ObjectEntity.attributes.Text>} */ this.Text
-        /** @type {InstanceType<typeof ObjectEntity.attributes.Text>} */ this.Text
         /** @type {InstanceType<typeof ObjectEntity.attributes.VariableReference>} */ this.VariableReference
 
         // Legacy nodes pins
@@ -482,7 +481,7 @@ export default class ObjectEntity extends IEntity {
         if (this.MaterialExpression) {
             return this.MaterialExpression.type
         }
-        let subobject = this.getSounCueSubobject()
+        let subobject = this.getSoundCueSubobject()
         if (subobject) {
             return subobject.getClass()
         }
@@ -499,8 +498,6 @@ export default class ObjectEntity extends IEntity {
     /** @returns {[String, Number]} */
     getNameAndCounter() {
         const result = this.getObjectName().match(ObjectEntity.#nameRegex)
-        let name = ""
-        let counter = null
         return result
             ? [result[1] ?? "", parseInt(result[2] ?? "0")]
             : ["", 0]
@@ -512,7 +509,7 @@ export default class ObjectEntity extends IEntity {
 
     getNodeWidth() {
         return this.NodeWidth
-            ?? this.isComment() ? Configuration.defaultCommentWidth : undefined
+            ?? (this.isComment() ? Configuration.defaultCommentWidth : undefined)
     }
 
     /** @param {Number} value */
@@ -525,7 +522,7 @@ export default class ObjectEntity extends IEntity {
 
     getNodeHeight() {
         return this.NodeHeight
-            ?? this.isComment() ? Configuration.defaultCommentHeight : undefined
+            ?? (this.isComment() ? Configuration.defaultCommentHeight : undefined)
     }
 
     /** @param {Number} value */
@@ -657,7 +654,7 @@ export default class ObjectEntity extends IEntity {
     }
 
     /** @return {ObjectEntity} */
-    getSounCueSubobject() {
+    getSoundCueSubobject() {
         const node = this.SoundNode
         return node
             ? this[Configuration.subObjectAttributeNameFromReference(node, true)]
@@ -738,26 +735,18 @@ export default class ObjectEntity extends IEntity {
         this.trailing = initial_trailing
         let result = indentation + "Begin Object"
             + ((this.Class?.type || this.Class?.path)
-                // && Self.attributes.Class.ignored !== true
-                // && this.Class.ignored !== true
                 ? ` Class${keySeparator}${this.Class.serialize(insideString)}`
                 : ""
             )
             + (this.Name
-                // && Self.attributes.Name.ignored !== true
-                // && this.Name.ignored !== true
                 ? ` Name${keySeparator}${this.Name.serialize(insideString)}`
                 : ""
             )
             + (this.Archetype
-                // && Self.attributes.Archetype.ignored !== true
-                // && this.Archetype.ignored !== true
                 ? ` Archetype${keySeparator}${this.Archetype.serialize(insideString)}`
                 : ""
             )
             + ((this.ExportPath?.valueOf()?.type || this.ExportPath?.valueOf()?.path)
-                // && Self.attributes.ExportPath.valueOf().ignored !== true
-                // && this.ExportPath.valueOf().ignored !== true
                 ? ` ExportPath${keySeparator}${this.ExportPath.serialize(insideString)}`
                 : ""
             )

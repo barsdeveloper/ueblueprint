@@ -92,7 +92,7 @@ export default class BlueprintEntity extends ObjectEntity {
                 object.Name = object.Name
             })
         }
-        variable.path.replace(name, newName)
+        variable.path = variable.path.replace(name, newName)
         return newName
     }
 
@@ -164,34 +164,5 @@ export default class BlueprintEntity extends ObjectEntity {
         result.#objectEntitiesNameCounter = this.#objectEntitiesNameCounter
         result.#objectEntities = this.#objectEntities
         return result
-    }
-
-    /** @param {ObjectEntity[]} entities */
-    getVariablesAttributesReferringTo(...entities) {
-        let pins = new Set(...entities.flatMap(entity => entity.getPinEntities()).map(pin => pin.PinName.toString()))
-        let attributes = this.ScriptVariables
-            .valueOf()
-            .map(v => {
-                const keySimple = Configuration.subObjectAttributeNameFromReference(v.ScriptVariable, false)
-                const keyFull = Configuration.subObjectAttributeNameFromReference(v.ScriptVariable, true)
-                return {
-                    simple: [keySimple, this[keySimple]],
-                    full: [keyFull, this[keyFull]],
-                    variable: v,
-                }
-            })
-            .filter(v => pins.has(v.full?.["Variable"]?.["Name"]))
-            .reduce(
-                (acc, cur) => {
-                    acc.simple.push([cur.simple[0], cur.simple[1]])
-                    acc.full.push([cur.full[0], cur.full[1]])
-                    acc.ScriptVariables.push(cur.variable)
-                    return acc
-                },
-                ({ simple: [], full: [], ScriptVariables: [] })
-            )
-        return {
-
-        }
     }
 }

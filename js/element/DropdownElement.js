@@ -22,8 +22,9 @@ export default class DropdownElement extends IElement {
     }
 
     /** @param {[String, String][]} options */
-    static newObject(options) {
+    static newObject(options = []) {
         const result = new DropdownElement()
+        result.options = options
         return result
     }
 

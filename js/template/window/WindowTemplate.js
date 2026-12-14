@@ -7,8 +7,6 @@ import SVGIcon from "../../SVGIcon.js"
 /** @extends {IDraggablePositionedTemplate<WindowElement>} */
 export default class WindowTemplate extends IDraggablePositionedTemplate {
 
-    toggleAdvancedDisplayHandler
-
     getDraggableElement() {
         return /** @type {WindowElement} */(this.element.querySelector(".ueb-window-top"))
     }
@@ -24,6 +22,7 @@ export default class WindowTemplate extends IDraggablePositionedTemplate {
     }
 
     setup() {
+        super.setup()
         const leftBoundary = this.blueprint.template.gridLeftVisibilityBoundary()
         const topBoundary = this.blueprint.template.gridTopVisibilityBoundary()
         this.element.locationX = this.blueprint.scaleCorrectReverse(this.blueprint.mousePosition[0] - leftBoundary)

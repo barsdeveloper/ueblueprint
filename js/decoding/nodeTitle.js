@@ -126,7 +126,7 @@ function keyName(value) {
     }
     const match = value.match(/NumPad([a-zA-Z]+)/)
     if (match) {
-        result = numberFromText(match[1]).toString()
+        result = numberFromText(match[1])?.toString()
         if (result) {
             return "Num " + result
         }
@@ -153,6 +153,7 @@ export default function nodeTitle(entity) {
             if (entity.ProxyFactoryFunctionName) {
                 return format(entity.ProxyFactoryFunctionName?.toString())
             }
+            break
         case p.actorBoundEvent:
         case p.componentBoundEvent:
             return `${format(entity.DelegatePropertyName?.toString())} (${entity.ComponentPropertyName?.toString() ?? "Unknown"})`
@@ -164,6 +165,7 @@ export default function nodeTitle(entity) {
             if (entity.CustomFunctionName) {
                 return entity.CustomFunctionName?.toString()
             }
+            break
         case p.dynamicCast:
             if (!entity.TargetType) {
                 return "Bad cast node" // Target type not found
@@ -191,6 +193,7 @@ export default function nodeTitle(entity) {
             if (entity.StructType) {
                 return `Make ${entity.StructType.getName()}`
             }
+            break
         case p.materialExpressionComponentMask: {
             const materialObject = entity.getMaterialSubobject()
             if (materialObject) {
@@ -199,6 +202,7 @@ export default function nodeTitle(entity) {
                     .map(v => v + " ")
                     .join("")})`
             }
+            break
         }
         case p.materialExpressionConstant:
             value ??= [entity.getCustomproperties().find(pinEntity => pinEntity.PinName.toString() == "Value")?.DefaultValue]
@@ -247,6 +251,7 @@ export default function nodeTitle(entity) {
             if (materialObject) {
                 return `Subtract(${materialObject.ConstA ?? "1"},${materialObject.ConstB ?? "1"})`
             }
+            break
         case p.metasoundEditorGraphExternalNode: {
             const name = entity["ClassName"]?.["Name"]
             if (name) {
@@ -255,6 +260,7 @@ export default function nodeTitle(entity) {
                     default: return name
                 }
             }
+            break
         }
         case p.niagaraNodeConvert:
             /** @type {String} */
@@ -269,7 +275,7 @@ export default function nodeTitle(entity) {
         case p.pcgEditorGraphNodeOutput:
             return "Output"
         case p.soundNodeWavePlayer:
-            return `Wave Player : ${entity.getSounCueSubobject()
+            return `Wave Player : ${entity.getSoundCueSubobject()
                 ?.SoundWaveAssetPtr
                 ?.type
                 .match(/([^.]+)$/)
@@ -330,7 +336,7 @@ export default function nodeTitle(entity) {
         let result = pcgSubobject.NodeTitle ? pcgSubobject.NodeTitle.toString() : nodeTitle(pcgSubobject)
         return result
     }
-    const soundCueSubobject = entity.getSounCueSubobject()
+    const soundCueSubobject = entity.getSoundCueSubobject()
     if (soundCueSubobject) {
         return Utility.formatStringName(soundCueSubobject.getObjectName(true).replace(/^SoundNode/, ""))
     }
@@ -369,6 +375,7 @@ export default function nodeTitle(entity) {
                 if (result) {
                     return `Add Key (${format(result[1])})`
                 }
+                break
             case "Concat_StrStr":
                 return "Append"
         }

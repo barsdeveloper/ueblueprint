@@ -41,15 +41,22 @@ export default class LinearColorEntity extends IEntity {
     }
 
     constructor(values) {
-        super(values)
         if (values instanceof Array) {
             values = {
-                R: values[0] ?? 0,
-                G: values[1] ?? 0,
-                B: values[2] ?? 0,
-                A: values[3] ?? 1,
+                R: new ColorChannelEntity(values[0] ?? 0),
+                G: new ColorChannelEntity(values[1] ?? 0),
+                B: new ColorChannelEntity(values[2] ?? 0),
+                A: new ColorChannelEntity(values[3] ?? 1),
+            }
+        } else if (values && typeof values === "object") {
+            values = { ...values }
+            for (const channel of ["R", "G", "B", "A"]) {
+                if (typeof values[channel] === "number") {
+                    values[channel] = new ColorChannelEntity(values[channel])
+                }
             }
         }
+        super(values)
         /** @type {InstanceType<typeof LinearColorEntity.attributes.R>} */ this.R
         /** @type {InstanceType<typeof LinearColorEntity.attributes.G>} */ this.G
         /** @type {InstanceType<typeof LinearColorEntity.attributes.B>} */ this.B
@@ -143,8 +150,14 @@ export default class LinearColorEntity extends IEntity {
         return P.seq(
             P.reg(/rgba\s*\(\s*/),
             this.getLinearColorRGBListGrammar(),
+            P.seq(Grammar.commaSeparation, P.number).opt(),
             P.reg(/\s*\)/)
-        ).map(([_0, linearColor, _2]) => linearColor)
+        ).map(([_0, linearColor, alpha, _3]) => {
+            if (alpha) {
+                linearColor.A.value = alpha[1]
+            }
+            return linearColor
+        })
     }
 
     static getLinearColorFromAnyFormat() {

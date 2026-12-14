@@ -27,9 +27,14 @@ test("Entity2", () => {
 })
 
 test("Entity2-1", () => {
-    Entity2.attributes.someEntity = Entity2.attributes.someEntity.flagInlined()
-    const value = new Entity2()
-    expect(value.serialize()).toEqual(entity2Value1)
+    const originalSomeEntity = Entity2.attributes.someEntity
+    try {
+        Entity2.attributes.someEntity = Entity2.attributes.someEntity.flagInlined()
+        const value = new Entity2()
+        expect(value.serialize()).toEqual(entity2Value1)
+    } finally {
+        Entity2.attributes.someEntity = originalSomeEntity
+    }
 })
 
 test("Entity3", () => {
@@ -60,10 +65,20 @@ test("Entity3", () => {
 })
 
 test("Entity4", () => {
-    Entity1.attributeSeparator = " - "
-    Entity1.keySeparator = ":"
-    Entity1.printKey = k => k.toUpperCase()
-    Entity1.wrap = (entity, v) => `E1[${v}]`
-    const entity = new Entity4()
-    expect(entity.serialize()).toEqual(entity4Value)
+    const original = {
+        attributeSeparator: Entity1.attributeSeparator,
+        keySeparator: Entity1.keySeparator,
+        printKey: Entity1.printKey,
+        wrap: Entity1.wrap,
+    }
+    try {
+        Entity1.attributeSeparator = " - "
+        Entity1.keySeparator = ":"
+        Entity1.printKey = k => k.toUpperCase()
+        Entity1.wrap = (entity, v) => `E1[${v}]`
+        const entity = new Entity4()
+        expect(entity.serialize()).toEqual(entity4Value)
+    } finally {
+        Object.assign(Entity1, original)
+    }
 })

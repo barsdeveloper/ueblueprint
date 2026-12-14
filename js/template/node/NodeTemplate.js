@@ -20,16 +20,16 @@ export default class NodeTemplate extends ISelectableDraggableTemplate {
     /** @type {HTMLElement} */
     outputContainer
 
-    /** @type {PinElement} */
-    pinElement
-
     addPinHandler = () => {
         const pin = this.pinInserter?.()
         if (pin) {
+            const pinElement = this.createPinElement(pin)
+            pinElement.blueprint = this.blueprint
+            this.element.getPinElements().push(pinElement)
             if (this.defaultPin && this.defaultPin.isInput() === pin.isInput()) {
-                this.defaultPin.before(this.createPinElement(pin))
+                this.defaultPin.before(pinElement)
             } else {
-                (pin.isInput() ? this.inputContainer : this.outputContainer).appendChild(this.createPinElement(pin))
+                (pin.isInput() ? this.inputContainer : this.outputContainer).appendChild(pinElement)
             }
             this.element.acknowledgeUpdate()
         }

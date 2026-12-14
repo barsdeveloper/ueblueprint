@@ -19,7 +19,7 @@ export default class EventNodeTemplate extends NodeTemplate {
         const icon = this.renderNodeIcon()
         const name = this.renderNodeName()
         const customEvent = this.element.getType() === Configuration.paths.customEvent
-            && (this.element.entity.CustomFunctionName || this.element.entity.FunctionReference.MemberParent)
+            && (this.element.entity.CustomFunctionName || this.element.entity.FunctionReference?.MemberParent)
         return html`
             <div class="ueb-node-name">
                 ${icon ? html`

@@ -136,7 +136,9 @@ export default class PinElement extends IElement {
 
     /** @param {PinElement} pin */
     #traverseKnots(pin) {
-        while (pin?.isKnot()) {
+        const visited = new Set()
+        while (pin?.isKnot() && !visited.has(pin)) {
+            visited.add(pin)
             const pins = pin.nodeElement.getPinElements()
             pin = pin === pins[0] ? pins[1] : pins[0]
             pin = pin.isLinked ? this.blueprint.getPin(pin.getLinks()[0]) : null
@@ -250,9 +252,6 @@ export default class PinElement extends IElement {
             && this.isOutput(true)
             && this.getLinks().some(ref => !pinReference.equals(ref))
         ) {
-            if (this.isKnot()) {
-
-            }
             this.unlinkFromAll()
         }
         if (this.entity.linkTo(targetPinElement.getNodeElement().getNodeName(), targetPinElement.entity)) {
@@ -277,8 +276,10 @@ export default class PinElement extends IElement {
     }
 
     unlinkFromAll() {
-        this.getLinks().map(ref => this.blueprint.getPin(ref)).forEach(pin => this.unlinkFrom(pin))
-        const isLinked = false
+        this.getLinks()
+            .map(ref => this.blueprint.getPin(ref))
+            .filter(Boolean)
+            .forEach(pin => this.unlinkFrom(pin))
     }
 
     /**

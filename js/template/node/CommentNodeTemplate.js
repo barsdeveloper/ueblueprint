@@ -13,7 +13,6 @@ export default class CommentNodeTemplate extends IResizeableTemplate {
         element.classList.add("ueb-node-style-comment", "ueb-node-resizeable")
         element.sizeX = 25 * Configuration.gridSize
         element.sizeY = 6 * Configuration.gridSize
-        super.initialize(element) // Keep it at the end because it needs the color. this.#color must be initialized
     }
 
     /** @returns {HTMLElement} */
@@ -26,7 +25,7 @@ export default class CommentNodeTemplate extends IResizeableTemplate {
             <div class="ueb-node-border">
                 <div class="ueb-node-wrapper">
                     <div class="ueb-node-top"
-                        .innerText="${Utility.encodeHTMLWhitespace(this.element.entity.NodeComment?.toString())}">
+                        .innerText="${Utility.encodeHTMLWhitespace(this.element.entity.NodeComment?.toString() ?? "")}">
                     </div>
                 </div>
             </div>

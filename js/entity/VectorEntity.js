@@ -17,7 +17,7 @@ export default class VectorEntity extends IEntity {
         super(values)
         /** @type {InstanceType<typeof VectorEntity.attributes.X>} */ this.X
         /** @type {InstanceType<typeof VectorEntity.attributes.Y>} */ this.Y
-        /** @type {InstanceType<typeof VectorEntity.attributes.X>} */ this.Z
+        /** @type {InstanceType<typeof VectorEntity.attributes.Z>} */ this.Z
     }
 
     /** @returns {P<VectorEntity>} */

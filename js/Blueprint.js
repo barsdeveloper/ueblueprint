@@ -48,14 +48,6 @@ export default class Blueprint extends IElement {
             type: Number,
             attribute: false,
         },
-        additionalX: {
-            type: Number,
-            attribute: false,
-        },
-        additionalY: {
-            type: Number,
-            attribute: false,
-        },
         translateX: {
             type: Number,
             attribute: false,
@@ -86,8 +78,6 @@ export default class Blueprint extends IElement {
     nodes = []
     /** @type {LinkElement[]}" */
     links = []
-    /** @type {Map<String, NodeElement>} */
-    nodesNames = new Map()
     /** @type {Coordinates} */
     mousePosition = [0, 0]
 
@@ -247,10 +237,6 @@ export default class Blueprint extends IElement {
         this.translateY += y
     }
 
-    progressiveSnapToGrid(x) {
-        return Configuration.expandGridSize * Math.round(x / Configuration.expandGridSize + 0.5 * Math.sign(x))
-    }
-
     getZoom() {
         return this.zoom
     }
@@ -264,16 +250,18 @@ export default class Blueprint extends IElement {
         this.zoom = zoom
 
         if (center) {
-            center[0] += this.translateX
-            center[1] += this.translateY
+            const translatedCenter = [
+                center[0] + this.translateX,
+                center[1] + this.translateY,
+            ]
             let relativeScale = this.getScale() / initialScale
             let newCenter = [
-                relativeScale * center[0],
-                relativeScale * center[1],
+                relativeScale * translatedCenter[0],
+                relativeScale * translatedCenter[1],
             ]
             this.scrollDelta(
-                (newCenter[0] - center[0]) * initialScale,
-                (newCenter[1] - center[1]) * initialScale,
+                (newCenter[0] - translatedCenter[0]) * initialScale,
+                (newCenter[1] - translatedCenter[1]) * initialScale,
             )
         }
     }
@@ -398,7 +386,7 @@ export default class Blueprint extends IElement {
                 ? [this.nodes, target.entity]
                 : target instanceof LinkElement
                     ? [this.links]
-                    : null
+                    : []
             // @ts-expect-error
             const index = container?.indexOf(target)
             if (index >= 0) {
@@ -460,7 +448,7 @@ export default class Blueprint extends IElement {
     removeGraphElement(...graphElements) {
         for (let element of graphElements) {
             if (element.closest("ueb-blueprint") !== this) {
-                return
+                continue
             }
             element.remove()
         }

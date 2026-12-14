@@ -4,7 +4,6 @@ import { expect, test } from "./fixtures/test.js"
 test.describe("Linking", () => {
 
     test.beforeEach(async ({ blueprintPage }) => {
-        await blueprintPage.removeNodes()
         await blueprintPage.paste(String.raw`
             Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_29" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Engine/Maps/Templates/NewWorld.NewWorld:PersistentLevel.NewWorld.EventGraph.K2Node_CallFunction_29'"
                 bIsPureFunc=True

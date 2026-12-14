@@ -54,7 +54,7 @@ export default function nodeVariadic(entity) {
                     pinEntities ??= () => entity.getPinEntities().filter(pinEntity => pinEntity.isInput())
                     pinIndexFromEntity ??= indexFromUpperCaseLetterName
                     pinNameFromIndex ??= (index, min = -1, max = -1) => {
-                        const result = String.fromCharCode(index >= 0 ? index : max + "A".charCodeAt(0) + 1)
+                        const result = String.fromCharCode((index >= 0 ? index : max + 1) + "A".charCodeAt(0))
                         entity.NumAdditionalInputs = new NaturalNumberEntity(pinEntities().length - 1)
                         return result
                     }
@@ -70,7 +70,7 @@ export default function nodeVariadic(entity) {
                 pinEntity.PinName?.toString().match(new RegExp(String.raw`^\s*${prefix}[_\s]+(\d+)\s*$`, "i"))?.[1]
             )
             pinNameFromIndex ??= (index, min = -1, max = -1, newPin) =>
-                `${prefix} ${index >= 0 ? index : min > 0 ? `${prefix} 0` : max + 1}`
+                `${prefix} ${index >= 0 ? index : min > 0 ? 0 : max + 1}`
             break
         // case p.niagaraNodeOp:
         //     pinEntities ??= () => entity.getPinEntities().filter(pinEntity => pinEntity.isInput())
@@ -138,15 +138,13 @@ export default function nodeVariadic(entity) {
                 return null
             }
             values.sort((a, b) => a < b ? -1 : a === b ? 0 : 1)
-            let prev = values[0]
-            let index = values.findIndex(
-                // Search for a gap
-                value => {
-                    const result = value - prev > 1
-                    prev = value
-                    return result
+            let index = -1
+            for (let i = 1; i < values.length; ++i) {
+                if (values[i] - values[i - 1] > 1) {
+                    index = values[i - 1] + 1
+                    break
                 }
-            )
+            }
             const newPin = new PinEntity(modelPin)
             newPin.PinId = new GuidEntity()
             newPin.PinName = new StringEntity(pinNameFromIndex(index, min, max, newPin))

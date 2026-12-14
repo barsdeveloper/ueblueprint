@@ -59,7 +59,6 @@ export default class IInputPinTemplate extends PinTemplate {
         super.firstUpdated(changedProperties)
         const Self = /** @type {typeof IInputPinTemplate} */(this.constructor)
         if (Self.canWrapInput && this.isInputRendered()) {
-            this.element.addEventListener("input", this.#checkWrapHandler)
             this.nameWidth = this.blueprint.scaleCorrect(
                 this.element.querySelector(".ueb-pin-name")?.getBoundingClientRect().width ?? 0
             )

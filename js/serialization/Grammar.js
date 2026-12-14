@@ -43,13 +43,6 @@ export default class Grammar {
     ).map(([_0, n, plusInf, minusInf]) => n ? Number(n) : plusInf ? Number.POSITIVE_INFINITY : Number.NEGATIVE_INFINITY)
     // @ts-expect-error
     static bigInt = Parsernostrum.reg(new RegExp(Parsernostrum.number.getParser().parser.regexp.source)).map(BigInt)
-        .map(result =>
-            result[2] !== undefined
-                ? Number.POSITIVE_INFINITY
-                : result[3] !== undefined
-                    ? Number.NEGATIVE_INFINITY
-                    : Number(result[1])
-        )
     static naturalNumber = Parsernostrum.lazy(() => Parsernostrum.reg(/\d+/).map(Number))
     static string = Parsernostrum.doubleQuotedString.map(insideString => Utility.unescapeString(insideString))
 
@@ -150,8 +143,8 @@ export default class Grammar {
             })
             // Decide if we accept the entity or not. It is accepted if it doesn't have too many unexpected keys
             .chain(values => {
-                if (entityType.lookbehind instanceof Array || entityType.lookbehind !== lookbehind) {
-                    entityType = entityType.withLookbehind(lookbehind)
+                if (entityType.lookbehind instanceof Array) {
+                    entityType = entityType.withLookbehind(values["lookbehind"]?.trim() ?? "")
                 }
                 const keys = Object.keys(values)
                 const expectedKeys = Object.keys(entityType.attributes)

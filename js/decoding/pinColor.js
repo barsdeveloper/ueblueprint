@@ -69,5 +69,5 @@ export default function pinColor(entity) {
     const type = entity.getType()
     return colors[type]
         ?? colors[entity.PinType.PinCategory?.toString().toLowerCase()]
-        ?? (type.startsWith("/Script/Niagara.") ? colors["struct"] : colors["default"])
+        ?? (type?.startsWith("/Script/Niagara.") ? colors["struct"] : colors["default"])
 }

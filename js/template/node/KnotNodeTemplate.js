@@ -59,7 +59,7 @@ export default class KnotNodeTemplate extends NodeTemplate {
         return result
     }
 
-    checkSwtichDirectionsVisually() {
+    checkSwitchDirectionsVisually() {
         let leftPinsDelta = 0
         let leftPinsCount = 0
         let rightPinsDelta = 0
@@ -68,19 +68,22 @@ export default class KnotNodeTemplate extends NodeTemplate {
         const links = this.getAllConnectedLinks()
         for (const link of links) {
             const pin = link.getOtherPin(this.element)
+            if (!pin) {
+                continue
+            }
             const delta = pin.getLinkLocation()[0] - location
-            if (pin?.isInput()) {
+            if (pin.isInput()) {
                 rightPinsDelta += delta
                 ++rightPinsCount
-            } else if (pin?.isOutput()) {
+            } else if (pin.isOutput()) {
                 leftPinsDelta += delta
                 ++leftPinsCount
             }
         }
-        leftPinsDelta /= leftPinsCount
-        rightPinsDelta /= rightPinsCount
-        if ((rightPinsDelta < leftPinsDelta) != this.switchDirectionsVisually) {
-            this.switchDirectionsVisually = rightPinsDelta < leftPinsDelta
+        const shouldSwitch = leftPinsCount > 0 && rightPinsCount > 0
+            && (rightPinsDelta / rightPinsCount) < (leftPinsDelta / leftPinsCount)
+        if (shouldSwitch != this.switchDirectionsVisually) {
+            this.switchDirectionsVisually = shouldSwitch
         }
     }
 }

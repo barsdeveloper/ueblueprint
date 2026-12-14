@@ -11,7 +11,6 @@ export default class IntegerEntity extends NumberEntity {
     set value(value) {
         value = Math.trunc(value)
         if (value >= 1 << 31 && value < -(1 << 31)) {
-            value = Math.floor(value)
             super.value = value
         }
     }

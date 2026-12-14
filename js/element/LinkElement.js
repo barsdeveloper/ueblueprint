@@ -107,13 +107,6 @@ export default class LinkElement extends IFromToPositionedElement {
     #nodeDragOriginHandler = e => this.addOriginLocation(...e.detail.value)
     /** @param {UEBDragEvent} e */
     #nodeDragTargetHandler = e => this.addTargetLocation(...e.detail.value)
-    #nodeReflowOriginHandler = e => {
-        if (this.origin.isKnot()) {
-            this.originatesFromInput = this.origin.isInputVisually()
-        }
-        this.setOriginLocation()
-    }
-    #nodeReflowTargetHandler = e => this.setTargetLocation()
 
     /** @type {TemplateResult | nothing} */
     linkMessageIcon = nothing
@@ -202,7 +195,6 @@ export default class LinkElement extends IFromToPositionedElement {
         if (getCurrentPin()) {
             const nodeElement = getCurrentPin().getNodeElement()
             nodeElement.addEventListener(Configuration.nodeUpdateEventName, this.#nodeUpdateHandler)
-            nodeElement.addEventListener(Configuration.pinUpdateEventName, this.#pinUpdateHandler)
             nodeElement.addEventListener(Configuration.removeEventName, this.#nodeDeleteHandler)
             nodeElement.addEventListener(
                 Configuration.nodeDragEventName,
@@ -241,6 +233,9 @@ export default class LinkElement extends IFromToPositionedElement {
     /** @param {Coordinates} location */
     setOriginLocation(location = null, canPostpone = true) {
         if (location == null) {
+            if (!this.origin) {
+                return
+            }
             const self = this
             if (canPostpone && (!this.hasUpdated || !this.origin.hasUpdated)) {
                 Promise.all([this.updateComplete, this.origin.updateComplete])
@@ -257,6 +252,9 @@ export default class LinkElement extends IFromToPositionedElement {
     /** @param {Coordinates} location */
     setTargetLocation(location = null, canPostpone = true) {
         if (location == null) {
+            if (!this.target) {
+                return
+            }
             const self = this
             if (canPostpone && (!this.hasUpdated || !this.target.hasUpdated)) {
                 Promise.all([this.updateComplete, this.target.updateComplete])
@@ -285,8 +283,9 @@ export default class LinkElement extends IFromToPositionedElement {
     setInputPin(pin) {
         if (this.origin?.isInput()) {
             this.origin = pin
+        } else {
+            this.target = pin
         }
-        this.target = pin
     }
 
     getOutputPin(getSomething = false) {
@@ -305,8 +304,9 @@ export default class LinkElement extends IFromToPositionedElement {
     setOutputPin(pin) {
         if (this.target?.isOutput()) {
             this.target = pin
+        } else {
+            this.origin = pin
         }
-        this.origin = pin
     }
 
     /** @param {NodeElement} node */
@@ -349,7 +349,7 @@ export default class LinkElement extends IFromToPositionedElement {
 
     setMessageDirectionsIncompatible() {
         this.linkMessageIcon = SVGIcon.reject
-        this.linkMessageText = html`Directions are not compatbile.`
+        this.linkMessageText = html`Directions are not compatible.`
     }
 
     setMessagePlaceNode() {

@@ -37,8 +37,8 @@ export default class LocalizedTextEntity extends IEntity {
         )).map(({ groups: { namespace, key, value, trailing } }) => {
             return new this({
                 namespace: new (this.attributes.namespace)(Utility.unescapeString(namespace)),
-                key: new (this.attributes.namespace)(Utility.unescapeString(key)),
-                value: new (this.attributes.namespace)(Utility.unescapeString(value)),
+                key: new (this.attributes.key)(Utility.unescapeString(key)),
+                value: new (this.attributes.value)(Utility.unescapeString(value)),
                 trailing: trailing !== undefined,
             })
         }).label("LocalizedTextEntity")

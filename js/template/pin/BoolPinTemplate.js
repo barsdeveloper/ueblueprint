@@ -34,7 +34,7 @@ export default class BoolPinTemplate extends PinTemplate {
     createInputObjects() {
         return [
             ...super.createInputObjects(),
-            new MouseIgnore(this.#input, this.blueprint),
+            ...(this.#input ? [new MouseIgnore(this.#input, this.blueprint)] : []),
         ]
     }
 

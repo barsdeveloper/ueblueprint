@@ -5,15 +5,15 @@ export default class Zoom extends MouseWheel {
 
     #accumulatedVariation = 0
 
-    #enableZoonIn = false
-    get enableZoonIn() {
-        return this.#enableZoonIn
+    #enableZoomIn = false
+    get enableZoomIn() {
+        return this.#enableZoomIn
     }
-    set enableZoonIn(value) {
-        if (value == this.#enableZoonIn) {
+    set enableZoomIn(value) {
+        if (value == this.#enableZoomIn) {
             return
         }
-        this.#enableZoonIn = value
+        this.#enableZoomIn = value
     }
 
     wheel() {
@@ -22,7 +22,8 @@ export default class Zoom extends MouseWheel {
             return
         }
         let zoomLevel = this.blueprint.getZoom()
-        if (!this.enableZoonIn && zoomLevel == 0 && this.#accumulatedVariation > 0) {
+        if (!this.enableZoomIn && zoomLevel == 0 && this.#accumulatedVariation > 0) {
+            this.#accumulatedVariation = 0
             return
         }
         zoomLevel += Math.sign(this.#accumulatedVariation)
