@@ -19,7 +19,7 @@ const sameKeys = [
 ]
 
 export default class Configuration {
-    static VERSION = "3.0.0"
+    static VERSION = "3.1.0"
     static nodeColors = {
         black: css`20, 20, 20`,
         blue: css`84, 122, 156`,
