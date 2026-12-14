@@ -31,7 +31,13 @@ export default [
             minifyHTML({
                 minifyCSS: true,
             }),
-            terser(),
+            terser({
+                ecma: 2022,
+                module: true,
+                compress: {
+                    passes: 2,
+                },
+            }),
             copy({
                 targets: [{
                     src: ["assets/fonts/*"],
