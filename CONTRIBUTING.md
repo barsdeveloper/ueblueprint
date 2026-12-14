@@ -62,10 +62,7 @@ Templates have access to the same lifecycle methods as elements. This is achieve
 These classes handle input events (such as mouse and keyboard interactions) and map them to operations on the graph. They support complex interactions, like dragging with the mouse, which originate from JavaScript input events. In contrast, simpler events such as click or focus are handled directly within Lit templates.
 
 ### Selection
-This module contains a few classes focused solely on selecting nodes. It was originally designed to optimize selection for graphs with a very large number of nodes, but in practice, this optimization is of limited use. The real performance bottleneck in such cases is DOM rendering, not the JavaScript logic that determines which nodes are selected.
-There are two selection models:
-1. Simple Model: every frame, it checks all nodes in the graph to determine whether they are selected.
-2. Fast Model: uses a structured index of nodes to limit lookups, reducing the need to scan the entire graph.
+This module contains `SimpleSelectionModel`, which checks node boundaries against the drag-selection rectangle to determine which nodes are selected.
 
 ### Decoding
 This handles blueprint interpretation, defining node *Template* classes, colors, icons, and other attributes like the title of a node.

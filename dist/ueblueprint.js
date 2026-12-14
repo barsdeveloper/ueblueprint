@@ -3,20 +3,20 @@
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const t$2=globalThis,e$3=t$2.ShadowRoot&&(void 0===t$2.ShadyCSS||t$2.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,s$2=Symbol(),o$4=new WeakMap;let n$3 = class n{constructor(t,e,o){if(this._$cssResult$=true,o!==s$2)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=t,this.t=e;}get styleSheet(){let t=this.o;const s=this.t;if(e$3&&void 0===t){const e=void 0!==s&&1===s.length;e&&(t=o$4.get(s)),void 0===t&&((this.o=t=new CSSStyleSheet).replaceSync(this.cssText),e&&o$4.set(s,t));}return t}toString(){return this.cssText}};const r$2=t=>new n$3("string"==typeof t?t:t+"",void 0,s$2),i$5=(t,...e)=>{const o=1===t.length?t[0]:e.reduce((e,s,o)=>e+(t=>{if(true===t._$cssResult$)return t.cssText;if("number"==typeof t)return t;throw Error("Value passed to 'css' function must be a 'css' function result: "+t+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(s)+t[o+1],t[0]);return new n$3(o,t,s$2)},S$1=(s,o)=>{if(e$3)s.adoptedStyleSheets=o.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(const e of o){const o=document.createElement("style"),n=t$2.litNonce;void 0!==n&&o.setAttribute("nonce",n),o.textContent=e.cssText,s.appendChild(o);}},c$2=e$3?t=>t:t=>t instanceof CSSStyleSheet?(t=>{let e="";for(const s of t.cssRules)e+=s.cssText;return r$2(e)})(t):t;
+const t$2=globalThis,e$3=t$2.ShadowRoot&&(void 0===t$2.ShadyCSS||t$2.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,s$2=Symbol(),o$4=new WeakMap;let n$3 = class n{constructor(t,e,o){if(this._$cssResult$=true,o!==s$2)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=t,this.t=e;}get styleSheet(){let t=this.o;const s=this.t;if(e$3&&void 0===t){const e=void 0!==s&&1===s.length;e&&(t=o$4.get(s)),void 0===t&&((this.o=t=new CSSStyleSheet).replaceSync(this.cssText),e&&o$4.set(s,t));}return t}toString(){return this.cssText}};const r$2=t=>new n$3("string"==typeof t?t:t+"",void 0,s$2),i$5=(t,...e)=>{const o=1===t.length?t[0]:e.reduce((e,s,o)=>e+(t=>{if(true===t._$cssResult$)return t.cssText;if("number"==typeof t)return t;throw Error("Value passed to 'css' function must be a 'css' function result: "+t+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(s)+t[o+1],t[0]);return new n$3(o,t,s$2)},S$1=(s,o)=>{if(e$3)s.adoptedStyleSheets=o.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(const e of o){const o=document.createElement("style"),n=t$2.litNonce;void 0!==n&&o.setAttribute("nonce",n),o.textContent=e.cssText,s.appendChild(o);}},c$3=e$3?t=>t:t=>t instanceof CSSStyleSheet?(t=>{let e="";for(const s of t.cssRules)e+=s.cssText;return r$2(e)})(t):t;
 
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const{is:i$4,defineProperty:e$2,getOwnPropertyDescriptor:h$1,getOwnPropertyNames:r$1,getOwnPropertySymbols:o$3,getPrototypeOf:n$2}=Object,a$1=globalThis,c$1=a$1.trustedTypes,l$1=c$1?c$1.emptyScript:"",p$9=a$1.reactiveElementPolyfillSupport,d$1=(t,s)=>t,u$1={toAttribute(t,s){switch(s){case Boolean:t=t?l$1:null;break;case Object:case Array:t=null==t?t:JSON.stringify(t);}return t},fromAttribute(t,s){let i=t;switch(s){case Boolean:i=null!==t;break;case Number:i=null===t?null:Number(t);break;case Object:case Array:try{i=JSON.parse(t);}catch(t){i=null;}}return i}},f$1=(t,s)=>!i$4(t,s),b$1={attribute:true,type:String,converter:u$1,reflect:false,useDefault:false,hasChanged:f$1};Symbol.metadata??=Symbol("metadata"),a$1.litPropertyMetadata??=new WeakMap;let y$1 = class y extends HTMLElement{static addInitializer(t){this._$Ei(),(this.l??=[]).push(t);}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(t,s=b$1){if(s.state&&(s.attribute=false),this._$Ei(),this.prototype.hasOwnProperty(t)&&((s=Object.create(s)).wrapped=true),this.elementProperties.set(t,s),!s.noAccessor){const i=Symbol(),h=this.getPropertyDescriptor(t,i,s);void 0!==h&&e$2(this.prototype,t,h);}}static getPropertyDescriptor(t,s,i){const{get:e,set:r}=h$1(this.prototype,t)??{get(){return this[s]},set(t){this[s]=t;}};return {get:e,set(s){const h=e?.call(this);r?.call(this,s),this.requestUpdate(t,h,i);},configurable:true,enumerable:true}}static getPropertyOptions(t){return this.elementProperties.get(t)??b$1}static _$Ei(){if(this.hasOwnProperty(d$1("elementProperties")))return;const t=n$2(this);t.finalize(),void 0!==t.l&&(this.l=[...t.l]),this.elementProperties=new Map(t.elementProperties);}static finalize(){if(this.hasOwnProperty(d$1("finalized")))return;if(this.finalized=true,this._$Ei(),this.hasOwnProperty(d$1("properties"))){const t=this.properties,s=[...r$1(t),...o$3(t)];for(const i of s)this.createProperty(i,t[i]);}const t=this[Symbol.metadata];if(null!==t){const s=litPropertyMetadata.get(t);if(void 0!==s)for(const[t,i]of s)this.elementProperties.set(t,i);}this._$Eh=new Map;for(const[t,s]of this.elementProperties){const i=this._$Eu(t,s);void 0!==i&&this._$Eh.set(i,t);}this.elementStyles=this.finalizeStyles(this.styles);}static finalizeStyles(s){const i=[];if(Array.isArray(s)){const e=new Set(s.flat(1/0).reverse());for(const s of e)i.unshift(c$2(s));}else void 0!==s&&i.push(c$2(s));return i}static _$Eu(t,s){const i=s.attribute;return  false===i?void 0:"string"==typeof i?i:"string"==typeof t?t.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=false,this.hasUpdated=false,this._$Em=null,this._$Ev();}_$Ev(){this._$ES=new Promise(t=>this.enableUpdating=t),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(t=>t(this));}addController(t){(this._$EO??=new Set).add(t),void 0!==this.renderRoot&&this.isConnected&&t.hostConnected?.();}removeController(t){this._$EO?.delete(t);}_$E_(){const t=new Map,s=this.constructor.elementProperties;for(const i of s.keys())this.hasOwnProperty(i)&&(t.set(i,this[i]),delete this[i]);t.size>0&&(this._$Ep=t);}createRenderRoot(){const t=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return S$1(t,this.constructor.elementStyles),t}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(true),this._$EO?.forEach(t=>t.hostConnected?.());}enableUpdating(t){}disconnectedCallback(){this._$EO?.forEach(t=>t.hostDisconnected?.());}attributeChangedCallback(t,s,i){this._$AK(t,i);}_$ET(t,s){const i=this.constructor.elementProperties.get(t),e=this.constructor._$Eu(t,i);if(void 0!==e&&true===i.reflect){const h=(void 0!==i.converter?.toAttribute?i.converter:u$1).toAttribute(s,i.type);this._$Em=t,null==h?this.removeAttribute(e):this.setAttribute(e,h),this._$Em=null;}}_$AK(t,s){const i=this.constructor,e=i._$Eh.get(t);if(void 0!==e&&this._$Em!==e){const t=i.getPropertyOptions(e),h="function"==typeof t.converter?{fromAttribute:t.converter}:void 0!==t.converter?.fromAttribute?t.converter:u$1;this._$Em=e;const r=h.fromAttribute(s,t.type);this[e]=r??this._$Ej?.get(e)??r,this._$Em=null;}}requestUpdate(t,s,i,e=false,h){if(void 0!==t){const r=this.constructor;if(false===e&&(h=this[t]),i??=r.getPropertyOptions(t),!((i.hasChanged??f$1)(h,s)||i.useDefault&&i.reflect&&h===this._$Ej?.get(t)&&!this.hasAttribute(r._$Eu(t,i))))return;this.C(t,s,i);} false===this.isUpdatePending&&(this._$ES=this._$EP());}C(t,s,{useDefault:i,reflect:e,wrapped:h},r){i&&!(this._$Ej??=new Map).has(t)&&(this._$Ej.set(t,r??s??this[t]),true!==h||void 0!==r)||(this._$AL.has(t)||(this.hasUpdated||i||(s=void 0),this._$AL.set(t,s)),true===e&&this._$Em!==t&&(this._$Eq??=new Set).add(t));}async _$EP(){this.isUpdatePending=true;try{await this._$ES;}catch(t){Promise.reject(t);}const t=this.scheduleUpdate();return null!=t&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[t,s]of this._$Ep)this[t]=s;this._$Ep=void 0;}const t=this.constructor.elementProperties;if(t.size>0)for(const[s,i]of t){const{wrapped:t}=i,e=this[s];true!==t||this._$AL.has(s)||void 0===e||this.C(s,void 0,i,e);}}let t=false;const s=this._$AL;try{t=this.shouldUpdate(s),t?(this.willUpdate(s),this._$EO?.forEach(t=>t.hostUpdate?.()),this.update(s)):this._$EM();}catch(s){throw t=false,this._$EM(),s}t&&this._$AE(s);}willUpdate(t){}_$AE(t){this._$EO?.forEach(t=>t.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=true,this.firstUpdated(t)),this.updated(t);}_$EM(){this._$AL=new Map,this.isUpdatePending=false;}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(t){return  true}update(t){this._$Eq&&=this._$Eq.forEach(t=>this._$ET(t,this[t])),this._$EM();}updated(t){}firstUpdated(t){}};y$1.elementStyles=[],y$1.shadowRootOptions={mode:"open"},y$1[d$1("elementProperties")]=new Map,y$1[d$1("finalized")]=new Map,p$9?.({ReactiveElement:y$1}),(a$1.reactiveElementVersions??=[]).push("2.1.2");
+ */const{is:i$4,defineProperty:e$2,getOwnPropertyDescriptor:h$1,getOwnPropertyNames:r$1,getOwnPropertySymbols:o$3,getPrototypeOf:n$2}=Object,a$1=globalThis,c$2=a$1.trustedTypes,l$1=c$2?c$2.emptyScript:"",p$9=a$1.reactiveElementPolyfillSupport,d$1=(t,s)=>t,u$1={toAttribute(t,s){switch(s){case Boolean:t=t?l$1:null;break;case Object:case Array:t=null==t?t:JSON.stringify(t);}return t},fromAttribute(t,s){let i=t;switch(s){case Boolean:i=null!==t;break;case Number:i=null===t?null:Number(t);break;case Object:case Array:try{i=JSON.parse(t);}catch(t){i=null;}}return i}},f$1=(t,s)=>!i$4(t,s),b$1={attribute:true,type:String,converter:u$1,reflect:false,useDefault:false,hasChanged:f$1};Symbol.metadata??=Symbol("metadata"),a$1.litPropertyMetadata??=new WeakMap;let y$1 = class y extends HTMLElement{static addInitializer(t){this._$Ei(),(this.l??=[]).push(t);}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(t,s=b$1){if(s.state&&(s.attribute=false),this._$Ei(),this.prototype.hasOwnProperty(t)&&((s=Object.create(s)).wrapped=true),this.elementProperties.set(t,s),!s.noAccessor){const i=Symbol(),h=this.getPropertyDescriptor(t,i,s);void 0!==h&&e$2(this.prototype,t,h);}}static getPropertyDescriptor(t,s,i){const{get:e,set:r}=h$1(this.prototype,t)??{get(){return this[s]},set(t){this[s]=t;}};return {get:e,set(s){const h=e?.call(this);r?.call(this,s),this.requestUpdate(t,h,i);},configurable:true,enumerable:true}}static getPropertyOptions(t){return this.elementProperties.get(t)??b$1}static _$Ei(){if(this.hasOwnProperty(d$1("elementProperties")))return;const t=n$2(this);t.finalize(),void 0!==t.l&&(this.l=[...t.l]),this.elementProperties=new Map(t.elementProperties);}static finalize(){if(this.hasOwnProperty(d$1("finalized")))return;if(this.finalized=true,this._$Ei(),this.hasOwnProperty(d$1("properties"))){const t=this.properties,s=[...r$1(t),...o$3(t)];for(const i of s)this.createProperty(i,t[i]);}const t=this[Symbol.metadata];if(null!==t){const s=litPropertyMetadata.get(t);if(void 0!==s)for(const[t,i]of s)this.elementProperties.set(t,i);}this._$Eh=new Map;for(const[t,s]of this.elementProperties){const i=this._$Eu(t,s);void 0!==i&&this._$Eh.set(i,t);}this.elementStyles=this.finalizeStyles(this.styles);}static finalizeStyles(s){const i=[];if(Array.isArray(s)){const e=new Set(s.flat(1/0).reverse());for(const s of e)i.unshift(c$3(s));}else void 0!==s&&i.push(c$3(s));return i}static _$Eu(t,s){const i=s.attribute;return  false===i?void 0:"string"==typeof i?i:"string"==typeof t?t.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=false,this.hasUpdated=false,this._$Em=null,this._$Ev();}_$Ev(){this._$ES=new Promise(t=>this.enableUpdating=t),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(t=>t(this));}addController(t){(this._$EO??=new Set).add(t),void 0!==this.renderRoot&&this.isConnected&&t.hostConnected?.();}removeController(t){this._$EO?.delete(t);}_$E_(){const t=new Map,s=this.constructor.elementProperties;for(const i of s.keys())this.hasOwnProperty(i)&&(t.set(i,this[i]),delete this[i]);t.size>0&&(this._$Ep=t);}createRenderRoot(){const t=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return S$1(t,this.constructor.elementStyles),t}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(true),this._$EO?.forEach(t=>t.hostConnected?.());}enableUpdating(t){}disconnectedCallback(){this._$EO?.forEach(t=>t.hostDisconnected?.());}attributeChangedCallback(t,s,i){this._$AK(t,i);}_$ET(t,s){const i=this.constructor.elementProperties.get(t),e=this.constructor._$Eu(t,i);if(void 0!==e&&true===i.reflect){const h=(void 0!==i.converter?.toAttribute?i.converter:u$1).toAttribute(s,i.type);this._$Em=t,null==h?this.removeAttribute(e):this.setAttribute(e,h),this._$Em=null;}}_$AK(t,s){const i=this.constructor,e=i._$Eh.get(t);if(void 0!==e&&this._$Em!==e){const t=i.getPropertyOptions(e),h="function"==typeof t.converter?{fromAttribute:t.converter}:void 0!==t.converter?.fromAttribute?t.converter:u$1;this._$Em=e;const r=h.fromAttribute(s,t.type);this[e]=r??this._$Ej?.get(e)??r,this._$Em=null;}}requestUpdate(t,s,i,e=false,h){if(void 0!==t){const r=this.constructor;if(false===e&&(h=this[t]),i??=r.getPropertyOptions(t),!((i.hasChanged??f$1)(h,s)||i.useDefault&&i.reflect&&h===this._$Ej?.get(t)&&!this.hasAttribute(r._$Eu(t,i))))return;this.C(t,s,i);} false===this.isUpdatePending&&(this._$ES=this._$EP());}C(t,s,{useDefault:i,reflect:e,wrapped:h},r){i&&!(this._$Ej??=new Map).has(t)&&(this._$Ej.set(t,r??s??this[t]),true!==h||void 0!==r)||(this._$AL.has(t)||(this.hasUpdated||i||(s=void 0),this._$AL.set(t,s)),true===e&&this._$Em!==t&&(this._$Eq??=new Set).add(t));}async _$EP(){this.isUpdatePending=true;try{await this._$ES;}catch(t){Promise.reject(t);}const t=this.scheduleUpdate();return null!=t&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[t,s]of this._$Ep)this[t]=s;this._$Ep=void 0;}const t=this.constructor.elementProperties;if(t.size>0)for(const[s,i]of t){const{wrapped:t}=i,e=this[s];true!==t||this._$AL.has(s)||void 0===e||this.C(s,void 0,i,e);}}let t=false;const s=this._$AL;try{t=this.shouldUpdate(s),t?(this.willUpdate(s),this._$EO?.forEach(t=>t.hostUpdate?.()),this.update(s)):this._$EM();}catch(s){throw t=false,this._$EM(),s}t&&this._$AE(s);}willUpdate(t){}_$AE(t){this._$EO?.forEach(t=>t.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=true,this.firstUpdated(t)),this.updated(t);}_$EM(){this._$AL=new Map,this.isUpdatePending=false;}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(t){return  true}update(t){this._$Eq&&=this._$Eq.forEach(t=>this._$ET(t,this[t])),this._$EM();}updated(t){}firstUpdated(t){}};y$1.elementStyles=[],y$1.shadowRootOptions={mode:"open"},y$1[d$1("elementProperties")]=new Map,y$1[d$1("finalized")]=new Map,p$9?.({ReactiveElement:y$1}),(a$1.reactiveElementVersions??=[]).push("2.1.2");
 
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const t$1=globalThis,i$3=t=>t,s$1=t$1.trustedTypes,e$1=s$1?s$1.createPolicy("lit-html",{createHTML:t=>t}):void 0,h="$lit$",o$2=`lit$${Math.random().toFixed(9).slice(2)}$`,n$1="?"+o$2,r=`<${n$1}>`,l=document,c=()=>l.createComment(""),a=t=>null===t||"object"!=typeof t&&"function"!=typeof t,u=Array.isArray,d=t=>u(t)||"function"==typeof t?.[Symbol.iterator],f="[ \t\n\f\r]",v=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,_=/-->/g,m=/>/g,p$8=RegExp(`>|${f}(?:([^\\s"'>=/]+)(${f}*=${f}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),g=/'/g,$=/"/g,y=/^(?:script|style|textarea|title)$/i,x=t=>(i,...s)=>({_$litType$:t,strings:i,values:s}),b=x(1),E=Symbol.for("lit-noChange"),A=Symbol.for("lit-nothing"),C=new WeakMap,P=l.createTreeWalker(l,129);function V(t,i){if(!u(t)||!t.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==e$1?e$1.createHTML(i):i}const N=(t,i)=>{const s=t.length-1,e=[];let n,l=2===i?"<svg>":3===i?"<math>":"",c=v;for(let i=0;i<s;i++){const s=t[i];let a,u,d=-1,f=0;for(;f<s.length&&(c.lastIndex=f,u=c.exec(s),null!==u);)f=c.lastIndex,c===v?"!--"===u[1]?c=_:void 0!==u[1]?c=m:void 0!==u[2]?(y.test(u[2])&&(n=RegExp("</"+u[2],"g")),c=p$8):void 0!==u[3]&&(c=p$8):c===p$8?">"===u[0]?(c=n??v,d=-1):void 0===u[1]?d=-2:(d=c.lastIndex-u[2].length,a=u[1],c=void 0===u[3]?p$8:'"'===u[3]?$:g):c===$||c===g?c=p$8:c===_||c===m?c=v:(c=p$8,n=void 0);const x=c===p$8&&t[i+1].startsWith("/>")?" ":"";l+=c===v?s+r:d>=0?(e.push(a),s.slice(0,d)+h+s.slice(d)+o$2+x):s+o$2+(-2===d?i:x);}return [V(t,l+(t[s]||"<?>")+(2===i?"</svg>":3===i?"</math>":"")),e]};class S{constructor({strings:t,_$litType$:i},e){let r;this.parts=[];let l=0,a=0;const u=t.length-1,d=this.parts,[f,v]=N(t,i);if(this.el=S.createElement(f,e),P.currentNode=this.el.content,2===i||3===i){const t=this.el.content.firstChild;t.replaceWith(...t.childNodes);}for(;null!==(r=P.nextNode())&&d.length<u;){if(1===r.nodeType){if(r.hasAttributes())for(const t of r.getAttributeNames())if(t.endsWith(h)){const i=v[a++],s=r.getAttribute(t).split(o$2),e=/([.?@])?(.*)/.exec(i);d.push({type:1,index:l,name:e[2],strings:s,ctor:"."===e[1]?I:"?"===e[1]?L:"@"===e[1]?z:H}),r.removeAttribute(t);}else t.startsWith(o$2)&&(d.push({type:6,index:l}),r.removeAttribute(t));if(y.test(r.tagName)){const t=r.textContent.split(o$2),i=t.length-1;if(i>0){r.textContent=s$1?s$1.emptyScript:"";for(let s=0;s<i;s++)r.append(t[s],c()),P.nextNode(),d.push({type:2,index:++l});r.append(t[i],c());}}}else if(8===r.nodeType)if(r.data===n$1)d.push({type:2,index:l});else {let t=-1;for(;-1!==(t=r.data.indexOf(o$2,t+1));)d.push({type:7,index:l}),t+=o$2.length-1;}l++;}}static createElement(t,i){const s=l.createElement("template");return s.innerHTML=t,s}}function M(t,i,s=t,e){if(i===E)return i;let h=void 0!==e?s._$Co?.[e]:s._$Cl;const o=a(i)?void 0:i._$litDirective$;return h?.constructor!==o&&(h?._$AO?.(false),void 0===o?h=void 0:(h=new o(t),h._$AT(t,s,e)),void 0!==e?(s._$Co??=[])[e]=h:s._$Cl=h),void 0!==h&&(i=M(t,h._$AS(t,i.values),h,e)),i}class R{constructor(t,i){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=i;}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){const{el:{content:i},parts:s}=this._$AD,e=(t?.creationScope??l).importNode(i,true);P.currentNode=e;let h=P.nextNode(),o=0,n=0,r=s[0];for(;void 0!==r;){if(o===r.index){let i;2===r.type?i=new k(h,h.nextSibling,this,t):1===r.type?i=new r.ctor(h,r.name,r.strings,this,t):6===r.type&&(i=new Z(h,this,t)),this._$AV.push(i),r=s[++n];}o!==r?.index&&(h=P.nextNode(),o++);}return P.currentNode=l,e}p(t){let i=0;for(const s of this._$AV) void 0!==s&&(void 0!==s.strings?(s._$AI(t,s,i),i+=s.strings.length-2):s._$AI(t[i])),i++;}}class k{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(t,i,s,e){this.type=2,this._$AH=A,this._$AN=void 0,this._$AA=t,this._$AB=i,this._$AM=s,this.options=e,this._$Cv=e?.isConnected??true;}get parentNode(){let t=this._$AA.parentNode;const i=this._$AM;return void 0!==i&&11===t?.nodeType&&(t=i.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,i=this){t=M(this,t,i),a(t)?t===A||null==t||""===t?(this._$AH!==A&&this._$AR(),this._$AH=A):t!==this._$AH&&t!==E&&this._(t):void 0!==t._$litType$?this.$(t):void 0!==t.nodeType?this.T(t):d(t)?this.k(t):this._(t);}O(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}T(t){this._$AH!==t&&(this._$AR(),this._$AH=this.O(t));}_(t){this._$AH!==A&&a(this._$AH)?this._$AA.nextSibling.data=t:this.T(l.createTextNode(t)),this._$AH=t;}$(t){const{values:i,_$litType$:s}=t,e="number"==typeof s?this._$AC(t):(void 0===s.el&&(s.el=S.createElement(V(s.h,s.h[0]),this.options)),s);if(this._$AH?._$AD===e)this._$AH.p(i);else {const t=new R(e,this),s=t.u(this.options);t.p(i),this.T(s),this._$AH=t;}}_$AC(t){let i=C.get(t.strings);return void 0===i&&C.set(t.strings,i=new S(t)),i}k(t){u(this._$AH)||(this._$AH=[],this._$AR());const i=this._$AH;let s,e=0;for(const h of t)e===i.length?i.push(s=new k(this.O(c()),this.O(c()),this,this.options)):s=i[e],s._$AI(h),e++;e<i.length&&(this._$AR(s&&s._$AB.nextSibling,e),i.length=e);}_$AR(t=this._$AA.nextSibling,s){for(this._$AP?.(false,true,s);t!==this._$AB;){const s=i$3(t).nextSibling;i$3(t).remove(),t=s;}}setConnected(t){ void 0===this._$AM&&(this._$Cv=t,this._$AP?.(t));}}class H{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(t,i,s,e,h){this.type=1,this._$AH=A,this._$AN=void 0,this.element=t,this.name=i,this._$AM=e,this.options=h,s.length>2||""!==s[0]||""!==s[1]?(this._$AH=Array(s.length-1).fill(new String),this.strings=s):this._$AH=A;}_$AI(t,i=this,s,e){const h=this.strings;let o=false;if(void 0===h)t=M(this,t,i,0),o=!a(t)||t!==this._$AH&&t!==E,o&&(this._$AH=t);else {const e=t;let n,r;for(t=h[0],n=0;n<h.length-1;n++)r=M(this,e[s+n],i,n),r===E&&(r=this._$AH[n]),o||=!a(r)||r!==this._$AH[n],r===A?t=A:t!==A&&(t+=(r??"")+h[n+1]),this._$AH[n]=r;}o&&!e&&this.j(t);}j(t){t===A?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"");}}class I extends H{constructor(){super(...arguments),this.type=3;}j(t){this.element[this.name]=t===A?void 0:t;}}class L extends H{constructor(){super(...arguments),this.type=4;}j(t){this.element.toggleAttribute(this.name,!!t&&t!==A);}}class z extends H{constructor(t,i,s,e,h){super(t,i,s,e,h),this.type=5;}_$AI(t,i=this){if((t=M(this,t,i,0)??A)===E)return;const s=this._$AH,e=t===A&&s!==A||t.capture!==s.capture||t.once!==s.once||t.passive!==s.passive,h=t!==A&&(s===A||e);e&&this.element.removeEventListener(this.name,this,s),h&&this.element.addEventListener(this.name,this,t),this._$AH=t;}handleEvent(t){"function"==typeof this._$AH?this._$AH.call(this.options?.host??this.element,t):this._$AH.handleEvent(t);}}class Z{constructor(t,i,s){this.element=t,this.type=6,this._$AN=void 0,this._$AM=i,this.options=s;}get _$AU(){return this._$AM._$AU}_$AI(t){M(this,t);}}const B=t$1.litHtmlPolyfillSupport;B?.(S,k),(t$1.litHtmlVersions??=[]).push("3.3.3");const D=(t,i,s)=>{const e=s?.renderBefore??i;let h=e._$litPart$;if(void 0===h){const t=s?.renderBefore??null;e._$litPart$=h=new k(i.insertBefore(c(),t),t,void 0,s??{});}return h._$AI(t),h};
+const t$1=globalThis,i$3=t=>t,s$1=t$1.trustedTypes,e$1=s$1?s$1.createPolicy("lit-html",{createHTML:t=>t}):void 0,h="$lit$",o$2=`lit$${Math.random().toFixed(9).slice(2)}$`,n$1="?"+o$2,r=`<${n$1}>`,l=document,c$1=()=>l.createComment(""),a=t=>null===t||"object"!=typeof t&&"function"!=typeof t,u=Array.isArray,d=t=>u(t)||"function"==typeof t?.[Symbol.iterator],f="[ \t\n\f\r]",v=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,_=/-->/g,m=/>/g,p$8=RegExp(`>|${f}(?:([^\\s"'>=/]+)(${f}*=${f}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),g=/'/g,$=/"/g,y=/^(?:script|style|textarea|title)$/i,x=t=>(i,...s)=>({_$litType$:t,strings:i,values:s}),b=x(1),E=Symbol.for("lit-noChange"),A=Symbol.for("lit-nothing"),C=new WeakMap,P=l.createTreeWalker(l,129);function V(t,i){if(!u(t)||!t.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==e$1?e$1.createHTML(i):i}const N=(t,i)=>{const s=t.length-1,e=[];let n,l=2===i?"<svg>":3===i?"<math>":"",c=v;for(let i=0;i<s;i++){const s=t[i];let a,u,d=-1,f=0;for(;f<s.length&&(c.lastIndex=f,u=c.exec(s),null!==u);)f=c.lastIndex,c===v?"!--"===u[1]?c=_:void 0!==u[1]?c=m:void 0!==u[2]?(y.test(u[2])&&(n=RegExp("</"+u[2],"g")),c=p$8):void 0!==u[3]&&(c=p$8):c===p$8?">"===u[0]?(c=n??v,d=-1):void 0===u[1]?d=-2:(d=c.lastIndex-u[2].length,a=u[1],c=void 0===u[3]?p$8:'"'===u[3]?$:g):c===$||c===g?c=p$8:c===_||c===m?c=v:(c=p$8,n=void 0);const x=c===p$8&&t[i+1].startsWith("/>")?" ":"";l+=c===v?s+r:d>=0?(e.push(a),s.slice(0,d)+h+s.slice(d)+o$2+x):s+o$2+(-2===d?i:x);}return [V(t,l+(t[s]||"<?>")+(2===i?"</svg>":3===i?"</math>":"")),e]};class S{constructor({strings:t,_$litType$:i},e){let r;this.parts=[];let l=0,a=0;const u=t.length-1,d=this.parts,[f,v]=N(t,i);if(this.el=S.createElement(f,e),P.currentNode=this.el.content,2===i||3===i){const t=this.el.content.firstChild;t.replaceWith(...t.childNodes);}for(;null!==(r=P.nextNode())&&d.length<u;){if(1===r.nodeType){if(r.hasAttributes())for(const t of r.getAttributeNames())if(t.endsWith(h)){const i=v[a++],s=r.getAttribute(t).split(o$2),e=/([.?@])?(.*)/.exec(i);d.push({type:1,index:l,name:e[2],strings:s,ctor:"."===e[1]?I:"?"===e[1]?L:"@"===e[1]?z:H}),r.removeAttribute(t);}else t.startsWith(o$2)&&(d.push({type:6,index:l}),r.removeAttribute(t));if(y.test(r.tagName)){const t=r.textContent.split(o$2),i=t.length-1;if(i>0){r.textContent=s$1?s$1.emptyScript:"";for(let s=0;s<i;s++)r.append(t[s],c$1()),P.nextNode(),d.push({type:2,index:++l});r.append(t[i],c$1());}}}else if(8===r.nodeType)if(r.data===n$1)d.push({type:2,index:l});else {let t=-1;for(;-1!==(t=r.data.indexOf(o$2,t+1));)d.push({type:7,index:l}),t+=o$2.length-1;}l++;}}static createElement(t,i){const s=l.createElement("template");return s.innerHTML=t,s}}function M(t,i,s=t,e){if(i===E)return i;let h=void 0!==e?s._$Co?.[e]:s._$Cl;const o=a(i)?void 0:i._$litDirective$;return h?.constructor!==o&&(h?._$AO?.(false),void 0===o?h=void 0:(h=new o(t),h._$AT(t,s,e)),void 0!==e?(s._$Co??=[])[e]=h:s._$Cl=h),void 0!==h&&(i=M(t,h._$AS(t,i.values),h,e)),i}class R{constructor(t,i){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=i;}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){const{el:{content:i},parts:s}=this._$AD,e=(t?.creationScope??l).importNode(i,true);P.currentNode=e;let h=P.nextNode(),o=0,n=0,r=s[0];for(;void 0!==r;){if(o===r.index){let i;2===r.type?i=new k(h,h.nextSibling,this,t):1===r.type?i=new r.ctor(h,r.name,r.strings,this,t):6===r.type&&(i=new Z(h,this,t)),this._$AV.push(i),r=s[++n];}o!==r?.index&&(h=P.nextNode(),o++);}return P.currentNode=l,e}p(t){let i=0;for(const s of this._$AV) void 0!==s&&(void 0!==s.strings?(s._$AI(t,s,i),i+=s.strings.length-2):s._$AI(t[i])),i++;}}class k{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(t,i,s,e){this.type=2,this._$AH=A,this._$AN=void 0,this._$AA=t,this._$AB=i,this._$AM=s,this.options=e,this._$Cv=e?.isConnected??true;}get parentNode(){let t=this._$AA.parentNode;const i=this._$AM;return void 0!==i&&11===t?.nodeType&&(t=i.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,i=this){t=M(this,t,i),a(t)?t===A||null==t||""===t?(this._$AH!==A&&this._$AR(),this._$AH=A):t!==this._$AH&&t!==E&&this._(t):void 0!==t._$litType$?this.$(t):void 0!==t.nodeType?this.T(t):d(t)?this.k(t):this._(t);}O(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}T(t){this._$AH!==t&&(this._$AR(),this._$AH=this.O(t));}_(t){this._$AH!==A&&a(this._$AH)?this._$AA.nextSibling.data=t:this.T(l.createTextNode(t)),this._$AH=t;}$(t){const{values:i,_$litType$:s}=t,e="number"==typeof s?this._$AC(t):(void 0===s.el&&(s.el=S.createElement(V(s.h,s.h[0]),this.options)),s);if(this._$AH?._$AD===e)this._$AH.p(i);else {const t=new R(e,this),s=t.u(this.options);t.p(i),this.T(s),this._$AH=t;}}_$AC(t){let i=C.get(t.strings);return void 0===i&&C.set(t.strings,i=new S(t)),i}k(t){u(this._$AH)||(this._$AH=[],this._$AR());const i=this._$AH;let s,e=0;for(const h of t)e===i.length?i.push(s=new k(this.O(c$1()),this.O(c$1()),this,this.options)):s=i[e],s._$AI(h),e++;e<i.length&&(this._$AR(s&&s._$AB.nextSibling,e),i.length=e);}_$AR(t=this._$AA.nextSibling,s){for(this._$AP?.(false,true,s);t!==this._$AB;){const s=i$3(t).nextSibling;i$3(t).remove(),t=s;}}setConnected(t){ void 0===this._$AM&&(this._$Cv=t,this._$AP?.(t));}}class H{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(t,i,s,e,h){this.type=1,this._$AH=A,this._$AN=void 0,this.element=t,this.name=i,this._$AM=e,this.options=h,s.length>2||""!==s[0]||""!==s[1]?(this._$AH=Array(s.length-1).fill(new String),this.strings=s):this._$AH=A;}_$AI(t,i=this,s,e){const h=this.strings;let o=false;if(void 0===h)t=M(this,t,i,0),o=!a(t)||t!==this._$AH&&t!==E,o&&(this._$AH=t);else {const e=t;let n,r;for(t=h[0],n=0;n<h.length-1;n++)r=M(this,e[s+n],i,n),r===E&&(r=this._$AH[n]),o||=!a(r)||r!==this._$AH[n],r===A?t=A:t!==A&&(t+=(r??"")+h[n+1]),this._$AH[n]=r;}o&&!e&&this.j(t);}j(t){t===A?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"");}}class I extends H{constructor(){super(...arguments),this.type=3;}j(t){this.element[this.name]=t===A?void 0:t;}}class L extends H{constructor(){super(...arguments),this.type=4;}j(t){this.element.toggleAttribute(this.name,!!t&&t!==A);}}class z extends H{constructor(t,i,s,e,h){super(t,i,s,e,h),this.type=5;}_$AI(t,i=this){if((t=M(this,t,i,0)??A)===E)return;const s=this._$AH,e=t===A&&s!==A||t.capture!==s.capture||t.once!==s.once||t.passive!==s.passive,h=t!==A&&(s===A||e);e&&this.element.removeEventListener(this.name,this,s),h&&this.element.addEventListener(this.name,this,t),this._$AH=t;}handleEvent(t){"function"==typeof this._$AH?this._$AH.call(this.options?.host??this.element,t):this._$AH.handleEvent(t);}}class Z{constructor(t,i,s){this.element=t,this.type=6,this._$AN=void 0,this._$AM=i,this.options=s;}get _$AU(){return this._$AM._$AU}_$AI(t){M(this,t);}}const B=t$1.litHtmlPolyfillSupport;B?.(S,k),(t$1.litHtmlVersions??=[]).push("3.3.3");const D=(t,i,s)=>{const e=s?.renderBefore??i;let h=e._$litPart$;if(void 0===h){const t=s?.renderBefore??null;e._$litPart$=h=new k(i.insertBefore(c$1(),t),t,void 0,s??{});}return h._$AI(t),h};
 
 /**
  * @license
@@ -3127,18 +3127,10 @@ class BooleanEntity extends IEntity {
         this.value = value;
     }
 
-    serialize(
-        insideString = false,
-        indentation = "",
-        Self = /** @type {typeof IEntity} */(this.constructor),
-    ) {
-        let result = this.value
+    doSerialize() {
+        return this.value
             ? this.#uppercase ? "True" : "true"
-            : this.#uppercase ? "False" : "false";
-        if (Self.serialized) {
-            result = `"${result}"`;
-        }
-        return result
+            : this.#uppercase ? "False" : "false"
     }
 
     valueOf() {
@@ -3370,16 +3362,8 @@ class ColorChannelEntity extends IEntity {
         return Parsernostrum.number.map(v => new this(v))
     }
 
-    serialize(
-        insideString = false,
-        indentation = "",
-        Self = /** @type {typeof IEntity} */(this.constructor),
-    ) {
-        let result = this.value.toFixed(6);
-        if (Self.serialized) {
-            result = `"${result}"`;
-        }
-        return result
+    doSerialize() {
+        return this.value.toFixed(6)
     }
 
     valueOf() {
@@ -3727,91 +3711,80 @@ class LinearColorEntity extends IEntity {
 }
 
 const p$7 = Configuration.paths;
+const c = Configuration.nodeColors;
+
+const typeColors = {
+    [p$7.materialExpressionConstant2Vector]: c.yellow,
+    [p$7.materialExpressionConstant3Vector]: c.yellow,
+    [p$7.materialExpressionConstant4Vector]: c.yellow,
+    [p$7.materialExpressionFunctionInput]: c.red,
+    [p$7.materialExpressionTextureCoordinate]: c.red,
+    [p$7.materialExpressionWorldPosition]: c.red,
+    [p$7.pcgEditorGraphNodeInput]: c.red,
+    [p$7.pcgEditorGraphNodeOutput]: c.red,
+    [p$7.makeStruct]: c.darkBlue,
+    [p$7.materialExpressionMaterialFunctionCall]: c.blue,
+    [p$7.materialExpressionTextureSample]: c.darkTurquoise,
+};
+
+const niagaraUsageColors = {
+    Attribute: c.intenseGreen,
+    Parameter: c.red,
+    RapidIterationParameter: c.black,
+    SystemConstant: c.gray,
+    TranslatorConstant: c.gray,
+};
+
+const classColors = {
+    [p$7.niagaraNodeFunctionCall]: c.darkerBlue,
+    [p$7.dynamicCast]: c.turquoise,
+    [p$7.inputDebugKey]: c.red,
+    [p$7.inputKey]: c.red,
+    [p$7.createDelegate]: c.green,
+    [p$7.enumLiteral]: c.green,
+    [p$7.makeArray]: c.green,
+    [p$7.makeMap]: c.green,
+    [p$7.materialGraphNode]: c.green,
+    [p$7.select]: c.green,
+    [p$7.executionSequence]: c.gray,
+    [p$7.ifThenElse]: c.gray,
+    [p$7.macro]: c.gray,
+    [p$7.multiGate]: c.gray,
+    [p$7.functionEntry]: c.violet,
+    [p$7.functionResult]: c.violet,
+    [p$7.timeline]: c.yellow,
+};
 
 /** @param {ObjectEntity} entity */
 function nodeColor(entity) {
-    switch (entity.getType()) {
-        case p$7.materialExpressionConstant2Vector:
-        case p$7.materialExpressionConstant3Vector:
-        case p$7.materialExpressionConstant4Vector:
-            return Configuration.nodeColors.yellow
-        case p$7.materialExpressionFunctionInput:
-        case p$7.materialExpressionTextureCoordinate:
-        case p$7.materialExpressionWorldPosition:
-        case p$7.pcgEditorGraphNodeInput:
-        case p$7.pcgEditorGraphNodeOutput:
-            return Configuration.nodeColors.red
-        case p$7.makeStruct:
-            return Configuration.nodeColors.darkBlue
-        case p$7.materialExpressionMaterialFunctionCall:
-            return Configuration.nodeColors.blue
-        case p$7.materialExpressionTextureSample:
-            return Configuration.nodeColors.darkTurquoise
-        case p$7.niagaraNodeInput:
-            switch (entity["Usage"]?.toString()) {
-                case "Attribute": return Configuration.nodeColors.intenseGreen
-                case "Parameter": return Configuration.nodeColors.red
-                case "RapidIterationParameter": return Configuration.nodeColors.black
-                case "SystemConstant": return Configuration.nodeColors.gray
-                case "TranslatorConstant": return Configuration.nodeColors.gray
-                default: return Configuration.nodeColors.red
-            }
+    const type = entity.getType();
+    if (type === p$7.niagaraNodeInput) {
+        return niagaraUsageColors[entity["Usage"]?.toString()] ?? c.red
     }
-    switch (entity.getClass()) {
-        case p$7.niagaraNodeFunctionCall:
-            return Configuration.nodeColors.darkerBlue
-        case p$7.dynamicCast:
-            return Configuration.nodeColors.turquoise
-        case p$7.inputDebugKey:
-        case p$7.inputKey:
-            return Configuration.nodeColors.red
-        case p$7.createDelegate:
-        case p$7.enumLiteral:
-        case p$7.makeArray:
-        case p$7.makeMap:
-        case p$7.materialGraphNode:
-        case p$7.select:
-            return Configuration.nodeColors.green
-        case p$7.executionSequence:
-        case p$7.ifThenElse:
-        case p$7.macro:
-        case p$7.multiGate:
-            return Configuration.nodeColors.gray
-        case p$7.functionEntry:
-        case p$7.functionResult:
-            return Configuration.nodeColors.violet
-        case p$7.timeline:
-            return Configuration.nodeColors.yellow
+    const direct = typeColors[type] ?? classColors[entity.getClass()];
+    if (direct) {
+        return direct
     }
     if (entity.switchTarget()) {
-        return Configuration.nodeColors.lime
+        return c.lime
     }
     if (entity.isEvent()) {
-        return Configuration.nodeColors.red
+        return c.red
     }
     if (entity.isComment()) {
-        return (entity.CommentColor ? entity.CommentColor : LinearColorEntity.getWhite())
-            .toDimmedColor()
-            .toCSSRGBValues()
+        return (entity.CommentColor ?? LinearColorEntity.getWhite()).toDimmedColor().toCSSRGBValues()
     }
     const pcgSubobject = entity.getPcgSubobject();
-    if (pcgSubobject) {
-        if (pcgSubobject.NodeTitleColor) {
-            return pcgSubobject.NodeTitleColor.toDimmedColor(0.1).toCSSRGBValues()
-        }
-        switch (entity.PCGNode?.getName(true)) {
-            case "Branch":
-            case "Select":
-                return Configuration.nodeColors.intenseGreen
-        }
+    if (pcgSubobject?.NodeTitleColor) {
+        return pcgSubobject.NodeTitleColor.toDimmedColor(0.1).toCSSRGBValues()
+    }
+    if (pcgSubobject && ["Branch", "Select"].includes(entity.PCGNode?.getName(true))) {
+        return c.intenseGreen
     }
     if (entity.bIsPureFunc?.valueOf() || entity.bDefaultsToPureFunc?.valueOf()) {
-        return Configuration.nodeColors.green
+        return c.green
     }
-    if (entity["Input"]?.["Name"]) {
-        return Configuration.nodeColors.gray
-    }
-    return Configuration.nodeColors.blue
+    return entity["Input"]?.["Name"] ? c.gray : c.blue
 }
 
 /** @template {typeof IEntity} T */
@@ -4108,21 +4081,54 @@ const niagaraNodeNames = {
 const p$6 = Configuration.paths;
 const format = Utility.formatStringName;
 
+const numberWords = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+const kismetExactNames = {
+    Abs: "ABS",
+    BooleanAND: "AND",
+    BooleanNAND: "NAND",
+    BooleanOR: "OR",
+    Equal: "==",
+    Exp: "e",
+    LineTraceSingle: "Line Trace By Channel",
+    Max: "MAX",
+    MaxInt64: "MAX",
+    Min: "MIN",
+    MinInt64: "MIN",
+    Not_PreBool: "NOT",
+    Sin: "SIN",
+    Sqrt: "SQRT",
+    Square: "^2",
+    CrossProduct2D: "cross",
+    Vector4_CrossProduct3: "cross3",
+    DotProduct2D: "dot",
+    Vector4_DotProduct: "dot",
+    Vector4_DotProduct3: "dot3",
+};
+const kismetPrefixes = [
+    ["Add_", "+"],
+    ["And_", "&"],
+    ["Conv_", ""],
+    ["Cross_", "cross"],
+    ["Divide_", String.fromCharCode(0x00f7)],
+    ["Dot_", "dot"],
+    ["EqualEqual_", "=="],
+    ["Greater_", ">"],
+    ["GreaterEqual_", ">="],
+    ["Less_", "<"],
+    ["LessEqual_", "<="],
+    ["Multiply_", String.fromCharCode(0x2a2f)],
+    ["Not_", "~"],
+    ["NotEqual_", "!="],
+    ["Or_", "|"],
+    ["Percent_", "%"],
+    ["Subtract_", "-"],
+    ["Xor_", "^"],
+];
+
 /** @param {String} value */
 function numberFromText(value = "") {
-    value = value.toLowerCase();
-    switch (value) {
-        case "zero": return 0
-        case "one": return 1
-        case "two": return 2
-        case "three": return 3
-        case "four": return 4
-        case "five": return 5
-        case "six": return 6
-        case "seven": return 7
-        case "eight": return 8
-        case "nine": return 9
-    }
+    const idx = numberWords.indexOf(value.toLowerCase());
+    return idx >= 0 ? idx : undefined
 }
 
 function keyName(value) {
@@ -4411,83 +4417,12 @@ function nodeTitle(entity) {
                     // Some functions start with B or F (Like FCeil, FMax, BMin)
                     memberName = leadingLetter[1];
                 }
-                switch (memberName) {
-                    case "Abs": return "ABS"
-                    case "BooleanAND": return "AND"
-                    case "BooleanNAND": return "NAND"
-                    case "BooleanOR": return "OR"
-                    case "Equal": return "=="
-                    case "Exp": return "e"
-                    case "LineTraceSingle": return "Line Trace By Channel"
-                    case "Max": return "MAX"
-                    case "MaxInt64": return "MAX"
-                    case "Min": return "MIN"
-                    case "MinInt64": return "MIN"
-                    case "Not_PreBool": return "NOT"
-                    case "Sin": return "SIN"
-                    case "Sqrt": return "SQRT"
-                    case "Square": return "^2"
-                    // Dot products not respecting MemberName pattern
-                    case "CrossProduct2D": return "cross"
-                    case "Vector4_CrossProduct3": return "cross3"
-                    case "DotProduct2D":
-                    case "Vector4_DotProduct":
-                        return "dot"
-                    case "Vector4_DotProduct3": return "dot3"
+                if (memberName in kismetExactNames) {
+                    return kismetExactNames[memberName]
                 }
-                if (memberName.startsWith("Add_")) {
-                    return "+"
-                }
-                if (memberName.startsWith("And_")) {
-                    return "&"
-                }
-                if (memberName.startsWith("Conv_")) {
-                    return "" // Conversion nodes do not have visible names
-                }
-                if (memberName.startsWith("Cross_")) {
-                    return "cross"
-                }
-                if (memberName.startsWith("Divide_")) {
-                    return String.fromCharCode(0x00f7)
-                }
-                if (memberName.startsWith("Dot_")) {
-                    return "dot"
-                }
-                if (memberName.startsWith("EqualEqual_")) {
-                    return "=="
-                }
-                if (memberName.startsWith("Greater_")) {
-                    return ">"
-                }
-                if (memberName.startsWith("GreaterEqual_")) {
-                    return ">="
-                }
-                if (memberName.startsWith("Less_")) {
-                    return "<"
-                }
-                if (memberName.startsWith("LessEqual_")) {
-                    return "<="
-                }
-                if (memberName.startsWith("Multiply_")) {
-                    return String.fromCharCode(0x2a2f)
-                }
-                if (memberName.startsWith("Not_")) {
-                    return "~"
-                }
-                if (memberName.startsWith("NotEqual_")) {
-                    return "!="
-                }
-                if (memberName.startsWith("Or_")) {
-                    return "|"
-                }
-                if (memberName.startsWith("Percent_")) {
-                    return "%"
-                }
-                if (memberName.startsWith("Subtract_")) {
-                    return "-"
-                }
-                if (memberName.startsWith("Xor_")) {
-                    return "^"
+                const prefixMatch = kismetPrefixes.find(([prefix]) => memberName.startsWith(prefix));
+                if (prefixMatch) {
+                    return prefixMatch[1]
                 }
                 break
             case p$6.blueprintSetLibrary:
@@ -4542,81 +4477,62 @@ function nodeTitle(entity) {
 
 const p$5 = Configuration.paths;
 
+const typeIcons = {
+    [p$5.addDelegate]: SVGIcon.node,
+    [p$5.asyncAction]: SVGIcon.node,
+    [p$5.callDelegate]: SVGIcon.node,
+    [p$5.clearDelegate]: SVGIcon.node,
+    [p$5.createDelegate]: SVGIcon.node,
+    [p$5.functionEntry]: SVGIcon.node,
+    [p$5.functionResult]: SVGIcon.node,
+    [p$5.removeDelegate]: SVGIcon.node,
+    [p$5.customEvent]: SVGIcon.event,
+    [p$5.doN]: SVGIcon.doN,
+    [p$5.doOnce]: SVGIcon.doOnce,
+    [p$5.dynamicCast]: SVGIcon.cast,
+    [p$5.enumLiteral]: SVGIcon.enum,
+    [p$5.event]: SVGIcon.event,
+    [p$5.executionSequence]: SVGIcon.sequence,
+    [p$5.multiGate]: SVGIcon.sequence,
+    [p$5.flipflop]: SVGIcon.flipflop,
+    [p$5.forEachElementInEnum]: SVGIcon.loop,
+    [p$5.forLoop]: SVGIcon.loop,
+    [p$5.forLoopWithBreak]: SVGIcon.loop,
+    [p$5.whileLoop]: SVGIcon.loop,
+    [p$5.forEachLoop]: SVGIcon.forEachLoop,
+    [p$5.forEachLoopWithBreak]: SVGIcon.forEachLoop,
+    [p$5.ifThenElse]: SVGIcon.branchNode,
+    [p$5.isValid]: SVGIcon.questionMark,
+    [p$5.makeArray]: SVGIcon.makeArray,
+    [p$5.makeMap]: SVGIcon.makeMap,
+    [p$5.makeSet]: SVGIcon.makeSet,
+    [p$5.makeStruct]: SVGIcon.makeStruct,
+    [p$5.metasoundEditorGraphExternalNode]: SVGIcon.metasoundFunction,
+    [p$5.select]: SVGIcon.select,
+    [p$5.spawnActorFromClass]: SVGIcon.spawnActor,
+    [p$5.timeline]: SVGIcon.timer,
+};
+
 /** @param {ObjectEntity} entity */
 function nodeIcon(entity) {
     if (entity.isMaterial() || entity.isPcg() || entity.isSoundCue() || entity.isNiagara()) {
         return null
     }
-    switch (entity.getType()) {
-        case p$5.addDelegate:
-        case p$5.asyncAction:
-        case p$5.callDelegate:
-        case p$5.clearDelegate:
-        case p$5.createDelegate:
-        case p$5.functionEntry:
-        case p$5.functionResult:
-        case p$5.removeDelegate:
-            return SVGIcon.node
-        case p$5.customEvent: return SVGIcon.event
-        case p$5.doN: return SVGIcon.doN
-        case p$5.doOnce: return SVGIcon.doOnce
-        case p$5.dynamicCast: return SVGIcon.cast
-        case p$5.enumLiteral: return SVGIcon.enum
-        case p$5.event: return SVGIcon.event
-        case p$5.executionSequence:
-        case p$5.multiGate:
-            return SVGIcon.sequence
-        case p$5.flipflop:
-            return SVGIcon.flipflop
-        case p$5.forEachElementInEnum:
-        case p$5.forLoop:
-        case p$5.forLoopWithBreak:
-        case p$5.whileLoop:
-            return SVGIcon.loop
-        case p$5.forEachLoop:
-        case p$5.forEachLoopWithBreak:
-            return SVGIcon.forEachLoop
-        case p$5.ifThenElse: return SVGIcon.branchNode
-        case p$5.isValid: return SVGIcon.questionMark
-        case p$5.makeArray: return SVGIcon.makeArray
-        case p$5.makeMap: return SVGIcon.makeMap
-        case p$5.makeSet: return SVGIcon.makeSet
-        case p$5.makeStruct: return SVGIcon.makeStruct
-        case p$5.metasoundEditorGraphExternalNode: return SVGIcon.metasoundFunction
-        case p$5.select: return SVGIcon.select
-        case p$5.spawnActorFromClass: return SVGIcon.spawnActor
-        case p$5.timeline: return SVGIcon.timer
-    }
-    if (entity.switchTarget()) {
-        return SVGIcon.switch
-    }
-    if (nodeTitle(entity).startsWith("Break")) {
-        return SVGIcon.breakStruct
-    }
-    if (entity.getClass() === p$5.macro) {
-        return SVGIcon.macro
-    }
     const hidValue = entity.getHIDAttribute()?.toString();
-    if (hidValue) {
-        if (hidValue.includes("Mouse")) {
-            return SVGIcon.mouse
-        } else if (hidValue.includes("Gamepad_Special")) {
-            return SVGIcon.keyboard // It is called Touchpad in UE
-        } else if (hidValue.includes("Gamepad") || hidValue.includes("Steam")) {
-            return SVGIcon.gamepad
-        } else if (hidValue.includes("Touch")) {
-            return SVGIcon.touchpad
-        } else {
-            return SVGIcon.keyboard
-        }
-    }
-    if (entity.getDelegatePin()) {
-        return SVGIcon.event
-    }
-    if (entity.ObjectRef?.type === p$5.ambientSound) {
-        return SVGIcon.sound
-    }
-    return SVGIcon.functionSymbol
+    return typeIcons[entity.getType()]
+        ?? (entity.switchTarget() ? SVGIcon.switch : null)
+        ?? (nodeTitle(entity).startsWith("Break") ? SVGIcon.breakStruct : null)
+        ?? (entity.getClass() === p$5.macro ? SVGIcon.macro : null)
+        ?? (hidValue
+            ? hidValue.includes("Mouse") ? SVGIcon.mouse
+                : hidValue.includes("Gamepad_Special") ? SVGIcon.keyboard // It is called Touchpad in UE
+                    : hidValue.includes("Gamepad") || hidValue.includes("Steam") ? SVGIcon.gamepad
+                        : hidValue.includes("Touch") ? SVGIcon.touchpad
+                            : SVGIcon.keyboard
+            : null)
+        ?? (entity.getDelegatePin() ? SVGIcon.event : null)
+        ?? (entity.ObjectRef?.type === p$5.ambientSound ? SVGIcon.sound : null)
+        ?? SVGIcon.functionSymbol
 }
 
 /** @template {typeof IEntity} T */
@@ -4748,16 +4664,8 @@ class GuidEntity extends IEntity {
         return Parsernostrum.reg(/[0-9A-F]{32}/i).map(v => new this(v)).label("GuidEntity")
     }
 
-    serialize(
-        insideString = false,
-        indentation = "",
-        Self = /** @type {typeof IEntity} */(this.constructor),
-    ) {
-        let result = this.value;
-        if (Self.serialized) {
-            result = `"${result}"`;
-        }
-        return result
+    doSerialize() {
+        return this.value
     }
 
     toString() {
@@ -5008,16 +4916,8 @@ class SymbolEntity extends IEntity {
         this.value = value;
     }
 
-    serialize(
-        insideString = false,
-        indentation = "",
-        Self = /** @type {typeof IEntity} */(this.constructor),
-    ) {
-        let result = this.value;
-        if (Self.serialized) {
-            result = `"${result}"`;
-        }
-        return result
+    doSerialize() {
+        return this.value
     }
 
     toString() {
@@ -5228,16 +5128,8 @@ class Integer64Entity extends IEntity {
         return Parsernostrum.numberBigInteger.map(v => new this(v))
     }
 
-    serialize(
-        insideString = false,
-        indentation = "",
-        Self = /** @type {typeof IEntity} */(this.constructor),
-    ) {
-        let result = this.value.toString();
-        if (Self.serialized) {
-            result = `"${result}"`;
-        }
-        return result
+    doSerialize() {
+        return this.value.toString()
     }
 
     valueOf() {
@@ -6240,16 +6132,8 @@ class NullEntity extends IEntity {
             .label("NullEntity")
     }
 
-    serialize(
-        insideString = false,
-        indentation = "",
-        Self = /** @type {typeof IEntity} */(this.constructor)
-    ) {
-        let result = "()";
-        if (Self.serialized) {
-            result = `"${result}"`;
-        }
-        return result
+    doSerialize() {
+        return "()"
     }
 }
 
@@ -8748,18 +8632,10 @@ class MouseClickDrag extends MouseMoveDraggable {
      */
     constructor(target, blueprint, options = {}) {
         super(target, blueprint, options);
-        if (options.onClicked) {
-            this.#onClicked = options.onClicked;
-        }
-        if (options.onStartDrag) {
-            this.#onStartDrag = options.onStartDrag;
-        }
-        if (options.onDrag) {
-            this.#onDrag = options.onDrag;
-        }
-        if (options.onEndDrag) {
-            this.#onEndDrag = options.onEndDrag;
-        }
+        this.#onClicked = options.onClicked;
+        this.#onStartDrag = options.onStartDrag;
+        this.#onDrag = options.onDrag;
+        this.#onEndDrag = options.onEndDrag;
     }
 
     /** @param {Coordinates} location */
@@ -9150,27 +9026,28 @@ class NodeTemplate extends ISelectableDraggableTemplate {
 
 class IResizeableTemplate extends NodeTemplate {
 
-    #THandler = document.createElement("div")
-    #RHandler = document.createElement("div")
-    #BHandler = document.createElement("div")
-    #LHandler = document.createElement("div")
-    #TRHandler = document.createElement("div")
-    #BRHandler = document.createElement("div")
-    #BLHandler = document.createElement("div")
-    #TLHandler = document.createElement("div")
+    /** @type {[String, Number, Number][]} */
+    static #handleSpecs = [
+        ["top", 0, -1],
+        ["right", 1, 0],
+        ["bottom", 0, 1],
+        ["left", -1, 0],
+        ["top-right", 1, -1],
+        ["bottom-right", 1, 1],
+        ["bottom-left", -1, 1],
+        ["top-left", -1, -1],
+    ]
+
+    #handlers = IResizeableTemplate.#handleSpecs.map(([name, dx, dy]) => {
+        const el = document.createElement("div");
+        el.classList.add(`ueb-resizeable-${name}`);
+        return { el, dx, dy }
+    })
 
     /** @param {NodeElement} element */
     initialize(element) {
         super.initialize(element);
         this.element.classList.add("ueb-resizeable");
-        this.#THandler.classList.add("ueb-resizeable-top");
-        this.#RHandler.classList.add("ueb-resizeable-right");
-        this.#BHandler.classList.add("ueb-resizeable-bottom");
-        this.#LHandler.classList.add("ueb-resizeable-left");
-        this.#TRHandler.classList.add("ueb-resizeable-top-right");
-        this.#BRHandler.classList.add("ueb-resizeable-bottom-right");
-        this.#BLHandler.classList.add("ueb-resizeable-bottom-left");
-        this.#TLHandler.classList.add("ueb-resizeable-top-left");
     }
 
     /** @param {PropertyValues} changedProperties */
@@ -9187,97 +9064,29 @@ class IResizeableTemplate extends NodeTemplate {
     /** @param {PropertyValues} changedProperties */
     firstUpdated(changedProperties) {
         super.firstUpdated(changedProperties);
-        this.element.append(
-            this.#THandler,
-            this.#RHandler,
-            this.#BHandler,
-            this.#LHandler,
-            this.#TRHandler,
-            this.#BRHandler,
-            this.#BLHandler,
-            this.#TLHandler
-        );
+        this.element.append(...this.#handlers.map(h => h.el));
     }
 
     createInputObjects() {
         return [
             ...super.createInputObjects(),
-            new MouseClickDrag(this.#THandler, this.blueprint, {
-                onDrag: (location, movement) => {
-                    movement[1] = location[1] - this.element.topBoundary();
-                    if (this.setSizeY(this.element.sizeY - movement[1])) {
-                        this.element.addLocation(0, movement[1], false);
+            ...this.#handlers.map(({ el, dx, dy }) => new MouseClickDrag(el, this.blueprint, {
+                onDrag: location => {
+                    if (dx) {
+                        const delta = location[0] - (dx < 0 ? this.element.leftBoundary() : this.element.rightBoundary());
+                        if (this.setSizeX(this.element.sizeX + dx * delta) && dx < 0) {
+                            this.element.addLocation(delta, 0, false);
+                        }
+                    }
+                    if (dy) {
+                        const delta = location[1] - (dy < 0 ? this.element.topBoundary() : this.element.bottomBoundary());
+                        if (this.setSizeY(this.element.sizeY + dy * delta) && dy < 0) {
+                            this.element.addLocation(0, delta, false);
+                        }
                     }
                 },
                 onEndDrag: () => this.endResize(),
-            }),
-            new MouseClickDrag(this.#RHandler, this.blueprint, {
-                onDrag: (location, movement) => {
-                    movement[0] = location[0] - this.element.rightBoundary();
-                    this.setSizeX(this.element.sizeX + movement[0]);
-                },
-                onEndDrag: () => this.endResize(),
-            }),
-            new MouseClickDrag(this.#BHandler, this.blueprint, {
-                onDrag: (location, movement) => {
-                    movement[1] = location[1] - this.element.bottomBoundary();
-                    this.setSizeY(this.element.sizeY + movement[1]);
-                },
-                onEndDrag: () => this.endResize(),
-            }),
-            new MouseClickDrag(this.#LHandler, this.blueprint, {
-                onDrag: (location, movement) => {
-                    movement[0] = location[0] - this.element.leftBoundary();
-                    if (this.setSizeX(this.element.sizeX - movement[0])) {
-                        this.element.addLocation(movement[0], 0, false);
-                    }
-                },
-                onEndDrag: () => this.endResize(),
-            }),
-            new MouseClickDrag(this.#TRHandler, this.blueprint, {
-                onDrag: (location, movement) => {
-                    movement[0] = location[0] - this.element.rightBoundary();
-                    movement[1] = location[1] - this.element.topBoundary();
-                    this.setSizeX(this.element.sizeX + movement[0]);
-                    if (this.setSizeY(this.element.sizeY - movement[1])) {
-                        this.element.addLocation(0, movement[1], false);
-                    }
-                },
-                onEndDrag: () => this.endResize(),
-            }),
-            new MouseClickDrag(this.#BRHandler, this.blueprint, {
-                onDrag: (location, movement) => {
-                    movement[0] = location[0] - this.element.rightBoundary();
-                    movement[1] = location[1] - this.element.bottomBoundary();
-                    this.setSizeX(this.element.sizeX + movement[0]);
-                    this.setSizeY(this.element.sizeY + movement[1]);
-                },
-                onEndDrag: () => this.endResize(),
-            }),
-            new MouseClickDrag(this.#BLHandler, this.blueprint, {
-                onDrag: (location, movement) => {
-                    movement[0] = location[0] - this.element.leftBoundary();
-                    movement[1] = location[1] - this.element.bottomBoundary();
-                    if (this.setSizeX(this.element.sizeX - movement[0])) {
-                        this.element.addLocation(movement[0], 0, false);
-                    }
-                    this.setSizeY(this.element.sizeY + movement[1]);
-                },
-                onEndDrag: () => this.endResize(),
-            }),
-            new MouseClickDrag(this.#TLHandler, this.blueprint, {
-                onDrag: (location, movement) => {
-                    movement[0] = location[0] - this.element.leftBoundary();
-                    movement[1] = location[1] - this.element.topBoundary();
-                    if (this.setSizeX(this.element.sizeX - movement[0])) {
-                        this.element.addLocation(movement[0], 0, false);
-                    }
-                    if (this.setSizeY(this.element.sizeY - movement[1])) {
-                        this.element.addLocation(0, movement[1], false);
-                    }
-                },
-                onEndDrag: () => this.endResize(),
-            }),
+            })),
         ]
     }
 
@@ -10122,6 +9931,27 @@ const niagaraOperationNodes = [
 ];
 
 const p$1 = Configuration.paths;
+const callClasses = new Set([p$1.callFunction, p$1.commutativeAssociativeBinaryOperator, p$1.callArrayFunction]);
+const kismetLibraries = new Set([p$1.kismetArrayLibrary, p$1.kismetMathLibrary, p$1.kismetStringLibrary, p$1.typedElementHandleLibrary]);
+const operationPrefixes = ["Add_", "And_", "Boolean", "Cross_", "Dot_", "Not_", "Or_", "Percent_", "Xor_"];
+const operationMembers = new Set([
+    "Abs", "Array_Add", "Array_AddUnique", "Array_Identical", "BMax", "BMin",
+    "CrossProduct2D", "DotProduct2D", "Equal", "Exp", "FMax", "FMin", "GetPI",
+    "Max", "MaxInt64", "Min", "MinInt64", "Sqrt", "Square",
+    "Vector4_CrossProduct3", "Vector4_DotProduct", "Vector4_DotProduct3",
+    "Acos", "Asin", "Cos", "DegAcos", "DegCos", "DegSin", "DegTan", "Sin", "Tan",
+]);
+const classTemplates = {
+    [p$1.comment]: CommentNodeTemplate,
+    [p$1.materialGraphNodeComment]: CommentNodeTemplate,
+    [p$1.createDelegate]: NodeTemplate,
+    [p$1.promotableOperator]: VariableOperationNodeTemplate,
+    [p$1.knot]: KnotNodeTemplate,
+    [p$1.literal]: VariableAccessNodeTemplate,
+    [p$1.self]: VariableAccessNodeTemplate,
+    [p$1.variableGet]: VariableAccessNodeTemplate,
+    [p$1.variableSet]: VariableAccessNodeTemplate,
+};
 
 /**
  * @param {ObjectEntity} nodeEntity
@@ -10129,109 +9959,28 @@ const p$1 = Configuration.paths;
  */
 function nodeTemplateClass(nodeEntity) {
     const className = nodeEntity.getClass();
-    if (
-        className === p$1.callFunction
-        || className === p$1.commutativeAssociativeBinaryOperator
-        || className === p$1.callArrayFunction
-    ) {
+    if (callClasses.has(className)) {
         const memberParent = nodeEntity.FunctionReference?.MemberParent?.path ?? "";
         const memberName = nodeEntity.FunctionReference?.MemberName?.toString();
-        if (
-            memberName && (
-                memberParent === p$1.kismetArrayLibrary
-                || memberParent === p$1.kismetMathLibrary
-                || memberParent === p$1.kismetStringLibrary
-                || memberParent === p$1.typedElementHandleLibrary
-            )) {
+        if (memberName && kismetLibraries.has(memberParent)) {
             if (memberName.startsWith("Conv_")) {
                 return VariableConversionNodeTemplate
             }
-            if (
-                memberName.startsWith("Add_")
-                || memberName.startsWith("And_")
-                || memberName.startsWith("Boolean") // Boolean logic operations
-                || memberName.startsWith("Cross_")
-                || memberName.startsWith("Dot_")
-                || memberName.startsWith("Not_")
-                || memberName.startsWith("Or_")
-                || memberName.startsWith("Percent_")
-                || memberName.startsWith("Xor_")
-            ) {
+            if (operationPrefixes.some(prefix => memberName.startsWith(prefix)) || operationMembers.has(memberName)) {
                 return VariableOperationNodeTemplate
             }
-            switch (memberName) {
-                case "Abs":
-                case "Array_Add":
-                case "Array_AddUnique":
-                case "Array_Identical":
-                case "BMax":
-                case "BMin":
-                case "CrossProduct2D":
-                case "DotProduct2D":
-                case "Equal":
-                case "Exp":
-                case "FMax":
-                case "FMin":
-                case "GetPI":
-                case "Max":
-                case "MaxInt64":
-                case "Min":
-                case "MinInt64":
-                case "Sqrt":
-                case "Square":
-                case "Vector4_CrossProduct3":
-                case "Vector4_DotProduct":
-                case "Vector4_DotProduct3":
-                // Trigonometry
-                case "Acos":
-                case "Asin":
-                case "Cos":
-                case "DegAcos":
-                case "DegCos":
-                case "DegSin":
-                case "DegTan":
-                case "Sin":
-                case "Tan":
-                    return VariableOperationNodeTemplate
-            }
         }
-        if (memberParent === p$1.blueprintSetLibrary) {
-            return VariableOperationNodeTemplate
-        }
-        if (memberParent === p$1.blueprintMapLibrary) {
+        if (memberParent === p$1.blueprintSetLibrary || memberParent === p$1.blueprintMapLibrary) {
             return VariableOperationNodeTemplate
         }
     }
-    switch (className) {
-        case p$1.comment:
-        case p$1.materialGraphNodeComment:
-            return CommentNodeTemplate
-        case p$1.createDelegate:
-            return NodeTemplate
-        case p$1.metasoundEditorGraphExternalNode:
-            if (nodeEntity["ClassName"]?.["Name"] == "Add") {
-                return MetasoundOperationTemplate
-            }
-            return MetasoundNodeTemplate
-        case p$1.niagaraNodeOp:
-            if (niagaraOperationNodes.includes(nodeEntity.OpName?.toString())) {
-                return VariableOperationNodeTemplate
-            }
-            break
-        case p$1.promotableOperator:
-            return VariableOperationNodeTemplate
-        case p$1.knot:
-            return KnotNodeTemplate
-        case p$1.literal:
-        case p$1.self:
-        case p$1.variableGet:
-        case p$1.variableSet:
-            return VariableAccessNodeTemplate
+    if (className === p$1.metasoundEditorGraphExternalNode) {
+        return nodeEntity["ClassName"]?.["Name"] == "Add" ? MetasoundOperationTemplate : MetasoundNodeTemplate
     }
-    if (nodeEntity.isEvent()) {
-        return EventNodeTemplate
+    if (className === p$1.niagaraNodeOp && niagaraOperationNodes.includes(nodeEntity.OpName?.toString())) {
+        return VariableOperationNodeTemplate
     }
-    return NodeTemplate
+    return classTemplates[className] ?? (nodeEntity.isEvent() ? EventNodeTemplate : NodeTemplate)
 }
 
 /**
@@ -11572,49 +11321,24 @@ class Blueprint extends IElement {
                 id => this.#yScrollingAnimationId = id
             );
         } else {
-            const maxScroll = [2 * Configuration.expandGridSize, 2 * Configuration.expandGridSize];
-            let currentScroll = this.getScroll();
-            let finalScroll = [
-                currentScroll[0] + x,
-                currentScroll[1] + y
-            ];
-            let expand = [0, 0];
-            for (let i = 0; i < 2; ++i) {
-                if (finalScroll[i] < Configuration.gridExpandThreshold * Configuration.expandGridSize) {
-                    // Expand left/top
-                    expand[i] = -1;
-                } else if (
-                    finalScroll[i]
-                    > maxScroll[i] - Configuration.gridExpandThreshold * Configuration.expandGridSize
-                ) {
-                    // Expand right/bottom
-                    expand[i] = 1;
-                }
-            }
-            if (expand[0] != 0 || expand[1] != 0) {
+            const threshold = Configuration.gridExpandThreshold * Configuration.expandGridSize;
+            const maxScroll = 2 * Configuration.expandGridSize;
+            const expand = this.getScroll().map((v, i) => {
+                const next = v + (i ? y : x);
+                return next < threshold ? -1 : next > maxScroll - threshold ? 1 : 0
+            });
+            if (expand[0] || expand[1]) {
                 this.seamlessExpand(expand[0], expand[1]);
             }
-            currentScroll = this.getScroll();
-            finalScroll = [
-                currentScroll[0] + x,
-                currentScroll[1] + y
-            ];
-            this.setScroll(finalScroll[0], finalScroll[1]);
+            const [curX, curY] = this.getScroll();
+            this.setScroll(curX + x, curY + y);
         }
     }
 
     scrollCenter(smooth = false) {
-        const scroll = this.getScroll();
-        const offset = [
-            this.translateX - scroll[0],
-            this.translateY - scroll[1]
-        ];
-        const targetOffset = this.getViewportSize().map(size => size / 2);
-        const deltaOffset = [
-            offset[0] - targetOffset[0],
-            offset[1] - targetOffset[1]
-        ];
-        this.scrollDelta(deltaOffset[0], deltaOffset[1], smooth);
+        const [scrollX, scrollY] = this.getScroll();
+        const [w, h] = this.getViewportSize();
+        this.scrollDelta(this.translateX - scrollX - w / 2, this.translateY - scrollY - h / 2, smooth);
     }
 
     getViewportSize() {
@@ -12547,40 +12271,66 @@ class ExecPinTemplate extends PinTemplate {
 class INumericPinTemplate extends IInputPinTemplate {
 
     static singleLineInput = true
+    /** @type {[String, String][]?} */
+    static fields = null
 
     /**
      * @this {INumericPinTemplate<NumberEntity>}
      * @param {String[]} values
      */
     setInputs(values = [], updateDefaultValue = false) {
-        if (!values || values.length == 0) {
+        if (!values?.length) {
             values = [this.getInput()];
         }
         super.setInputs(values, false);
         if (updateDefaultValue) {
-            let parsedValues = [];
-            for (const value of values) {
-                let num = parseFloat(value);
-                if (isNaN(num)) {
-                    num = 0;
-                    updateDefaultValue = false;
-                }
-                parsedValues.push(num);
-            }
-            this.setDefaultValue(parsedValues, values);
+            this.setDefaultValue(values.map(v => parseFloat(v) || 0), values);
         }
     }
 
     /**
-     * @this {INumericPinTemplate<NumberEntity>}
+     * @this {INumericPinTemplate<any>}
      * @param {Number[]} values
      * @param {String[]} rawValues
      */
     setDefaultValue(values = [], rawValues) {
         const value = this.element.getDefaultValue(true);
-        value.value = values[0];
+        const fields = /** @type {typeof INumericPinTemplate} */(this.constructor).fields;
+        if (fields) {
+            fields.forEach(([_label, prop], i) => value[prop].value = values[i]);
+        } else {
+            value.value = values[0];
+        }
         this.element.setDefaultValue(value);
         this.element.requestUpdate();
+    }
+
+    formatValue() {
+        return this.element.getDefaultValue()?.toString() ?? "0"
+    }
+
+    renderInput() {
+        const fields = /** @type {typeof INumericPinTemplate} */(this.constructor).fields;
+        if (fields) {
+            const value = this.element.getDefaultValue();
+            return b`
+                <div class="ueb-pin-input-wrapper">
+                    ${fields.map(([label, prop]) => b`
+                        <span class="ueb-pin-input-label">${label}</span>
+                        <div class="ueb-pin-input">
+                            <ueb-input .singleLine="${true}"
+                                .innerText="${NumberEntity.printNumber(value?.[prop].valueOf() ?? 0)}">
+                            </ueb-input>
+                        </div>
+                    `)}
+                </div>
+            `
+        }
+        return b`
+            <div class="ueb-pin-input-wrapper ueb-pin-input">
+                <ueb-input .singleLine="${true}" .innerText="${this.formatValue()}"></ueb-input>
+            </div>
+        `
     }
 }
 
@@ -12601,28 +12351,10 @@ class Int64PinTemplate extends INumericPinTemplate {
         this.element.setDefaultValue(value);
         this.element.requestUpdate();
     }
-
-    renderInput() {
-        return b`
-            <div class="ueb-pin-input-wrapper ueb-pin-input">
-                <ueb-input .singleLine="${true}" .innerText="${this.element.getDefaultValue()?.toString() ?? "0"}">
-                </ueb-input>
-            </div>
-        `
-    }
 }
 
 /** @extends INumericPinTemplate<IntegerEntity> */
 class IntPinTemplate extends INumericPinTemplate {
-
-    renderInput() {
-        return b`
-            <div class="ueb-pin-input-wrapper ueb-pin-input">
-                <ueb-input .singleLine="${true}" .innerText="${this.element.getDefaultValue()?.toString() ?? "0"}">
-                </ueb-input>
-            </div>
-        `
-    }
 }
 
 /**
@@ -12711,42 +12443,19 @@ class WindowTemplate extends IDraggablePositionedTemplate {
 
 class ColorPickerWindowTemplate extends WindowTemplate {
 
-    /** @type {ColorHandlerElement} */ #wheelHandler
-    /** @type {ColorSliderElement} */ #saturationSlider
-    /** @type {ColorSliderElement} */ #valueSlider
-    /** @type {ColorSliderElement} */ #rSlider
-    /** @type {ColorSliderElement} */ #gSlider
-    /** @type {ColorSliderElement} */ #bSlider
-    /** @type {ColorSliderElement} */ #aSlider
-    /** @type {ColorSliderElement} */ #hSlider
-    /** @type {ColorSliderElement} */ #sSlider
-    /** @type {ColorSliderElement} */ #vSlider
+    static #hueGradient = "linear-gradient(to right, #f00 0%, #ff0 16.666%, #0f0 33.333%, #0ff 50%, #00f 66.666%, #f0f 83.333%, #f00 100%)"
 
-    #hexRGBHandler =
-        /** @param {UIEvent} v */
-        v => {
-            // Faster than innerText which causes reflow
-            const input = Utility.clearHTMLWhitespace(/** @type {HTMLElement} */(v.target).innerHTML);
-            const RGBAValue = parseInt(input, 16);
-            if (isNaN(RGBAValue)) {
-                return
+    #hexHandler =
+        /** @param {(v: Number) => void} setter */
+        setter =>
+            /** @param {UIEvent} v */
+            v => {
+                const parsed = parseInt(Utility.clearHTMLWhitespace(/** @type {HTMLElement} */(v.target).innerHTML), 16);
+                if (!isNaN(parsed)) {
+                    setter(parsed);
+                    this.element.requestUpdate();
+                }
             }
-            this.color.setFromRGBANumber(RGBAValue);
-            this.element.requestUpdate();
-        }
-
-    #hexSRGBHandler =
-        /** @param {UIEvent} v */
-        v => {
-            // Faster than innerText which causes reflow
-            const input = Utility.clearHTMLWhitespace(/** @type {HTMLElement} */(v.target).innerHTML);
-            const sRGBAValue = parseInt(input, 16);
-            if (isNaN(sRGBAValue)) {
-                return
-            }
-            this.color.setFromSRGBANumber(sRGBAValue);
-            this.element.requestUpdate();
-        }
 
     #doOnEnter =
         /** @param {(e: UIEvent) => void} action */
@@ -12764,11 +12473,10 @@ class ColorPickerWindowTemplate extends WindowTemplate {
         return this.#color
     }
     set color(value) {
-        if (value.toNumber() == this.color?.toNumber()) {
-            return
+        if (value.toNumber() != this.color?.toNumber()) {
+            this.element.requestUpdate("color", this.#color);
+            this.#color = value;
         }
-        this.element.requestUpdate("color", this.#color);
-        this.#color = value;
     }
 
     #fullColor = new LinearColorEntity()
@@ -12790,168 +12498,72 @@ class ColorPickerWindowTemplate extends WindowTemplate {
         return opaque ? `${result.substring(0, 6)}FF` : result
     }
 
+    #channelGradient(channel, opaque = true) {
+        return `linear-gradient(to right, #${this.#colorHexReplace(channel, "00", opaque)}, #${this.#colorHexReplace(channel, "ff", opaque)})`
+    }
 
     /** @param {WindowElement} element */
     initialize(element) {
         super.initialize(element);
         this.#initialColor = this.element.windowOptions.getPinColor();
-        this.color.setFromHSVA(
-            this.initialColor.H.value,
-            this.initialColor.S.value,
-            this.initialColor.V.value,
-            this.initialColor.A.value,
-        );
+        this.color.setFromHSVA(...this.#initialColor.toHSVA());
         this.fullColor.setFromHSVA(this.color.H.value, 1, 1, 1);
     }
 
     /** @param {PropertyValues} changedProperties */
     firstUpdated(changedProperties) {
         super.firstUpdated(changedProperties);
-        this.#wheelHandler = this.element.querySelector(".ueb-color-picker-wheel ueb-color-handler");
-        this.#saturationSlider = this.element.querySelector(".ueb-color-picker-saturation ueb-ui-slider");
-        this.#valueSlider = this.element.querySelector(".ueb-color-picker-value ueb-ui-slider");
-        this.#rSlider = this.element.querySelector(".ueb-color-picker-r ueb-ui-slider");
-        this.#gSlider = this.element.querySelector(".ueb-color-picker-g ueb-ui-slider");
-        this.#bSlider = this.element.querySelector(".ueb-color-picker-b ueb-ui-slider");
-        this.#aSlider = this.element.querySelector(".ueb-color-picker-a ueb-ui-slider");
-        this.#hSlider = this.element.querySelector(".ueb-color-picker-h ueb-ui-slider");
-        this.#sSlider = this.element.querySelector(".ueb-color-picker-s ueb-ui-slider");
-        this.#vSlider = this.element.querySelector(".ueb-color-picker-v ueb-ui-slider");
-        this.#wheelHandler.template.locationChangeCallback =
-            /**
-             * @param {Number} x in the range [0, 1]
-             * @param {Number} y in the range [0, 1]
-             */
-            (x, y) => {
-                this.color.setFromWheelLocation(x, y, this.color.V.value, this.color.A.value);
-                this.fullColor.setFromHSVA(this.color.H.value, 1, 1, 1);
-                this.element.requestUpdate();
-            };
-        this.#saturationSlider.template.locationChangeCallback =
-            /** @param {Number} x in the range [0, 1] */
-            (x, y) => {
-                this.color.setFromHSVA(this.color.H.value, y, this.color.V.value, this.color.A.value);
-                this.element.requestUpdate();
-            };
-        this.#valueSlider.template.locationChangeCallback =
-            /** @param {Number} x in the range [0, 1] */
-            (x, y) => {
-                this.color.setFromHSVA(this.color.H.value, this.color.S.value, y, this.color.A.value);
-                this.element.requestUpdate();
-            };
-        this.#rSlider.template.locationChangeCallback =
-            /** @param {Number} x in the range [0, 1] */
-            (x, y) => {
-                this.color.setFromRGBA(x, this.color.G.value, this.color.B.value, this.color.A.value);
-                this.element.requestUpdate();
-            };
-        this.#gSlider.template.locationChangeCallback =
-            /** @param {Number} x in the range [0, 1] */
-            (x, y) => {
-                this.color.setFromRGBA(this.color.R.value, x, this.color.B.value, this.color.A.value);
-                this.element.requestUpdate();
-            };
-        this.#bSlider.template.locationChangeCallback =
-            /** @param {Number} x in the range [0, 1] */
-            (x, y) => {
-                this.color.setFromRGBA(this.color.R.value, this.color.G.value, x, this.color.A.value);
-                this.element.requestUpdate();
-            };
-        this.#aSlider.template.locationChangeCallback =
-            /** @param {Number} x in the range [0, 1] */
-            (x, y) => {
-                this.color.setFromRGBA(this.color.R.value, this.color.G.value, this.color.B.value, x);
-                this.element.requestUpdate();
-            };
-        this.#hSlider.template.locationChangeCallback =
-            /** @param {Number} x in the range [0, 1] */
-            (x, y) => {
-                this.color.setFromHSVA(x, this.color.S.value, this.color.V.value, this.color.A.value);
-                this.element.requestUpdate();
-            };
-        this.#sSlider.template.locationChangeCallback =
-            /** @param {Number} x in the range [0, 1] */
-            (x, y) => {
-                this.color.setFromHSVA(this.color.H.value, x, this.color.V.value, this.color.A.value);
-                this.element.requestUpdate();
-            };
-        this.#vSlider.template.locationChangeCallback =
-            /** @param {Number} x in the range [0, 1] */
-            (x, y) => {
-                this.color.setFromHSVA(this.color.H.value, this.color.S.value, x, this.color.A.value);
-                this.element.requestUpdate();
-            };
+        const c = this.color;
+        /** @type {[String, (x: Number, y: Number) => void][]} */
+        const bindings = [
+            [".ueb-color-picker-wheel ueb-color-handler", (x, y) => c.setFromWheelLocation(x, y, c.V.value, c.A.value)],
+            [".ueb-color-picker-saturation ueb-ui-slider", (_x, y) => c.setFromHSVA(c.H.value, y, c.V.value, c.A.value)],
+            [".ueb-color-picker-value ueb-ui-slider", (_x, y) => c.setFromHSVA(c.H.value, c.S.value, y, c.A.value)],
+            [".ueb-color-picker-r ueb-ui-slider", x => c.setFromRGBA(x, c.G.value, c.B.value, c.A.value)],
+            [".ueb-color-picker-g ueb-ui-slider", x => c.setFromRGBA(c.R.value, x, c.B.value, c.A.value)],
+            [".ueb-color-picker-b ueb-ui-slider", x => c.setFromRGBA(c.R.value, c.G.value, x, c.A.value)],
+            [".ueb-color-picker-a ueb-ui-slider", x => c.setFromRGBA(c.R.value, c.G.value, c.B.value, x)],
+            [".ueb-color-picker-h ueb-ui-slider", x => c.setFromHSVA(x, c.S.value, c.V.value, c.A.value)],
+            [".ueb-color-picker-s ueb-ui-slider", x => c.setFromHSVA(c.H.value, x, c.V.value, c.A.value)],
+            [".ueb-color-picker-v ueb-ui-slider", x => c.setFromHSVA(c.H.value, c.S.value, x, c.A.value)],
+        ];
+        bindings.forEach(([selector, update]) => {
+            /** @type {IDraggableControlElement} */(this.element.querySelector(selector))
+                .template.locationChangeCallback = (x, y) => {
+                    update(x, y);
+                    this.element.requestUpdate();
+                };
+        });
     }
 
     /** @param {Number} channel */
     renderSlider(channel) {
-        let channelLetter = "";
-        let channelValue = 0;
-        let background = "";
-        const getCommonBackground = (channel, opaque = true) =>
-            `linear-gradient(to right, #${this.#colorHexReplace(channel, '00', opaque)}, #${this.#colorHexReplace(channel, 'ff', opaque)})`;
-        switch (channel) {
-            case 0:
-                channelLetter = "r";
-                channelValue = this.color.R.value;
-                background = getCommonBackground(channel);
-                break
-            case 1:
-                channelLetter = "g";
-                channelValue = this.color.G.value;
-                background = getCommonBackground(channel);
-                break
-            case 2:
-                channelLetter = "b";
-                channelValue = this.color.B.value;
-                background = getCommonBackground(channel);
-                break
-            case 3:
-                channelLetter = "a";
-                channelValue = this.color.A.value;
-                background = `${getCommonBackground(channel, false)}, ${Configuration.alphaPattern}`;
-                break
-            case 4:
-                channelLetter = "h";
-                channelValue = this.color.H.value * 360;
-                background = "linear-gradient(to right, #f00 0%, #ff0 16.666%, #0f0 33.333%, #0ff 50%, #00f 66.666%, #f0f 83.333%, #f00 100%)";
-                break
-            case 5:
-                channelLetter = "s";
-                channelValue = this.color.S.value;
-                background = "linear-gradient("
-                    + "to right,"
-                    + `#${this.#tempColor.setFromHSVA(
-                        this.color.H.value,
-                        0,
-                        this.color.V.value,
-                        1
-                    ), this.#tempColor.toRGBAString()},`
-                    + `#${this.#tempColor.setFromHSVA(
-                        this.color.H.value,
-                        1,
-                        this.color.V.value,
-                        1,
-                    ), this.#tempColor.toRGBAString()})`;
-                break
-            case 6:
-                channelLetter = "v";
-                channelValue = this.color.V.value;
-                background = `linear-gradient(to right, #000, #${this.fullColor.toRGBAString()})`;
-                break
-        }
-        background = `background: ${background};`;
+        const c = this.color;
+        const sliders = [
+            ["r", c.R.value, this.#channelGradient(0)],
+            ["g", c.G.value, this.#channelGradient(1)],
+            ["b", c.B.value, this.#channelGradient(2)],
+            ["a", c.A.value, `${this.#channelGradient(3, false)}, ${Configuration.alphaPattern}`],
+            ["h", c.H.value * 360, ColorPickerWindowTemplate.#hueGradient],
+            ["s", c.S.value, (() => {
+                const start = (this.#tempColor.setFromHSVA(c.H.value, 0, c.V.value, 1), this.#tempColor.toRGBAString());
+                const end = (this.#tempColor.setFromHSVA(c.H.value, 1, c.V.value, 1), this.#tempColor.toRGBAString());
+                return `linear-gradient(to right,#${start},#${end})`
+            })()],
+            ["v", c.V.value, `linear-gradient(to right, #000, #${this.fullColor.toRGBAString()})`],
+        ];
+        const [letter, value, background] = sliders[channel];
         return b`
-            <div class="ueb-color-picker-${channelLetter.toLowerCase()}">
-                <span class="ueb-color-control-label">${channelLetter.toUpperCase()}</span>
+            <div class="ueb-color-picker-${letter}">
+                <span class="ueb-color-control-label">${letter.toUpperCase()}</span>
                 <div>
                     <div class="ueb-horizontal-slider">
                         <span class="ueb-horizontal-slider-text"
-                            .innerText="${NumberEntity.printNumber(Utility.roundDecimals(channelValue, 3))}">
+                            .innerText="${NumberEntity.printNumber(Utility.roundDecimals(value, 3))}">
                         </span>
                         <ueb-ui-slider></ueb-ui-slider>
                     </div>
-                    <div class="ueb-color-picker-gradient" style="${background}"></div>
+                    <div class="ueb-color-picker-gradient" style="background: ${background};"></div>
                 </div>
             </div>
         `
@@ -12974,6 +12586,8 @@ class ColorPickerWindowTemplate extends WindowTemplate {
         const colorRGB = this.color.toRGBAString();
         const colorSRGB = this.color.toSRGBAString();
         const fullColorHex = this.fullColor.toRGBAString();
+        const hexRGBHandler = this.#hexHandler(v => this.color.setFromRGBANumber(v));
+        const hexSRGBHandler = this.#hexHandler(v => this.color.setFromSRGBANumber(v));
         return b`
             <div class="ueb-color-picker" style="${o(style)}">
                 <div class="ueb-color-picker-toolbar">
@@ -13013,22 +12627,17 @@ class ColorPickerWindowTemplate extends WindowTemplate {
                 </div>
                 <div class="ueb-color-picker-advanced">
                     <div class="ueb-color-picker-column">
-                        ${this.renderSlider(0)}
-                        ${this.renderSlider(1)}
-                        ${this.renderSlider(2)}
-                        ${this.renderSlider(3)}
+                        ${[0, 1, 2, 3].map(i => this.renderSlider(i))}
                     </div>
                     <div class="ueb-color-picker-column">
-                        ${this.renderSlider(4)}
-                        ${this.renderSlider(5)}
-                        ${this.renderSlider(6)}
+                        ${[4, 5, 6].map(i => this.renderSlider(i))}
                         <div class="ueb-color-control">
                             <span class="ueb-color-control-label">Hex Linear</span>
                             <div class="ueb-color-picker-hex-linear ueb-text-input">
                                 <ueb-input
                                     .innerText="${colorRGB}"
-                                    @focusout="${this.#hexRGBHandler}"
-                                    @keydown="${this.#doOnEnter(this.#hexRGBHandler)}">
+                                    @focusout="${hexRGBHandler}"
+                                    @keydown="${this.#doOnEnter(hexRGBHandler)}">
                                 </ueb-input>
                             </div>
                         </div>
@@ -13037,8 +12646,8 @@ class ColorPickerWindowTemplate extends WindowTemplate {
                             <div class="ueb-color-picker-hex-srgb ueb-text-input">
                                 <ueb-input
                                     .innerText="${colorSRGB}"
-                                    @focusout="${this.#hexSRGBHandler}"
-                                    @keydown="${this.#doOnEnter(this.#hexSRGBHandler)}">
+                                    @focusout="${hexSRGBHandler}"
+                                    @keydown="${this.#doOnEnter(hexSRGBHandler)}">
                                 </ueb-input>
                             </div>
                         </div>
@@ -13136,14 +12745,8 @@ class ReadonlyNamePinTemplate extends PinTemplate {
  */
 class RealPinTemplate extends INumericPinTemplate {
 
-    renderInput() {
-        return b`
-            <div class="ueb-pin-input-wrapper ueb-pin-input">
-                <ueb-input .singleLine="${true}"
-                    .innerText="${NumberEntity.printNumber(this.element.getDefaultValue()?.valueOf() ?? 0)}">
-                </ueb-input>
-            </div>
-        `
+    formatValue() {
+        return NumberEntity.printNumber(this.element.getDefaultValue()?.valueOf() ?? 0)
     }
 }
 
@@ -13156,49 +12759,7 @@ class ReferencePinTemplate extends PinTemplate {
 
 /** @extends INumericPinTemplate<RotatorEntity> */
 class RotatorPinTemplate extends INumericPinTemplate {
-
-    #getR() {
-        return NumberEntity.printNumber(this.element.getDefaultValue()?.R.valueOf() ?? 0)
-    }
-
-    #getP() {
-        return NumberEntity.printNumber(this.element.getDefaultValue()?.P.valueOf() ?? 0)
-    }
-
-    #getY() {
-        return NumberEntity.printNumber(this.element.getDefaultValue()?.Y.valueOf() ?? 0)
-    }
-
-    setDefaultValue(values = [], rawValues = values) {
-        const rotator = this.element.getDefaultValue(true);
-        if (!(rotator instanceof RotatorEntity)) {
-            throw new TypeError("Expected DefaultValue to be a RotatorEntity")
-        }
-        rotator.R.value = values[0]; // Roll
-        rotator.P.value = values[1]; // Pitch
-        rotator.Y.value = values[2]; // Yaw
-        this.element.setDefaultValue(rotator);
-        this.element.requestUpdate();
-    }
-
-    renderInput() {
-        return b`
-            <div class="ueb-pin-input-wrapper">
-                <span class="ueb-pin-input-label">X</span>
-                <div class="ueb-pin-input">
-                    <ueb-input .singleLine="${true}" .innerText="${this.#getR()}"></ueb-input>
-                </div>
-                <span class="ueb-pin-input-label">Y</span>
-                <div class="ueb-pin-input">
-                    <ueb-input .singleLine="${true}" .innerText="${this.#getP()}"></ueb-input>
-                </div>
-                <span class="ueb-pin-input-label">Z</span>
-                <div class="ueb-pin-input">
-                    <ueb-input .singleLine="${true}" .innerText="${this.#getY()}"></ueb-input>
-                </div>
-            </div>
-        `
-    }
+    static fields = [["X", "R"], ["Y", "P"], ["Z", "Y"]]
 }
 
 /** @extends IInputPinTemplate<StringEntity> */
@@ -13216,155 +12777,19 @@ class StringPinTemplate extends IInputPinTemplate {
     }
 }
 
-/**
- * @extends INumericPinTemplate<Vector2DEntity>
- */
+/** @extends INumericPinTemplate<Vector2DEntity> */
 class Vector2DPinTemplate extends INumericPinTemplate {
-
-    #getX() {
-        return NumberEntity.printNumber(this.element.getDefaultValue()?.X.valueOf() ?? 0)
-    }
-
-    #getY() {
-        return NumberEntity.printNumber(this.element.getDefaultValue()?.Y.valueOf() ?? 0)
-    }
-
-    /**
-     * @param {Number[]} values
-     * @param {String[]} rawValues
-     */
-    setDefaultValue(values, rawValues) {
-        const vector = this.element.getDefaultValue(true);
-        vector.X.value = values[0];
-        vector.Y.value = values[1];
-        this.element.setDefaultValue(vector);
-    }
-
-    renderInput() {
-        return b`
-            <div class="ueb-pin-input-wrapper">
-                <span class="ueb-pin-input-label">X</span>
-                <div class="ueb-pin-input">
-                    <ueb-input .singleLine="${true}" .innerText="${this.#getX()}"></ueb-input>
-                </div>
-                <span class="ueb-pin-input-label">Y</span>
-                <div class="ueb-pin-input">
-                    <ueb-input .singleLine="${true}" .innerText="${this.#getY()}"></ueb-input>
-                </div>
-            </div>
-        `
-    }
+    static fields = [["X", "X"], ["Y", "Y"]]
 }
 
 /** @extends INumericPinTemplate<Vector4DEntity> */
 class Vector4DPinTemplate extends INumericPinTemplate {
-
-    #getX() {
-        return NumberEntity.printNumber(this.element.getDefaultValue()?.X.valueOf() ?? 0)
-    }
-
-    #getY() {
-        return NumberEntity.printNumber(this.element.getDefaultValue()?.Y.valueOf() ?? 0)
-    }
-
-    #getZ() {
-        return NumberEntity.printNumber(this.element.getDefaultValue()?.Z.valueOf() ?? 0)
-    }
-
-    #getW() {
-        return NumberEntity.printNumber(this.element.getDefaultValue()?.W.valueOf() ?? 0)
-    }
-
-    /**
-     * @param {Number[]} values
-     * @param {String[]} rawValues
-     */
-    setDefaultValue(values, rawValues) {
-        const vector = this.element.getDefaultValue(true);
-        if (!(vector instanceof Vector4DEntity)) {
-            throw new TypeError("Expected DefaultValue to be a Vector4DEntity")
-        }
-        vector.X.value = values[0];
-        vector.Y.value = values[1];
-        vector.Z.value = values[2];
-        vector.W.value = values[3];
-        this.element.setDefaultValue(vector);
-        this.element.requestUpdate();
-    }
-
-    renderInput() {
-        return b`
-            <div class="ueb-pin-input-wrapper">
-                <span class="ueb-pin-input-label">X</span>
-                <div class="ueb-pin-input">
-                    <ueb-input .singleLine="${true}" .innerText="${this.#getX()}"></ueb-input>
-                </div>
-                <span class="ueb-pin-input-label">Y</span>
-                <div class="ueb-pin-input">
-                    <ueb-input .singleLine="${true}" .innerText="${this.#getY()}"></ueb-input>
-                </div>
-                <span class="ueb-pin-input-label">Z</span>
-                <div class="ueb-pin-input">
-                    <ueb-input .singleLine="${true}" .innerText="${this.#getZ()}"></ueb-input>
-                </div>
-                <span class="ueb-pin-input-label">W</span>
-                <div class="ueb-pin-input">
-                    <ueb-input .singleLine="${true}" .innerText="${this.#getW()}"></ueb-input>
-                </div>
-            </div>
-        `
-    }
+    static fields = [["X", "X"], ["Y", "Y"], ["Z", "Z"], ["W", "W"]]
 }
 
 /** @extends INumericPinTemplate<VectorEntity> */
 class VectorPinTemplate extends INumericPinTemplate {
-
-    #getX() {
-        return NumberEntity.printNumber(this.element.getDefaultValue()?.X.valueOf() ?? 0)
-    }
-
-    #getY() {
-        return NumberEntity.printNumber(this.element.getDefaultValue()?.Y.valueOf() ?? 0)
-    }
-
-    #getZ() {
-        return NumberEntity.printNumber(this.element.getDefaultValue()?.Z.valueOf() ?? 0)
-    }
-
-    /**
-     * @param {Number[]} values
-     * @param {String[]} rawValues
-     */
-    setDefaultValue(values, rawValues) {
-        const vector = this.element.getDefaultValue(true);
-        if (!(vector instanceof VectorEntity)) {
-            throw new TypeError("Expected DefaultValue to be a VectorEntity")
-        }
-        vector.X.value = values[0];
-        vector.Y.value = values[1];
-        vector.Z.value = values[2];
-        this.element.setDefaultValue(vector);
-        this.element.requestUpdate();
-    }
-
-    renderInput() {
-        return b`
-            <div class="ueb-pin-input-wrapper">
-                <span class="ueb-pin-input-label">X</span>
-                <div class="ueb-pin-input">
-                    <ueb-input .singleLine="${true}" .innerText="${this.#getX()}"></ueb-input>
-                </div>
-                <span class="ueb-pin-input-label">Y</span>
-                <div class="ueb-pin-input">
-                    <ueb-input .singleLine="${true}" .innerText="${this.#getY()}"></ueb-input>
-                </div>
-                <span class="ueb-pin-input-label">Z</span>
-                <div class="ueb-pin-input">
-                    <ueb-input .singleLine="${true}" .innerText="${this.#getZ()}"></ueb-input>
-                </div>
-            </div>
-        `
-    }
+    static fields = [["X", "X"], ["Y", "Y"], ["Z", "Z"]]
 }
 
 const p = Configuration.paths;
@@ -13705,281 +13130,44 @@ class PinElement extends IElement {
     }
 }
 
-class OrderedIndexArray {
-
-    /**
-     * @param {(arrayElement: number) => number} comparisonValueSupplier
-     * @param {number} value
-     */
-    constructor(comparisonValueSupplier = v => v, value = null) {
-        this.array = new Uint32Array(value);
-        this.comparisonValueSupplier = comparisonValueSupplier;
-        this.length = 0;
-        this.currentPosition = 0;
-    }
-
-    /** @param {number} index */
-    get(index) {
-        if (index >= 0 && index < this.length) {
-            return this.array[index]
-        }
-        return null
-    }
-
-    getArray() {
-        return this.array
-    }
-
-    /** @param {number} value */
-    getPosition(value) {
-        let l = 0;
-        let r = this.length;
-        while (l < r) {
-            let m = Math.floor((l + r) / 2);
-            if (this.comparisonValueSupplier(this.array[m]) < value) {
-                l = m + 1;
-            } else {
-                r = m;
-            }
-        }
-        return l
-    }
-
-    reserve(length) {
-        if (this.array.length < length) {
-            let newArray = new Uint32Array(length);
-            newArray.set(this.array);
-            this.array = newArray;
-        }
-    }
-
-    /** @param {number} element */
-    insert(element, comparisonValue = null) {
-        let position = this.getPosition(this.comparisonValueSupplier(element));
-        if (
-            position < this.currentPosition
-            || comparisonValue != null && position == this.currentPosition && this.comparisonValueSupplier(element) < comparisonValue) {
-            ++this.currentPosition;
-        }
-        this.shiftRight(position);
-        this.array[position] = element;
-        ++this.length;
-        return position
-    }
-
-    /** @param {number} element */
-    remove(element) {
-        let position = this.getPosition(this.comparisonValueSupplier(element));
-        if (this.array[position] == element) {
-            this.removeAt(position);
-        }
-    }
-
-    /** @param {number} position */
-    removeAt(position) {
-        if (position < this.currentPosition) {
-            --this.currentPosition;
-        }
-        this.shiftLeft(position);
-        --this.length;
-        return position
-    }
-
-    getNext() {
-        if (this.currentPosition >= 0 && this.currentPosition < this.length) {
-            return this.get(this.currentPosition)
-        }
-        return null
-    }
-
-    getNextValue() {
-        if (this.currentPosition >= 0 && this.currentPosition < this.length) {
-            return this.comparisonValueSupplier(this.get(this.currentPosition))
-        } else {
-            return Number.MAX_SAFE_INTEGER
-        }
-    }
-
-    getPrev() {
-        if (this.currentPosition > 0) {
-            return this.get(this.currentPosition - 1)
-        }
-        return null
-    }
-
-    getPrevValue() {
-        if (this.currentPosition > 0) {
-            return this.comparisonValueSupplier(this.get(this.currentPosition - 1))
-        } else {
-            return Number.MIN_SAFE_INTEGER
-        }
-    }
-
-    shiftLeft(leftLimit, steps = 1) {
-        this.array.set(this.array.subarray(leftLimit + steps), leftLimit);
-    }
-
-    shiftRight(leftLimit, steps = 1) {
-        this.array.set(this.array.subarray(leftLimit, -steps), leftLimit + steps);
-    }
-}
-
 /**
  * @typedef {typeof import("../Blueprint.js").default.nodeBoundariesSupplier} BoundariesFunction
  * @typedef {typeof import("../Blueprint.js").default.nodeSelectToggleFunction} SelectionFunction
- * @typedef {{
- *     primaryBoundary: Number,
- *     secondaryBoundary: Number,
- *     insertionPosition?: Number,
- *     rectangle: Number
- *     onSecondaryAxis: Boolean
- * }} Metadata
  */
-class FastSelectionModel {
+class SimpleSelectionModel {
 
     /**
      * @param {Coordinates} initialPosition
      * @param {NodeElement[]} rectangles
      * @param {BoundariesFunction} boundariesFunc
-     * @param {SelectionFunction} selectFunc
+     * @param {SelectionFunction} selectToggleFunction
      */
-    constructor(initialPosition, rectangles, boundariesFunc, selectFunc) {
+    constructor(initialPosition, rectangles, boundariesFunc, selectToggleFunction) {
         this.initialPosition = initialPosition;
         this.finalPosition = initialPosition;
-        /** @type {Metadata[]} */
-        this.metadata = new Array(rectangles.length);
-        this.primaryOrder = new OrderedIndexArray((element) => this.metadata[element].primaryBoundary);
-        this.secondaryOrder = new OrderedIndexArray((element) => this.metadata[element].secondaryBoundary);
-        this.selectFunc = selectFunc;
+        this.boundariesFunc = boundariesFunc;
+        this.selectToggleFunction = selectToggleFunction;
         this.rectangles = rectangles;
-        this.primaryOrder.reserve(this.rectangles.length);
-        this.secondaryOrder.reserve(this.rectangles.length);
-
-        rectangles.forEach((rect, index) => {
-            /** @type {Metadata} */
-            let rectangleMetadata = {
-                primaryBoundary: this.initialPosition[0],
-                secondaryBoundary: this.initialPosition[1],
-                rectangle: index,
-                onSecondaryAxis: false,
-            };
-            this.metadata[index] = rectangleMetadata;
-            selectFunc(rect, false); // Initially deselected (Eventually)
-            const rectangleBoundaries = boundariesFunc(rect);
-
-            // Secondary axis first because it may be inserted in this.secondaryOrder during the primary axis check
-            if (this.initialPosition[1] < rectangleBoundaries.secondaryInf) { // Initial position is before the rectangle
-                rectangleMetadata.secondaryBoundary = rectangleBoundaries.secondaryInf;
-            } else if (rectangleBoundaries.secondarySup < this.initialPosition[1]) { // Initial position is after the rectangle
-                rectangleMetadata.secondaryBoundary = rectangleBoundaries.secondarySup;
-            } else {
-                rectangleMetadata.onSecondaryAxis = true;
-            }
-
-            if (this.initialPosition[0] < rectangleBoundaries.primaryInf) { // Initial position is before the rectangle
-                rectangleMetadata.primaryBoundary = rectangleBoundaries.primaryInf;
-                this.primaryOrder.insert(index);
-            } else if (rectangleBoundaries.primarySup < this.initialPosition[0]) { // Initial position is after the rectangle
-                rectangleMetadata.primaryBoundary = rectangleBoundaries.primarySup;
-                this.primaryOrder.insert(index);
-            } else { // Initial lays inside the rectangle (considering just this axis)
-                // Secondary order depends on primary order, if primary boundaries are not satisfied, the element is not watched for secondary ones
-                if (rectangleBoundaries.secondarySup < this.initialPosition[1] || this.initialPosition[1] < rectangleBoundaries.secondaryInf) {
-                    this.secondaryOrder.insert(index);
-                } else {
-                    selectFunc(rect, true);
-                }
-            }
-        });
-        this.primaryOrder.currentPosition = this.primaryOrder.getPosition(this.initialPosition[0]);
-        this.secondaryOrder.currentPosition = this.secondaryOrder.getPosition(this.initialPosition[1]);
-        this.computeBoundaries();
-    }
-
-    computeBoundaries() {
-        this.boundaries = {
-            // Primary axis negative expanding
-            primaryN: {
-                v: this.primaryOrder.getPrevValue(),
-                i: this.primaryOrder.getPrev()
-            },
-            primaryP: {
-                v: this.primaryOrder.getNextValue(),
-                i: this.primaryOrder.getNext()
-            },
-            // Secondary axis negative expanding
-            secondaryN: {
-                v: this.secondaryOrder.getPrevValue(),
-                i: this.secondaryOrder.getPrev()
-            },
-            // Secondary axis positive expanding
-            secondaryP: {
-                v: this.secondaryOrder.getNextValue(),
-                i: this.secondaryOrder.getNext()
-            }
-        };
     }
 
     selectTo(finalPosition) {
-        const direction = [
-            Math.sign(finalPosition[0] - this.initialPosition[0]),
-            Math.sign(finalPosition[1] - this.initialPosition[1])
+        const [primaryInf, primarySup] = [
+            Math.min(finalPosition[0], this.initialPosition[0]),
+            Math.max(finalPosition[0], this.initialPosition[0]),
         ];
-        const primaryBoundaryCrossed = (index, added) => {
-            if (this.metadata[index].onSecondaryAxis) {
-                this.selectFunc(this.rectangles[index], added);
-            } else {
-                if (added) {
-                    this.secondaryOrder.insert(index, finalPosition[1]);
-                    const secondaryBoundary = this.metadata[index].secondaryBoundary;
-                    if (
-                        // If inserted before the current position
-                        Math.sign(finalPosition[1] - secondaryBoundary) == direction[1]
-                        // And after initial position
-                        && Math.sign(secondaryBoundary - this.initialPosition[1]) == direction[1]
-                    ) {
-                        // Secondary axis is already satisfied then
-                        this.selectFunc(this.rectangles[index], true);
-                    }
-                } else {
-                    this.selectFunc(this.rectangles[index], false);
-                    this.secondaryOrder.remove(index);
-                }
-            }
-            this.computeBoundaries();
-            this.selectTo(finalPosition);
-        };
-
-        if (finalPosition[0] < this.boundaries.primaryN.v) {
-            --this.primaryOrder.currentPosition;
-            primaryBoundaryCrossed(
-                this.boundaries.primaryN.i,
-                this.initialPosition[0] > this.boundaries.primaryN.v && finalPosition[0] < this.initialPosition[0]);
-        } else if (finalPosition[0] > this.boundaries.primaryP.v) {
-            ++this.primaryOrder.currentPosition;
-            primaryBoundaryCrossed(
-                this.boundaries.primaryP.i,
-                this.initialPosition[0] < this.boundaries.primaryP.v && this.initialPosition[0] < finalPosition[0]);
-        }
-
-        const secondaryBoundaryCrossed = (index, added) => {
-            this.selectFunc(this.rectangles[index], added);
-            this.computeBoundaries();
-            this.selectTo(finalPosition);
-        };
-
-        if (finalPosition[1] < this.boundaries.secondaryN.v) {
-            --this.secondaryOrder.currentPosition;
-            secondaryBoundaryCrossed(
-                this.boundaries.secondaryN.i,
-                this.initialPosition[1] > this.boundaries.secondaryN.v && finalPosition[1] < this.initialPosition[1]);
-        } else if (finalPosition[1] > this.boundaries.secondaryP.v) {
-            ++this.secondaryOrder.currentPosition;
-            secondaryBoundaryCrossed(
-                this.boundaries.secondaryP.i,
-                this.initialPosition[1] < this.boundaries.secondaryP.v && this.initialPosition[1] < finalPosition[1]);
-        }
+        const [secondaryInf, secondarySup] = [
+            Math.min(finalPosition[1], this.initialPosition[1]),
+            Math.max(finalPosition[1], this.initialPosition[1]),
+        ];
         this.finalPosition = finalPosition;
+        this.rectangles.forEach(rect => {
+            const b = this.boundariesFunc(rect);
+            this.selectToggleFunction(
+                rect,
+                Math.max(b.primaryInf, primaryInf) < Math.min(b.primarySup, primarySup)
+                    && Math.max(b.secondaryInf, secondaryInf) < Math.min(b.secondarySup, secondarySup)
+            );
+        });
     }
 }
 
@@ -13990,7 +13178,7 @@ class SelectorTemplate extends IFromToPositionedTemplate {
 /** @extends {IFromToPositionedElement<Object, SelectorTemplate>} */
 class SelectorElement extends IFromToPositionedElement {
 
-    /** @type {FastSelectionModel} */
+    /** @type {SimpleSelectionModel} */
     selectionModel = null
 
     constructor() {
@@ -14011,7 +13199,7 @@ class SelectorElement extends IFromToPositionedElement {
         const blueprintConstructor = /** @type {BlueprintConstructor} */(this.blueprint.constructor);
         this.blueprint.selecting = true;
         this.setBothLocations(initialPosition);
-        this.selectionModel = new FastSelectionModel(
+        this.selectionModel = new SimpleSelectionModel(
             initialPosition,
             this.blueprint.getNodes(),
             blueprintConstructor.nodeBoundariesSupplier,

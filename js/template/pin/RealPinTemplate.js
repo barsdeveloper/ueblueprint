@@ -1,4 +1,3 @@
-import { html } from "lit"
 import NumberEntity from "../../entity/NumberEntity.js"
 import INumericPinTemplate from "./INumericPinTemplate.js"
 
@@ -8,13 +7,7 @@ import INumericPinTemplate from "./INumericPinTemplate.js"
  */
 export default class RealPinTemplate extends INumericPinTemplate {
 
-    renderInput() {
-        return html`
-            <div class="ueb-pin-input-wrapper ueb-pin-input">
-                <ueb-input .singleLine="${true}"
-                    .innerText="${NumberEntity.printNumber(this.element.getDefaultValue()?.valueOf() ?? 0)}">
-                </ueb-input>
-            </div>
-        `
+    formatValue() {
+        return NumberEntity.printNumber(this.element.getDefaultValue()?.valueOf() ?? 0)
     }
 }

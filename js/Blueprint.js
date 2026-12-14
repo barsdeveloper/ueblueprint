@@ -146,49 +146,24 @@ export default class Blueprint extends IElement {
                 id => this.#yScrollingAnimationId = id
             )
         } else {
-            const maxScroll = [2 * Configuration.expandGridSize, 2 * Configuration.expandGridSize]
-            let currentScroll = this.getScroll()
-            let finalScroll = [
-                currentScroll[0] + x,
-                currentScroll[1] + y
-            ]
-            let expand = [0, 0]
-            for (let i = 0; i < 2; ++i) {
-                if (finalScroll[i] < Configuration.gridExpandThreshold * Configuration.expandGridSize) {
-                    // Expand left/top
-                    expand[i] = -1
-                } else if (
-                    finalScroll[i]
-                    > maxScroll[i] - Configuration.gridExpandThreshold * Configuration.expandGridSize
-                ) {
-                    // Expand right/bottom
-                    expand[i] = 1
-                }
-            }
-            if (expand[0] != 0 || expand[1] != 0) {
+            const threshold = Configuration.gridExpandThreshold * Configuration.expandGridSize
+            const maxScroll = 2 * Configuration.expandGridSize
+            const expand = this.getScroll().map((v, i) => {
+                const next = v + (i ? y : x)
+                return next < threshold ? -1 : next > maxScroll - threshold ? 1 : 0
+            })
+            if (expand[0] || expand[1]) {
                 this.seamlessExpand(expand[0], expand[1])
             }
-            currentScroll = this.getScroll()
-            finalScroll = [
-                currentScroll[0] + x,
-                currentScroll[1] + y
-            ]
-            this.setScroll(finalScroll[0], finalScroll[1])
+            const [curX, curY] = this.getScroll()
+            this.setScroll(curX + x, curY + y)
         }
     }
 
     scrollCenter(smooth = false) {
-        const scroll = this.getScroll()
-        const offset = [
-            this.translateX - scroll[0],
-            this.translateY - scroll[1]
-        ]
-        const targetOffset = this.getViewportSize().map(size => size / 2)
-        const deltaOffset = [
-            offset[0] - targetOffset[0],
-            offset[1] - targetOffset[1]
-        ]
-        this.scrollDelta(deltaOffset[0], deltaOffset[1], smooth)
+        const [scrollX, scrollY] = this.getScroll()
+        const [w, h] = this.getViewportSize()
+        this.scrollDelta(this.translateX - scrollX - w / 2, this.translateY - scrollY - h / 2, smooth)
     }
 
     getViewportSize() {

@@ -3,27 +3,28 @@ import NodeTemplate from "./node/NodeTemplate.js"
 
 export default class IResizeableTemplate extends NodeTemplate {
 
-    #THandler = document.createElement("div")
-    #RHandler = document.createElement("div")
-    #BHandler = document.createElement("div")
-    #LHandler = document.createElement("div")
-    #TRHandler = document.createElement("div")
-    #BRHandler = document.createElement("div")
-    #BLHandler = document.createElement("div")
-    #TLHandler = document.createElement("div")
+    /** @type {[String, Number, Number][]} */
+    static #handleSpecs = [
+        ["top", 0, -1],
+        ["right", 1, 0],
+        ["bottom", 0, 1],
+        ["left", -1, 0],
+        ["top-right", 1, -1],
+        ["bottom-right", 1, 1],
+        ["bottom-left", -1, 1],
+        ["top-left", -1, -1],
+    ]
+
+    #handlers = IResizeableTemplate.#handleSpecs.map(([name, dx, dy]) => {
+        const el = document.createElement("div")
+        el.classList.add(`ueb-resizeable-${name}`)
+        return { el, dx, dy }
+    })
 
     /** @param {NodeElement} element */
     initialize(element) {
         super.initialize(element)
         this.element.classList.add("ueb-resizeable")
-        this.#THandler.classList.add("ueb-resizeable-top")
-        this.#RHandler.classList.add("ueb-resizeable-right")
-        this.#BHandler.classList.add("ueb-resizeable-bottom")
-        this.#LHandler.classList.add("ueb-resizeable-left")
-        this.#TRHandler.classList.add("ueb-resizeable-top-right")
-        this.#BRHandler.classList.add("ueb-resizeable-bottom-right")
-        this.#BLHandler.classList.add("ueb-resizeable-bottom-left")
-        this.#TLHandler.classList.add("ueb-resizeable-top-left")
     }
 
     /** @param {PropertyValues} changedProperties */
@@ -40,97 +41,29 @@ export default class IResizeableTemplate extends NodeTemplate {
     /** @param {PropertyValues} changedProperties */
     firstUpdated(changedProperties) {
         super.firstUpdated(changedProperties)
-        this.element.append(
-            this.#THandler,
-            this.#RHandler,
-            this.#BHandler,
-            this.#LHandler,
-            this.#TRHandler,
-            this.#BRHandler,
-            this.#BLHandler,
-            this.#TLHandler
-        )
+        this.element.append(...this.#handlers.map(h => h.el))
     }
 
     createInputObjects() {
         return [
             ...super.createInputObjects(),
-            new MouseClickDrag(this.#THandler, this.blueprint, {
-                onDrag: (location, movement) => {
-                    movement[1] = location[1] - this.element.topBoundary()
-                    if (this.setSizeY(this.element.sizeY - movement[1])) {
-                        this.element.addLocation(0, movement[1], false)
+            ...this.#handlers.map(({ el, dx, dy }) => new MouseClickDrag(el, this.blueprint, {
+                onDrag: location => {
+                    if (dx) {
+                        const delta = location[0] - (dx < 0 ? this.element.leftBoundary() : this.element.rightBoundary())
+                        if (this.setSizeX(this.element.sizeX + dx * delta) && dx < 0) {
+                            this.element.addLocation(delta, 0, false)
+                        }
+                    }
+                    if (dy) {
+                        const delta = location[1] - (dy < 0 ? this.element.topBoundary() : this.element.bottomBoundary())
+                        if (this.setSizeY(this.element.sizeY + dy * delta) && dy < 0) {
+                            this.element.addLocation(0, delta, false)
+                        }
                     }
                 },
                 onEndDrag: () => this.endResize(),
-            }),
-            new MouseClickDrag(this.#RHandler, this.blueprint, {
-                onDrag: (location, movement) => {
-                    movement[0] = location[0] - this.element.rightBoundary()
-                    this.setSizeX(this.element.sizeX + movement[0])
-                },
-                onEndDrag: () => this.endResize(),
-            }),
-            new MouseClickDrag(this.#BHandler, this.blueprint, {
-                onDrag: (location, movement) => {
-                    movement[1] = location[1] - this.element.bottomBoundary()
-                    this.setSizeY(this.element.sizeY + movement[1])
-                },
-                onEndDrag: () => this.endResize(),
-            }),
-            new MouseClickDrag(this.#LHandler, this.blueprint, {
-                onDrag: (location, movement) => {
-                    movement[0] = location[0] - this.element.leftBoundary()
-                    if (this.setSizeX(this.element.sizeX - movement[0])) {
-                        this.element.addLocation(movement[0], 0, false)
-                    }
-                },
-                onEndDrag: () => this.endResize(),
-            }),
-            new MouseClickDrag(this.#TRHandler, this.blueprint, {
-                onDrag: (location, movement) => {
-                    movement[0] = location[0] - this.element.rightBoundary()
-                    movement[1] = location[1] - this.element.topBoundary()
-                    this.setSizeX(this.element.sizeX + movement[0])
-                    if (this.setSizeY(this.element.sizeY - movement[1])) {
-                        this.element.addLocation(0, movement[1], false)
-                    }
-                },
-                onEndDrag: () => this.endResize(),
-            }),
-            new MouseClickDrag(this.#BRHandler, this.blueprint, {
-                onDrag: (location, movement) => {
-                    movement[0] = location[0] - this.element.rightBoundary()
-                    movement[1] = location[1] - this.element.bottomBoundary()
-                    this.setSizeX(this.element.sizeX + movement[0])
-                    this.setSizeY(this.element.sizeY + movement[1])
-                },
-                onEndDrag: () => this.endResize(),
-            }),
-            new MouseClickDrag(this.#BLHandler, this.blueprint, {
-                onDrag: (location, movement) => {
-                    movement[0] = location[0] - this.element.leftBoundary()
-                    movement[1] = location[1] - this.element.bottomBoundary()
-                    if (this.setSizeX(this.element.sizeX - movement[0])) {
-                        this.element.addLocation(movement[0], 0, false)
-                    }
-                    this.setSizeY(this.element.sizeY + movement[1])
-                },
-                onEndDrag: () => this.endResize(),
-            }),
-            new MouseClickDrag(this.#TLHandler, this.blueprint, {
-                onDrag: (location, movement) => {
-                    movement[0] = location[0] - this.element.leftBoundary()
-                    movement[1] = location[1] - this.element.topBoundary()
-                    if (this.setSizeX(this.element.sizeX - movement[0])) {
-                        this.element.addLocation(movement[0], 0, false)
-                    }
-                    if (this.setSizeY(this.element.sizeY - movement[1])) {
-                        this.element.addLocation(0, movement[1], false)
-                    }
-                },
-                onEndDrag: () => this.endResize(),
-            }),
+            })),
         ]
     }
 

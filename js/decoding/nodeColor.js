@@ -2,89 +2,78 @@ import Configuration from "../Configuration.js"
 import LinearColorEntity from "../entity/LinearColorEntity.js"
 
 const p = Configuration.paths
+const c = Configuration.nodeColors
+
+const typeColors = {
+    [p.materialExpressionConstant2Vector]: c.yellow,
+    [p.materialExpressionConstant3Vector]: c.yellow,
+    [p.materialExpressionConstant4Vector]: c.yellow,
+    [p.materialExpressionFunctionInput]: c.red,
+    [p.materialExpressionTextureCoordinate]: c.red,
+    [p.materialExpressionWorldPosition]: c.red,
+    [p.pcgEditorGraphNodeInput]: c.red,
+    [p.pcgEditorGraphNodeOutput]: c.red,
+    [p.makeStruct]: c.darkBlue,
+    [p.materialExpressionMaterialFunctionCall]: c.blue,
+    [p.materialExpressionTextureSample]: c.darkTurquoise,
+}
+
+const niagaraUsageColors = {
+    Attribute: c.intenseGreen,
+    Parameter: c.red,
+    RapidIterationParameter: c.black,
+    SystemConstant: c.gray,
+    TranslatorConstant: c.gray,
+}
+
+const classColors = {
+    [p.niagaraNodeFunctionCall]: c.darkerBlue,
+    [p.dynamicCast]: c.turquoise,
+    [p.inputDebugKey]: c.red,
+    [p.inputKey]: c.red,
+    [p.createDelegate]: c.green,
+    [p.enumLiteral]: c.green,
+    [p.makeArray]: c.green,
+    [p.makeMap]: c.green,
+    [p.materialGraphNode]: c.green,
+    [p.select]: c.green,
+    [p.executionSequence]: c.gray,
+    [p.ifThenElse]: c.gray,
+    [p.macro]: c.gray,
+    [p.multiGate]: c.gray,
+    [p.functionEntry]: c.violet,
+    [p.functionResult]: c.violet,
+    [p.timeline]: c.yellow,
+}
 
 /** @param {ObjectEntity} entity */
 export default function nodeColor(entity) {
-    switch (entity.getType()) {
-        case p.materialExpressionConstant2Vector:
-        case p.materialExpressionConstant3Vector:
-        case p.materialExpressionConstant4Vector:
-            return Configuration.nodeColors.yellow
-        case p.materialExpressionFunctionInput:
-        case p.materialExpressionTextureCoordinate:
-        case p.materialExpressionWorldPosition:
-        case p.pcgEditorGraphNodeInput:
-        case p.pcgEditorGraphNodeOutput:
-            return Configuration.nodeColors.red
-        case p.makeStruct:
-            return Configuration.nodeColors.darkBlue
-        case p.materialExpressionMaterialFunctionCall:
-            return Configuration.nodeColors.blue
-        case p.materialExpressionTextureSample:
-            return Configuration.nodeColors.darkTurquoise
-        case p.niagaraNodeInput:
-            switch (entity["Usage"]?.toString()) {
-                case "Attribute": return Configuration.nodeColors.intenseGreen
-                case "Parameter": return Configuration.nodeColors.red
-                case "RapidIterationParameter": return Configuration.nodeColors.black
-                case "SystemConstant": return Configuration.nodeColors.gray
-                case "TranslatorConstant": return Configuration.nodeColors.gray
-                default: return Configuration.nodeColors.red
-            }
+    const type = entity.getType()
+    if (type === p.niagaraNodeInput) {
+        return niagaraUsageColors[entity["Usage"]?.toString()] ?? c.red
     }
-    switch (entity.getClass()) {
-        case p.niagaraNodeFunctionCall:
-            return Configuration.nodeColors.darkerBlue
-        case p.dynamicCast:
-            return Configuration.nodeColors.turquoise
-        case p.inputDebugKey:
-        case p.inputKey:
-            return Configuration.nodeColors.red
-        case p.createDelegate:
-        case p.enumLiteral:
-        case p.makeArray:
-        case p.makeMap:
-        case p.materialGraphNode:
-        case p.select:
-            return Configuration.nodeColors.green
-        case p.executionSequence:
-        case p.ifThenElse:
-        case p.macro:
-        case p.multiGate:
-            return Configuration.nodeColors.gray
-        case p.functionEntry:
-        case p.functionResult:
-            return Configuration.nodeColors.violet
-        case p.timeline:
-            return Configuration.nodeColors.yellow
+    const direct = typeColors[type] ?? classColors[entity.getClass()]
+    if (direct) {
+        return direct
     }
     if (entity.switchTarget()) {
-        return Configuration.nodeColors.lime
+        return c.lime
     }
     if (entity.isEvent()) {
-        return Configuration.nodeColors.red
+        return c.red
     }
     if (entity.isComment()) {
-        return (entity.CommentColor ? entity.CommentColor : LinearColorEntity.getWhite())
-            .toDimmedColor()
-            .toCSSRGBValues()
+        return (entity.CommentColor ?? LinearColorEntity.getWhite()).toDimmedColor().toCSSRGBValues()
     }
     const pcgSubobject = entity.getPcgSubobject()
-    if (pcgSubobject) {
-        if (pcgSubobject.NodeTitleColor) {
-            return pcgSubobject.NodeTitleColor.toDimmedColor(0.1).toCSSRGBValues()
-        }
-        switch (entity.PCGNode?.getName(true)) {
-            case "Branch":
-            case "Select":
-                return Configuration.nodeColors.intenseGreen
-        }
+    if (pcgSubobject?.NodeTitleColor) {
+        return pcgSubobject.NodeTitleColor.toDimmedColor(0.1).toCSSRGBValues()
+    }
+    if (pcgSubobject && ["Branch", "Select"].includes(entity.PCGNode?.getName(true))) {
+        return c.intenseGreen
     }
     if (entity.bIsPureFunc?.valueOf() || entity.bDefaultsToPureFunc?.valueOf()) {
-        return Configuration.nodeColors.green
+        return c.green
     }
-    if (entity["Input"]?.["Name"]) {
-        return Configuration.nodeColors.gray
-    }
-    return Configuration.nodeColors.blue
+    return entity["Input"]?.["Name"] ? c.gray : c.blue
 }

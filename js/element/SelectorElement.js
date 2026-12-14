@@ -1,11 +1,11 @@
-import FastSelectionModel from "../selection/FastSelectionModel.js"
+import SimpleSelectionModel from "../selection/SimpleSelectionModel.js"
 import IFromToPositionedElement from "./IFromToPositionedElement.js"
 import SelectorTemplate from "../template/SelectorTemplate.js"
 
 /** @extends {IFromToPositionedElement<Object, SelectorTemplate>} */
 export default class SelectorElement extends IFromToPositionedElement {
 
-    /** @type {FastSelectionModel} */
+    /** @type {SimpleSelectionModel} */
     selectionModel = null
 
     constructor() {
@@ -26,7 +26,7 @@ export default class SelectorElement extends IFromToPositionedElement {
         const blueprintConstructor = /** @type {BlueprintConstructor} */(this.blueprint.constructor)
         this.blueprint.selecting = true
         this.setBothLocations(initialPosition)
-        this.selectionModel = new FastSelectionModel(
+        this.selectionModel = new SimpleSelectionModel(
             initialPosition,
             this.blueprint.getNodes(),
             blueprintConstructor.nodeBoundariesSupplier,

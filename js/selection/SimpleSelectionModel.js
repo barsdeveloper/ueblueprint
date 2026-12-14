@@ -1,15 +1,7 @@
 /**
  * @typedef {typeof import("../Blueprint.js").default.nodeBoundariesSupplier} BoundariesFunction
  * @typedef {typeof import("../Blueprint.js").default.nodeSelectToggleFunction} SelectionFunction
- * @typedef {{
-*     primaryBoundary: Number,
-*     secondaryBoundary: Number,
-*     insertionPosition?: Number,
-*     rectangle: Number
-*     onSecondaryAxis: Boolean
-* }} Metadata
-*/
-
+ */
 export default class SimpleSelectionModel {
 
     /**
@@ -27,22 +19,22 @@ export default class SimpleSelectionModel {
     }
 
     selectTo(finalPosition) {
-        let primaryInf = Math.min(finalPosition[0], this.initialPosition[0])
-        let primarySup = Math.max(finalPosition[0], this.initialPosition[0])
-        let secondaryInf = Math.min(finalPosition[1], this.initialPosition[1])
-        let secondarySup = Math.max(finalPosition[1], this.initialPosition[1])
+        const [primaryInf, primarySup] = [
+            Math.min(finalPosition[0], this.initialPosition[0]),
+            Math.max(finalPosition[0], this.initialPosition[0]),
+        ]
+        const [secondaryInf, secondarySup] = [
+            Math.min(finalPosition[1], this.initialPosition[1]),
+            Math.max(finalPosition[1], this.initialPosition[1]),
+        ]
         this.finalPosition = finalPosition
         this.rectangles.forEach(rect => {
-            let boundaries = this.boundariesFunc(rect)
-            if (
-                Math.max(boundaries.primaryInf, primaryInf) < Math.min(boundaries.primarySup, primarySup)
-                && Math.max(boundaries.secondaryInf, secondaryInf) < Math.min(boundaries.secondarySup, secondarySup)
-            ) {
-                this.selectToggleFunction(rect, true)
-            } else {
-
-                this.selectToggleFunction(rect, false)
-            }
+            const b = this.boundariesFunc(rect)
+            this.selectToggleFunction(
+                rect,
+                Math.max(b.primaryInf, primaryInf) < Math.min(b.primarySup, primarySup)
+                    && Math.max(b.secondaryInf, secondaryInf) < Math.min(b.secondarySup, secondarySup)
+            )
         })
     }
 }

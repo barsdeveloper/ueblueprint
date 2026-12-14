@@ -20,16 +20,8 @@ export default class SymbolEntity extends IEntity {
         this.value = value
     }
 
-    serialize(
-        insideString = false,
-        indentation = "",
-        Self = /** @type {typeof IEntity} */(this.constructor),
-    ) {
-        let result = this.value
-        if (Self.serialized) {
-            result = `"${result}"`
-        }
-        return result
+    doSerialize() {
+        return this.value
     }
 
     toString() {

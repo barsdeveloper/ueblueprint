@@ -89,7 +89,6 @@
  * @typedef {import("./js/entity/SimpleSerializationVectorEntity.js").default} SimpleSerializationVectorEntity
  * @typedef {import("./js/entity/StringEntity.js").default} StringEntity
  * @typedef {import("./js/entity/SymbolEntity.js").default} SymbolEntity
- * @typedef {import("./js/entity/TerminalTypeEntity.js").default} TerminalTypeEntity
  * @typedef {import("./js/entity/UnknownKeysEntity.js").default} UnknownKeysEntity
  * @typedef {import("./js/entity/UnknownPinEntity.js").default} UnknownPinEntity
  * @typedef {import("./js/entity/VariableReferenceEntity.js").default} VariableReferenceEntity

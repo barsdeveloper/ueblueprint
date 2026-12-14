@@ -97,21 +97,54 @@ const niagaraNodeNames = {
 const p = Configuration.paths
 const format = Utility.formatStringName
 
+const numberWords = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+const kismetExactNames = {
+    Abs: "ABS",
+    BooleanAND: "AND",
+    BooleanNAND: "NAND",
+    BooleanOR: "OR",
+    Equal: "==",
+    Exp: "e",
+    LineTraceSingle: "Line Trace By Channel",
+    Max: "MAX",
+    MaxInt64: "MAX",
+    Min: "MIN",
+    MinInt64: "MIN",
+    Not_PreBool: "NOT",
+    Sin: "SIN",
+    Sqrt: "SQRT",
+    Square: "^2",
+    CrossProduct2D: "cross",
+    Vector4_CrossProduct3: "cross3",
+    DotProduct2D: "dot",
+    Vector4_DotProduct: "dot",
+    Vector4_DotProduct3: "dot3",
+}
+const kismetPrefixes = [
+    ["Add_", "+"],
+    ["And_", "&"],
+    ["Conv_", ""],
+    ["Cross_", "cross"],
+    ["Divide_", String.fromCharCode(0x00f7)],
+    ["Dot_", "dot"],
+    ["EqualEqual_", "=="],
+    ["Greater_", ">"],
+    ["GreaterEqual_", ">="],
+    ["Less_", "<"],
+    ["LessEqual_", "<="],
+    ["Multiply_", String.fromCharCode(0x2a2f)],
+    ["Not_", "~"],
+    ["NotEqual_", "!="],
+    ["Or_", "|"],
+    ["Percent_", "%"],
+    ["Subtract_", "-"],
+    ["Xor_", "^"],
+]
+
 /** @param {String} value */
 function numberFromText(value = "") {
-    value = value.toLowerCase()
-    switch (value) {
-        case "zero": return 0
-        case "one": return 1
-        case "two": return 2
-        case "three": return 3
-        case "four": return 4
-        case "five": return 5
-        case "six": return 6
-        case "seven": return 7
-        case "eight": return 8
-        case "nine": return 9
-    }
+    const idx = numberWords.indexOf(value.toLowerCase())
+    return idx >= 0 ? idx : undefined
 }
 
 function keyName(value) {
@@ -400,83 +433,12 @@ export default function nodeTitle(entity) {
                     // Some functions start with B or F (Like FCeil, FMax, BMin)
                     memberName = leadingLetter[1]
                 }
-                switch (memberName) {
-                    case "Abs": return "ABS"
-                    case "BooleanAND": return "AND"
-                    case "BooleanNAND": return "NAND"
-                    case "BooleanOR": return "OR"
-                    case "Equal": return "=="
-                    case "Exp": return "e"
-                    case "LineTraceSingle": return "Line Trace By Channel"
-                    case "Max": return "MAX"
-                    case "MaxInt64": return "MAX"
-                    case "Min": return "MIN"
-                    case "MinInt64": return "MIN"
-                    case "Not_PreBool": return "NOT"
-                    case "Sin": return "SIN"
-                    case "Sqrt": return "SQRT"
-                    case "Square": return "^2"
-                    // Dot products not respecting MemberName pattern
-                    case "CrossProduct2D": return "cross"
-                    case "Vector4_CrossProduct3": return "cross3"
-                    case "DotProduct2D":
-                    case "Vector4_DotProduct":
-                        return "dot"
-                    case "Vector4_DotProduct3": return "dot3"
+                if (memberName in kismetExactNames) {
+                    return kismetExactNames[memberName]
                 }
-                if (memberName.startsWith("Add_")) {
-                    return "+"
-                }
-                if (memberName.startsWith("And_")) {
-                    return "&"
-                }
-                if (memberName.startsWith("Conv_")) {
-                    return "" // Conversion nodes do not have visible names
-                }
-                if (memberName.startsWith("Cross_")) {
-                    return "cross"
-                }
-                if (memberName.startsWith("Divide_")) {
-                    return String.fromCharCode(0x00f7)
-                }
-                if (memberName.startsWith("Dot_")) {
-                    return "dot"
-                }
-                if (memberName.startsWith("EqualEqual_")) {
-                    return "=="
-                }
-                if (memberName.startsWith("Greater_")) {
-                    return ">"
-                }
-                if (memberName.startsWith("GreaterEqual_")) {
-                    return ">="
-                }
-                if (memberName.startsWith("Less_")) {
-                    return "<"
-                }
-                if (memberName.startsWith("LessEqual_")) {
-                    return "<="
-                }
-                if (memberName.startsWith("Multiply_")) {
-                    return String.fromCharCode(0x2a2f)
-                }
-                if (memberName.startsWith("Not_")) {
-                    return "~"
-                }
-                if (memberName.startsWith("NotEqual_")) {
-                    return "!="
-                }
-                if (memberName.startsWith("Or_")) {
-                    return "|"
-                }
-                if (memberName.startsWith("Percent_")) {
-                    return "%"
-                }
-                if (memberName.startsWith("Subtract_")) {
-                    return "-"
-                }
-                if (memberName.startsWith("Xor_")) {
-                    return "^"
+                const prefixMatch = kismetPrefixes.find(([prefix]) => memberName.startsWith(prefix))
+                if (prefixMatch) {
+                    return prefixMatch[1]
                 }
                 break
             case p.blueprintSetLibrary:

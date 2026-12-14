@@ -1,8 +1,6 @@
 import { html } from "lit"
 import { styleMap } from "lit/directives/style-map.js"
 import Configuration from "../../Configuration.js"
-import ColorHandlerElement from "../../element/ColorHandlerElement.js"
-import ColorSliderElement from "../../element/ColorSliderElement.js"
 import LinearColorEntity from "../../entity/LinearColorEntity.js"
 import NumberEntity from "../../entity/NumberEntity.js"
 import Utility from "../../Utility.js"
@@ -10,42 +8,19 @@ import WindowTemplate from "./WindowTemplate.js"
 
 export default class ColorPickerWindowTemplate extends WindowTemplate {
 
-    /** @type {ColorHandlerElement} */ #wheelHandler
-    /** @type {ColorSliderElement} */ #saturationSlider
-    /** @type {ColorSliderElement} */ #valueSlider
-    /** @type {ColorSliderElement} */ #rSlider
-    /** @type {ColorSliderElement} */ #gSlider
-    /** @type {ColorSliderElement} */ #bSlider
-    /** @type {ColorSliderElement} */ #aSlider
-    /** @type {ColorSliderElement} */ #hSlider
-    /** @type {ColorSliderElement} */ #sSlider
-    /** @type {ColorSliderElement} */ #vSlider
+    static #hueGradient = "linear-gradient(to right, #f00 0%, #ff0 16.666%, #0f0 33.333%, #0ff 50%, #00f 66.666%, #f0f 83.333%, #f00 100%)"
 
-    #hexRGBHandler =
-        /** @param {UIEvent} v */
-        v => {
-            // Faster than innerText which causes reflow
-            const input = Utility.clearHTMLWhitespace(/** @type {HTMLElement} */(v.target).innerHTML)
-            const RGBAValue = parseInt(input, 16)
-            if (isNaN(RGBAValue)) {
-                return
+    #hexHandler =
+        /** @param {(v: Number) => void} setter */
+        setter =>
+            /** @param {UIEvent} v */
+            v => {
+                const parsed = parseInt(Utility.clearHTMLWhitespace(/** @type {HTMLElement} */(v.target).innerHTML), 16)
+                if (!isNaN(parsed)) {
+                    setter(parsed)
+                    this.element.requestUpdate()
+                }
             }
-            this.color.setFromRGBANumber(RGBAValue)
-            this.element.requestUpdate()
-        }
-
-    #hexSRGBHandler =
-        /** @param {UIEvent} v */
-        v => {
-            // Faster than innerText which causes reflow
-            const input = Utility.clearHTMLWhitespace(/** @type {HTMLElement} */(v.target).innerHTML)
-            const sRGBAValue = parseInt(input, 16)
-            if (isNaN(sRGBAValue)) {
-                return
-            }
-            this.color.setFromSRGBANumber(sRGBAValue)
-            this.element.requestUpdate()
-        }
 
     #doOnEnter =
         /** @param {(e: UIEvent) => void} action */
@@ -63,11 +38,10 @@ export default class ColorPickerWindowTemplate extends WindowTemplate {
         return this.#color
     }
     set color(value) {
-        if (value.toNumber() == this.color?.toNumber()) {
-            return
+        if (value.toNumber() != this.color?.toNumber()) {
+            this.element.requestUpdate("color", this.#color)
+            this.#color = value
         }
-        this.element.requestUpdate("color", this.#color)
-        this.#color = value
     }
 
     #fullColor = new LinearColorEntity()
@@ -89,168 +63,72 @@ export default class ColorPickerWindowTemplate extends WindowTemplate {
         return opaque ? `${result.substring(0, 6)}FF` : result
     }
 
+    #channelGradient(channel, opaque = true) {
+        return `linear-gradient(to right, #${this.#colorHexReplace(channel, "00", opaque)}, #${this.#colorHexReplace(channel, "ff", opaque)})`
+    }
 
     /** @param {WindowElement} element */
     initialize(element) {
         super.initialize(element)
         this.#initialColor = this.element.windowOptions.getPinColor()
-        this.color.setFromHSVA(
-            this.initialColor.H.value,
-            this.initialColor.S.value,
-            this.initialColor.V.value,
-            this.initialColor.A.value,
-        )
+        this.color.setFromHSVA(...this.#initialColor.toHSVA())
         this.fullColor.setFromHSVA(this.color.H.value, 1, 1, 1)
     }
 
     /** @param {PropertyValues} changedProperties */
     firstUpdated(changedProperties) {
         super.firstUpdated(changedProperties)
-        this.#wheelHandler = this.element.querySelector(".ueb-color-picker-wheel ueb-color-handler")
-        this.#saturationSlider = this.element.querySelector(".ueb-color-picker-saturation ueb-ui-slider")
-        this.#valueSlider = this.element.querySelector(".ueb-color-picker-value ueb-ui-slider")
-        this.#rSlider = this.element.querySelector(".ueb-color-picker-r ueb-ui-slider")
-        this.#gSlider = this.element.querySelector(".ueb-color-picker-g ueb-ui-slider")
-        this.#bSlider = this.element.querySelector(".ueb-color-picker-b ueb-ui-slider")
-        this.#aSlider = this.element.querySelector(".ueb-color-picker-a ueb-ui-slider")
-        this.#hSlider = this.element.querySelector(".ueb-color-picker-h ueb-ui-slider")
-        this.#sSlider = this.element.querySelector(".ueb-color-picker-s ueb-ui-slider")
-        this.#vSlider = this.element.querySelector(".ueb-color-picker-v ueb-ui-slider")
-        this.#wheelHandler.template.locationChangeCallback =
-            /**
-             * @param {Number} x in the range [0, 1]
-             * @param {Number} y in the range [0, 1]
-             */
-            (x, y) => {
-                this.color.setFromWheelLocation(x, y, this.color.V.value, this.color.A.value)
-                this.fullColor.setFromHSVA(this.color.H.value, 1, 1, 1)
-                this.element.requestUpdate()
-            }
-        this.#saturationSlider.template.locationChangeCallback =
-            /** @param {Number} x in the range [0, 1] */
-            (x, y) => {
-                this.color.setFromHSVA(this.color.H.value, y, this.color.V.value, this.color.A.value)
-                this.element.requestUpdate()
-            }
-        this.#valueSlider.template.locationChangeCallback =
-            /** @param {Number} x in the range [0, 1] */
-            (x, y) => {
-                this.color.setFromHSVA(this.color.H.value, this.color.S.value, y, this.color.A.value)
-                this.element.requestUpdate()
-            }
-        this.#rSlider.template.locationChangeCallback =
-            /** @param {Number} x in the range [0, 1] */
-            (x, y) => {
-                this.color.setFromRGBA(x, this.color.G.value, this.color.B.value, this.color.A.value)
-                this.element.requestUpdate()
-            }
-        this.#gSlider.template.locationChangeCallback =
-            /** @param {Number} x in the range [0, 1] */
-            (x, y) => {
-                this.color.setFromRGBA(this.color.R.value, x, this.color.B.value, this.color.A.value)
-                this.element.requestUpdate()
-            }
-        this.#bSlider.template.locationChangeCallback =
-            /** @param {Number} x in the range [0, 1] */
-            (x, y) => {
-                this.color.setFromRGBA(this.color.R.value, this.color.G.value, x, this.color.A.value)
-                this.element.requestUpdate()
-            }
-        this.#aSlider.template.locationChangeCallback =
-            /** @param {Number} x in the range [0, 1] */
-            (x, y) => {
-                this.color.setFromRGBA(this.color.R.value, this.color.G.value, this.color.B.value, x)
-                this.element.requestUpdate()
-            }
-        this.#hSlider.template.locationChangeCallback =
-            /** @param {Number} x in the range [0, 1] */
-            (x, y) => {
-                this.color.setFromHSVA(x, this.color.S.value, this.color.V.value, this.color.A.value)
-                this.element.requestUpdate()
-            }
-        this.#sSlider.template.locationChangeCallback =
-            /** @param {Number} x in the range [0, 1] */
-            (x, y) => {
-                this.color.setFromHSVA(this.color.H.value, x, this.color.V.value, this.color.A.value)
-                this.element.requestUpdate()
-            }
-        this.#vSlider.template.locationChangeCallback =
-            /** @param {Number} x in the range [0, 1] */
-            (x, y) => {
-                this.color.setFromHSVA(this.color.H.value, this.color.S.value, x, this.color.A.value)
-                this.element.requestUpdate()
-            }
+        const c = this.color
+        /** @type {[String, (x: Number, y: Number) => void][]} */
+        const bindings = [
+            [".ueb-color-picker-wheel ueb-color-handler", (x, y) => c.setFromWheelLocation(x, y, c.V.value, c.A.value)],
+            [".ueb-color-picker-saturation ueb-ui-slider", (_x, y) => c.setFromHSVA(c.H.value, y, c.V.value, c.A.value)],
+            [".ueb-color-picker-value ueb-ui-slider", (_x, y) => c.setFromHSVA(c.H.value, c.S.value, y, c.A.value)],
+            [".ueb-color-picker-r ueb-ui-slider", x => c.setFromRGBA(x, c.G.value, c.B.value, c.A.value)],
+            [".ueb-color-picker-g ueb-ui-slider", x => c.setFromRGBA(c.R.value, x, c.B.value, c.A.value)],
+            [".ueb-color-picker-b ueb-ui-slider", x => c.setFromRGBA(c.R.value, c.G.value, x, c.A.value)],
+            [".ueb-color-picker-a ueb-ui-slider", x => c.setFromRGBA(c.R.value, c.G.value, c.B.value, x)],
+            [".ueb-color-picker-h ueb-ui-slider", x => c.setFromHSVA(x, c.S.value, c.V.value, c.A.value)],
+            [".ueb-color-picker-s ueb-ui-slider", x => c.setFromHSVA(c.H.value, x, c.V.value, c.A.value)],
+            [".ueb-color-picker-v ueb-ui-slider", x => c.setFromHSVA(c.H.value, c.S.value, x, c.A.value)],
+        ]
+        bindings.forEach(([selector, update]) => {
+            /** @type {IDraggableControlElement} */(this.element.querySelector(selector))
+                .template.locationChangeCallback = (x, y) => {
+                    update(x, y)
+                    this.element.requestUpdate()
+                }
+        })
     }
 
     /** @param {Number} channel */
     renderSlider(channel) {
-        let channelLetter = ""
-        let channelValue = 0
-        let background = ""
-        const getCommonBackground = (channel, opaque = true) =>
-            `linear-gradient(to right, #${this.#colorHexReplace(channel, '00', opaque)}, #${this.#colorHexReplace(channel, 'ff', opaque)})`
-        switch (channel) {
-            case 0:
-                channelLetter = "r"
-                channelValue = this.color.R.value
-                background = getCommonBackground(channel)
-                break
-            case 1:
-                channelLetter = "g"
-                channelValue = this.color.G.value
-                background = getCommonBackground(channel)
-                break
-            case 2:
-                channelLetter = "b"
-                channelValue = this.color.B.value
-                background = getCommonBackground(channel)
-                break
-            case 3:
-                channelLetter = "a"
-                channelValue = this.color.A.value
-                background = `${getCommonBackground(channel, false)}, ${Configuration.alphaPattern}`
-                break
-            case 4:
-                channelLetter = "h"
-                channelValue = this.color.H.value * 360
-                background = "linear-gradient(to right, #f00 0%, #ff0 16.666%, #0f0 33.333%, #0ff 50%, #00f 66.666%, #f0f 83.333%, #f00 100%)"
-                break
-            case 5:
-                channelLetter = "s"
-                channelValue = this.color.S.value
-                background = "linear-gradient("
-                    + "to right,"
-                    + `#${this.#tempColor.setFromHSVA(
-                        this.color.H.value,
-                        0,
-                        this.color.V.value,
-                        1
-                    ), this.#tempColor.toRGBAString()},`
-                    + `#${this.#tempColor.setFromHSVA(
-                        this.color.H.value,
-                        1,
-                        this.color.V.value,
-                        1,
-                    ), this.#tempColor.toRGBAString()})`
-                break
-            case 6:
-                channelLetter = "v"
-                channelValue = this.color.V.value
-                background = `linear-gradient(to right, #000, #${this.fullColor.toRGBAString()})`
-                break
-        }
-        background = `background: ${background};`
+        const c = this.color
+        const sliders = [
+            ["r", c.R.value, this.#channelGradient(0)],
+            ["g", c.G.value, this.#channelGradient(1)],
+            ["b", c.B.value, this.#channelGradient(2)],
+            ["a", c.A.value, `${this.#channelGradient(3, false)}, ${Configuration.alphaPattern}`],
+            ["h", c.H.value * 360, ColorPickerWindowTemplate.#hueGradient],
+            ["s", c.S.value, (() => {
+                const start = (this.#tempColor.setFromHSVA(c.H.value, 0, c.V.value, 1), this.#tempColor.toRGBAString())
+                const end = (this.#tempColor.setFromHSVA(c.H.value, 1, c.V.value, 1), this.#tempColor.toRGBAString())
+                return `linear-gradient(to right,#${start},#${end})`
+            })()],
+            ["v", c.V.value, `linear-gradient(to right, #000, #${this.fullColor.toRGBAString()})`],
+        ]
+        const [letter, value, background] = sliders[channel]
         return html`
-            <div class="ueb-color-picker-${channelLetter.toLowerCase()}">
-                <span class="ueb-color-control-label">${channelLetter.toUpperCase()}</span>
+            <div class="ueb-color-picker-${letter}">
+                <span class="ueb-color-control-label">${letter.toUpperCase()}</span>
                 <div>
                     <div class="ueb-horizontal-slider">
                         <span class="ueb-horizontal-slider-text"
-                            .innerText="${NumberEntity.printNumber(Utility.roundDecimals(channelValue, 3))}">
+                            .innerText="${NumberEntity.printNumber(Utility.roundDecimals(value, 3))}">
                         </span>
                         <ueb-ui-slider></ueb-ui-slider>
                     </div>
-                    <div class="ueb-color-picker-gradient" style="${background}"></div>
+                    <div class="ueb-color-picker-gradient" style="background: ${background};"></div>
                 </div>
             </div>
         `
@@ -273,6 +151,8 @@ export default class ColorPickerWindowTemplate extends WindowTemplate {
         const colorRGB = this.color.toRGBAString()
         const colorSRGB = this.color.toSRGBAString()
         const fullColorHex = this.fullColor.toRGBAString()
+        const hexRGBHandler = this.#hexHandler(v => this.color.setFromRGBANumber(v))
+        const hexSRGBHandler = this.#hexHandler(v => this.color.setFromSRGBANumber(v))
         return html`
             <div class="ueb-color-picker" style="${styleMap(style)}">
                 <div class="ueb-color-picker-toolbar">
@@ -312,22 +192,17 @@ export default class ColorPickerWindowTemplate extends WindowTemplate {
                 </div>
                 <div class="ueb-color-picker-advanced">
                     <div class="ueb-color-picker-column">
-                        ${this.renderSlider(0)}
-                        ${this.renderSlider(1)}
-                        ${this.renderSlider(2)}
-                        ${this.renderSlider(3)}
+                        ${[0, 1, 2, 3].map(i => this.renderSlider(i))}
                     </div>
                     <div class="ueb-color-picker-column">
-                        ${this.renderSlider(4)}
-                        ${this.renderSlider(5)}
-                        ${this.renderSlider(6)}
+                        ${[4, 5, 6].map(i => this.renderSlider(i))}
                         <div class="ueb-color-control">
                             <span class="ueb-color-control-label">Hex Linear</span>
                             <div class="ueb-color-picker-hex-linear ueb-text-input">
                                 <ueb-input
                                     .innerText="${colorRGB}"
-                                    @focusout="${this.#hexRGBHandler}"
-                                    @keydown="${this.#doOnEnter(this.#hexRGBHandler)}">
+                                    @focusout="${hexRGBHandler}"
+                                    @keydown="${this.#doOnEnter(hexRGBHandler)}">
                                 </ueb-input>
                             </div>
                         </div>
@@ -336,8 +211,8 @@ export default class ColorPickerWindowTemplate extends WindowTemplate {
                             <div class="ueb-color-picker-hex-srgb ueb-text-input">
                                 <ueb-input
                                     .innerText="${colorSRGB}"
-                                    @focusout="${this.#hexSRGBHandler}"
-                                    @keydown="${this.#doOnEnter(this.#hexSRGBHandler)}">
+                                    @focusout="${hexSRGBHandler}"
+                                    @keydown="${this.#doOnEnter(hexSRGBHandler)}">
                                 </ueb-input>
                             </div>
                         </div>

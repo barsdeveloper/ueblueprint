@@ -4,79 +4,64 @@ import nodeTitle from "./nodeTitle.js"
 
 const p = Configuration.paths
 
+const typeIcons = {
+    [p.addDelegate]: SVGIcon.node,
+    [p.asyncAction]: SVGIcon.node,
+    [p.callDelegate]: SVGIcon.node,
+    [p.clearDelegate]: SVGIcon.node,
+    [p.createDelegate]: SVGIcon.node,
+    [p.functionEntry]: SVGIcon.node,
+    [p.functionResult]: SVGIcon.node,
+    [p.removeDelegate]: SVGIcon.node,
+    [p.customEvent]: SVGIcon.event,
+    [p.doN]: SVGIcon.doN,
+    [p.doOnce]: SVGIcon.doOnce,
+    [p.dynamicCast]: SVGIcon.cast,
+    [p.enumLiteral]: SVGIcon.enum,
+    [p.event]: SVGIcon.event,
+    [p.executionSequence]: SVGIcon.sequence,
+    [p.multiGate]: SVGIcon.sequence,
+    [p.flipflop]: SVGIcon.flipflop,
+    [p.forEachElementInEnum]: SVGIcon.loop,
+    [p.forLoop]: SVGIcon.loop,
+    [p.forLoopWithBreak]: SVGIcon.loop,
+    [p.whileLoop]: SVGIcon.loop,
+    [p.forEachLoop]: SVGIcon.forEachLoop,
+    [p.forEachLoopWithBreak]: SVGIcon.forEachLoop,
+    [p.ifThenElse]: SVGIcon.branchNode,
+    [p.isValid]: SVGIcon.questionMark,
+    [p.makeArray]: SVGIcon.makeArray,
+    [p.makeMap]: SVGIcon.makeMap,
+    [p.makeSet]: SVGIcon.makeSet,
+    [p.makeStruct]: SVGIcon.makeStruct,
+    [p.metasoundEditorGraphExternalNode]: SVGIcon.metasoundFunction,
+    [p.select]: SVGIcon.select,
+    [p.spawnActorFromClass]: SVGIcon.spawnActor,
+    [p.timeline]: SVGIcon.timer,
+}
+
 /** @param {ObjectEntity} entity */
 export default function nodeIcon(entity) {
     if (entity.isMaterial() || entity.isPcg() || entity.isSoundCue() || entity.isNiagara()) {
         return null
     }
-    switch (entity.getType()) {
-        case p.addDelegate:
-        case p.asyncAction:
-        case p.callDelegate:
-        case p.clearDelegate:
-        case p.createDelegate:
-        case p.functionEntry:
-        case p.functionResult:
-        case p.removeDelegate:
-            return SVGIcon.node
-        case p.customEvent: return SVGIcon.event
-        case p.doN: return SVGIcon.doN
-        case p.doOnce: return SVGIcon.doOnce
-        case p.dynamicCast: return SVGIcon.cast
-        case p.enumLiteral: return SVGIcon.enum
-        case p.event: return SVGIcon.event
-        case p.executionSequence:
-        case p.multiGate:
-            return SVGIcon.sequence
-        case p.flipflop:
-            return SVGIcon.flipflop
-        case p.forEachElementInEnum:
-        case p.forLoop:
-        case p.forLoopWithBreak:
-        case p.whileLoop:
-            return SVGIcon.loop
-        case p.forEachLoop:
-        case p.forEachLoopWithBreak:
-            return SVGIcon.forEachLoop
-        case p.ifThenElse: return SVGIcon.branchNode
-        case p.isValid: return SVGIcon.questionMark
-        case p.makeArray: return SVGIcon.makeArray
-        case p.makeMap: return SVGIcon.makeMap
-        case p.makeSet: return SVGIcon.makeSet
-        case p.makeStruct: return SVGIcon.makeStruct
-        case p.metasoundEditorGraphExternalNode: return SVGIcon.metasoundFunction
-        case p.select: return SVGIcon.select
-        case p.spawnActorFromClass: return SVGIcon.spawnActor
-        case p.timeline: return SVGIcon.timer
-    }
-    if (entity.switchTarget()) {
-        return SVGIcon.switch
-    }
-    if (nodeTitle(entity).startsWith("Break")) {
-        return SVGIcon.breakStruct
-    }
-    if (entity.getClass() === p.macro) {
-        return SVGIcon.macro
-    }
     const hidValue = entity.getHIDAttribute()?.toString()
-    if (hidValue) {
-        if (hidValue.includes("Mouse")) {
-            return SVGIcon.mouse
-        } else if (hidValue.includes("Gamepad_Special")) {
-            return SVGIcon.keyboard // It is called Touchpad in UE
-        } else if (hidValue.includes("Gamepad") || hidValue.includes("Steam")) {
-            return SVGIcon.gamepad
-        } else if (hidValue.includes("Touch")) {
-            return SVGIcon.touchpad
-        } else {
-            return SVGIcon.keyboard
-        }
-    }
-    if (entity.getDelegatePin()) {
-        return SVGIcon.event
-    }
-    if (entity.ObjectRef?.type === p.ambientSound) {
-        return SVGIcon.sound
-    }
-    return SVGIcon.functionSymbol
+    return typeIcons[entity.getType()]
+        ?? (entity.switchTarget() ? SVGIcon.switch : null)
+        ?? (nodeTitle(entity).startsWith("Break") ? SVGIcon.breakStruct : null)
+        ?? (entity.getClass() === p.macro ? SVGIcon.macro : null)
+        ?? (hidValue
+            ? hidValue.includes("Mouse")
+                ? SVGIcon.mouse
+                : hidValue.includes("Gamepad_Special")
+                    ? SVGIcon.keyboard // It is called Touchpad in UE
+                    : hidValue.includes("Gamepad") || hidValue.includes("Steam")
+                        ? SVGIcon.gamepad
+                        : hidValue.includes("Touch")
+                            ? SVGIcon.touchpad
+                            : SVGIcon.keyboard
+            : null)
+        ?? (entity.getDelegatePin() ? SVGIcon.event : null)
+        ?? (entity.ObjectRef?.type === p.ambientSound ? SVGIcon.sound : null)
+        ?? SVGIcon.functionSymbol
 }

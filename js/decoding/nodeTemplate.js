@@ -72,6 +72,27 @@ const niagaraOperationNodes = [
 ]
 
 const p = Configuration.paths
+const callClasses = new Set([p.callFunction, p.commutativeAssociativeBinaryOperator, p.callArrayFunction])
+const kismetLibraries = new Set([p.kismetArrayLibrary, p.kismetMathLibrary, p.kismetStringLibrary, p.typedElementHandleLibrary])
+const operationPrefixes = ["Add_", "And_", "Boolean", "Cross_", "Dot_", "Not_", "Or_", "Percent_", "Xor_"]
+const operationMembers = new Set([
+    "Abs", "Array_Add", "Array_AddUnique", "Array_Identical", "BMax", "BMin",
+    "CrossProduct2D", "DotProduct2D", "Equal", "Exp", "FMax", "FMin", "GetPI",
+    "Max", "MaxInt64", "Min", "MinInt64", "Sqrt", "Square",
+    "Vector4_CrossProduct3", "Vector4_DotProduct", "Vector4_DotProduct3",
+    "Acos", "Asin", "Cos", "DegAcos", "DegCos", "DegSin", "DegTan", "Sin", "Tan",
+])
+const classTemplates = {
+    [p.comment]: CommentNodeTemplate,
+    [p.materialGraphNodeComment]: CommentNodeTemplate,
+    [p.createDelegate]: NodeTemplate,
+    [p.promotableOperator]: VariableOperationNodeTemplate,
+    [p.knot]: KnotNodeTemplate,
+    [p.literal]: VariableAccessNodeTemplate,
+    [p.self]: VariableAccessNodeTemplate,
+    [p.variableGet]: VariableAccessNodeTemplate,
+    [p.variableSet]: VariableAccessNodeTemplate,
+}
 
 /**
  * @param {ObjectEntity} nodeEntity
@@ -79,107 +100,26 @@ const p = Configuration.paths
  */
 export default function nodeTemplateClass(nodeEntity) {
     const className = nodeEntity.getClass()
-    if (
-        className === p.callFunction
-        || className === p.commutativeAssociativeBinaryOperator
-        || className === p.callArrayFunction
-    ) {
+    if (callClasses.has(className)) {
         const memberParent = nodeEntity.FunctionReference?.MemberParent?.path ?? ""
         const memberName = nodeEntity.FunctionReference?.MemberName?.toString()
-        if (
-            memberName && (
-                memberParent === p.kismetArrayLibrary
-                || memberParent === p.kismetMathLibrary
-                || memberParent === p.kismetStringLibrary
-                || memberParent === p.typedElementHandleLibrary
-            )) {
+        if (memberName && kismetLibraries.has(memberParent)) {
             if (memberName.startsWith("Conv_")) {
                 return VariableConversionNodeTemplate
             }
-            if (
-                memberName.startsWith("Add_")
-                || memberName.startsWith("And_")
-                || memberName.startsWith("Boolean") // Boolean logic operations
-                || memberName.startsWith("Cross_")
-                || memberName.startsWith("Dot_")
-                || memberName.startsWith("Not_")
-                || memberName.startsWith("Or_")
-                || memberName.startsWith("Percent_")
-                || memberName.startsWith("Xor_")
-            ) {
+            if (operationPrefixes.some(prefix => memberName.startsWith(prefix)) || operationMembers.has(memberName)) {
                 return VariableOperationNodeTemplate
             }
-            switch (memberName) {
-                case "Abs":
-                case "Array_Add":
-                case "Array_AddUnique":
-                case "Array_Identical":
-                case "BMax":
-                case "BMin":
-                case "CrossProduct2D":
-                case "DotProduct2D":
-                case "Equal":
-                case "Exp":
-                case "FMax":
-                case "FMin":
-                case "GetPI":
-                case "Max":
-                case "MaxInt64":
-                case "Min":
-                case "MinInt64":
-                case "Sqrt":
-                case "Square":
-                case "Vector4_CrossProduct3":
-                case "Vector4_DotProduct":
-                case "Vector4_DotProduct3":
-                // Trigonometry
-                case "Acos":
-                case "Asin":
-                case "Cos":
-                case "DegAcos":
-                case "DegCos":
-                case "DegSin":
-                case "DegTan":
-                case "Sin":
-                case "Tan":
-                    return VariableOperationNodeTemplate
-            }
         }
-        if (memberParent === p.blueprintSetLibrary) {
-            return VariableOperationNodeTemplate
-        }
-        if (memberParent === p.blueprintMapLibrary) {
+        if (memberParent === p.blueprintSetLibrary || memberParent === p.blueprintMapLibrary) {
             return VariableOperationNodeTemplate
         }
     }
-    switch (className) {
-        case p.comment:
-        case p.materialGraphNodeComment:
-            return CommentNodeTemplate
-        case p.createDelegate:
-            return NodeTemplate
-        case p.metasoundEditorGraphExternalNode:
-            if (nodeEntity["ClassName"]?.["Name"] == "Add") {
-                return MetasoundOperationTemplate
-            }
-            return MetasoundNodeTemplate
-        case p.niagaraNodeOp:
-            if (niagaraOperationNodes.includes(nodeEntity.OpName?.toString())) {
-                return VariableOperationNodeTemplate
-            }
-            break
-        case p.promotableOperator:
-            return VariableOperationNodeTemplate
-        case p.knot:
-            return KnotNodeTemplate
-        case p.literal:
-        case p.self:
-        case p.variableGet:
-        case p.variableSet:
-            return VariableAccessNodeTemplate
+    if (className === p.metasoundEditorGraphExternalNode) {
+        return nodeEntity["ClassName"]?.["Name"] == "Add" ? MetasoundOperationTemplate : MetasoundNodeTemplate
     }
-    if (nodeEntity.isEvent()) {
-        return EventNodeTemplate
+    if (className === p.niagaraNodeOp && niagaraOperationNodes.includes(nodeEntity.OpName?.toString())) {
+        return VariableOperationNodeTemplate
     }
-    return NodeTemplate
+    return classTemplates[className] ?? (nodeEntity.isEvent() ? EventNodeTemplate : NodeTemplate)
 }

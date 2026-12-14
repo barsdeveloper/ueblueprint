@@ -30,16 +30,8 @@ export default class Integer64Entity extends IEntity {
         return P.numberBigInteger.map(v => new this(v))
     }
 
-    serialize(
-        insideString = false,
-        indentation = "",
-        Self = /** @type {typeof IEntity} */(this.constructor),
-    ) {
-        let result = this.value.toString()
-        if (Self.serialized) {
-            result = `"${result}"`
-        }
-        return result
+    doSerialize() {
+        return this.value.toString()
     }
 
     valueOf() {

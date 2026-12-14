@@ -13,15 +13,7 @@ export default class NullEntity extends IEntity {
             .label("NullEntity")
     }
 
-    serialize(
-        insideString = false,
-        indentation = "",
-        Self = /** @type {typeof IEntity} */(this.constructor)
-    ) {
-        let result = "()"
-        if (Self.serialized) {
-            result = `"${result}"`
-        }
-        return result
+    doSerialize() {
+        return "()"
     }
 }

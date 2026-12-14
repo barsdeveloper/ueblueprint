@@ -23,18 +23,10 @@ export default class MouseClickDrag extends MouseMoveDraggable {
      */
     constructor(target, blueprint, options = {}) {
         super(target, blueprint, options)
-        if (options.onClicked) {
-            this.#onClicked = options.onClicked
-        }
-        if (options.onStartDrag) {
-            this.#onStartDrag = options.onStartDrag
-        }
-        if (options.onDrag) {
-            this.#onDrag = options.onDrag
-        }
-        if (options.onEndDrag) {
-            this.#onEndDrag = options.onEndDrag
-        }
+        this.#onClicked = options.onClicked
+        this.#onStartDrag = options.onStartDrag
+        this.#onDrag = options.onDrag
+        this.#onEndDrag = options.onEndDrag
     }
 
     /** @param {Coordinates} location */

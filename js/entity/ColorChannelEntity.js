@@ -15,16 +15,8 @@ export default class ColorChannelEntity extends IEntity {
         return P.number.map(v => new this(v))
     }
 
-    serialize(
-        insideString = false,
-        indentation = "",
-        Self = /** @type {typeof IEntity} */(this.constructor),
-    ) {
-        let result = this.value.toFixed(6)
-        if (Self.serialized) {
-            result = `"${result}"`
-        }
-        return result
+    doSerialize() {
+        return this.value.toFixed(6)
     }
 
     valueOf() {

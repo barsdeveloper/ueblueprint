@@ -25,16 +25,8 @@ export default class GuidEntity extends IEntity {
         return P.reg(/[0-9A-F]{32}/i).map(v => new this(v)).label("GuidEntity")
     }
 
-    serialize(
-        insideString = false,
-        indentation = "",
-        Self = /** @type {typeof IEntity} */(this.constructor),
-    ) {
-        let result = this.value
-        if (Self.serialized) {
-            result = `"${result}"`
-        }
-        return result
+    doSerialize() {
+        return this.value
     }
 
     toString() {
